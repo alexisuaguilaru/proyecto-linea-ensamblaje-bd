@@ -1,0 +1,12 @@
+# LaTeX Files
+*.aux
+*.bbl
+*.blg
+*.bcf
+*.fdb*
+*.fls
+*.log
+*.out
+*.run.xml
+*.sync*
+*.toc
