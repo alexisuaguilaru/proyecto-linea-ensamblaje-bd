@@ -35,7 +35,7 @@
 \usepackage{csquotes}
 \usepackage{hyperref}
 \usepackage[style=apa,sorting=none]{biblatex}
-% \addbibresource{../../recursos/references.bib}
+\addbibresource{resources/references.bib}
 
 \usepackage{xcolor}
 \usepackage{pgfgantt}
@@ -46,5 +46,16 @@
 
     \tableofcontents
     \newpage
+
+    \include{sections/01_introduction}
+    \include{sections/02_justification}
+    \include{sections/03_aim}
+    \include{sections/04_db}
+    \include{sections/05_tech_specs}
+    \include{sections/06_frontend}
+
+    \newpage
+    \printbibliography
+    \addcontentsline{toc}{section}{Referencias}
 
 \end{document}
