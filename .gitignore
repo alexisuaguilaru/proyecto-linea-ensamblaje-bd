@@ -10,3 +10,6 @@
 *.run.xml
 *.sync*
 *.toc
+
+# Config files
+.env

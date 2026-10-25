@@ -1,10 +1,25 @@
 --------------------
+-- PROYECTO DE BASE DE DATOS AVANZADAS
+-- ELABORADO POR: Aguilar Uribe Alexis Uriel
+--------------------
+
+--------------------
+-- NOTAS SOBRE DOCKER
+--  Todas las siguientes instrucciones se ejecutan como `root@localhost`. 
+--  Por defecto, el hostname para root es `%`, el cual se debe definir como `localhost` con una variable de ambiente.
+--  De igual forma, se tiene que definir el hostname para el usuario que se crea desde las variables de ambiente para evitar que sea `%`.
+--------------------
+
+
+--------------------
 -- ETAPA 01: Esquema (DDL) de la Base de Datos.
--- Creación de la base de datos (DB)
--- Definición de las tablas en la DB
+--  Creación de la base de datos (DB)
+--  Definición de las tablas en la DB
 --------------------
 
 CREATE OR REPLACE DATABASE LineaEnsamblaje CHARACTER SET = utf8;
+
+USE LineaEnsamblaje;
 
 CREATE TABLE IF NOT EXISTS Proveedores (
     id_proveedor INT PRIMARY KEY CHECK (0 < id_proveedor),
@@ -16,8 +31,8 @@ CREATE TABLE IF NOT EXISTS MateriasPrimas (
     id_materia_prima INT PRIMARY KEY,
     id_proveedor INT NOT NULL,
     nombre VARCHAR(256) NOT NULL,
-    cantidad INT NOT NULL CHECK(0 <= stock),
-    CONSTRAINT fk_id_proveedor FOREIGN KEY (id_proveedor) REFERENCES Proveedores(id_proveedor) ON DELETE CASCADE
+    cantidad INT NOT NULL CHECK(0 <= cantidad),
+    CONSTRAINT fk_id_materias_proveedor FOREIGN KEY (id_proveedor) REFERENCES Proveedores(id_proveedor) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS Productos (
@@ -32,8 +47,8 @@ CREATE TABLE IF NOT EXISTS Requerimientos (
     id_materia_prima INT NOT NULL,
     id_producto INT NOT NULL,
     cantidad INT NOT NULL CHECK(0 <= cantidad),
-    CONSTRAINT fk_id_materia_prima FOREIGN KEY (id_materia_prima) REFERENCES MateriasPrimas(id_materia_prima) ON DELETE CASCADE,
-    CONSTRAINT fk_id_producto FOREIGN KEY (id_producto) REFERENCES Productos(id_producto) ON DELETE CASCADE
+    CONSTRAINT fk_id_requerimientos_materia_prima FOREIGN KEY (id_materia_prima) REFERENCES MateriasPrimas(id_materia_prima) ON DELETE CASCADE,
+    CONSTRAINT fk_id_requerimientos_producto FOREIGN KEY (id_producto) REFERENCES Productos(id_producto) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS EstacionesTrabajo (
@@ -48,8 +63,8 @@ CREATE TABLE IF NOT EXISTS EtapasProduccion (
     id_estacion_trabajo INT NOT NULL,
     tiempo_completar_operacion DECIMAL(8,4) NOT NULL,
     numero_secuencia INT NOT NULL CHECK(0 < numero_secuencia),
-    CONSTRAINT fk_id_producto FOREIGN KEY (id_producto) REFERENCES Productos(id_producto) ON DELETE CASCADE,
-    CONSTRAINT fk_id_estacion_trabajo FOREIGN KEY (id_estacion_trabajo) REFERENCES EstacionesTrabajo(id_estacion_trabajo) ON DELETE CASCADE
+    CONSTRAINT fk_id_etapas_producto FOREIGN KEY (id_producto) REFERENCES Productos(id_producto) ON DELETE CASCADE,
+    CONSTRAINT fk_id_etapas_estacion_trabajo FOREIGN KEY (id_estacion_trabajo) REFERENCES EstacionesTrabajo(id_estacion_trabajo) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS Ordenes (
@@ -66,6 +81,6 @@ CREATE TABLE IF NOT EXISTS OrdenesProductos (
     cantidad_unidades INT NOT NULL CHECK(0 < cantidad_unidades),
     estado ENUM('PENDIENTE', 'PROCESANDO', 'COMPLETADA') NOT NULL,
     subtotal DECIMAL(13,2) NOT NULL CHECK(0 < subtotal),
-    CONSTRAINT fk_id_orden FOREIGN KEY (id_orden) REFERENCES Ordenes(id_orden) ON DELETE CASCADE,
-    CONSTRAINT fk_id_producto FOREIGN KEY (id_producto) REFERENCES Productos(id_producto) ON DELETE CASCADE
+    CONSTRAINT fk_id_ordenes_orden FOREIGN KEY (id_orden) REFERENCES Ordenes(id_orden) ON DELETE CASCADE,
+    CONSTRAINT fk_id_ordenes_producto FOREIGN KEY (id_producto) REFERENCES Productos(id_producto) ON DELETE CASCADE
 );
