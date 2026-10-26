@@ -1,0 +1,9 @@
+[project]
+name = "data_dump"
+description = "Script for synthetic data generation"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "mimesis>=22.2.0",
+    "pandas>=3.1.0",
+]

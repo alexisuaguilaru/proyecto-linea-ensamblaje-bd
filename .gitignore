@@ -13,3 +13,7 @@
 
 # Config files
 .env
+
+# Python files
+.venv
+.ipynb

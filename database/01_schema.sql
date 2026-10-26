@@ -53,6 +53,7 @@ CREATE TABLE IF NOT EXISTS Requerimientos (
 
 CREATE TABLE IF NOT EXISTS EstacionesTrabajo (
     id_estacion_trabajo INT PRIMARY KEY,
+    nombre VARCHAR(256) NOT NULL,
     condicion_funcionamiento ENUM('EXCELENTE', 'NORMAL', 'FALLA', 'MANTENIMIENTO') NOT NULL,
     ultimo_mantenimiento DATE NOT NULL,
     tiempo_evaluacion DECIMAL(3,2) NOT NULL CHECK(0 < tiempo_evaluacion)
