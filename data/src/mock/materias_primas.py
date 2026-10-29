@@ -40,7 +40,10 @@ materials_industries = {
 
 materials = sum(materials_industries.values(), [])
 
-def get_data_materias_primas(df_proveedores: pd.DataFrame) -> pd.DataFrame:
+def get_data_materias_primas(
+        df_proveedores: pd.DataFrame,
+        num_materias_primas: int = 100,
+    ) -> pd.DataFrame:
     field = get_default_field()
     schema_definition = lambda: {
         "id_materia_prima": field("numeric.integer_number", start=10**5, end=10**6-1),
@@ -49,8 +52,9 @@ def get_data_materias_primas(df_proveedores: pd.DataFrame) -> pd.DataFrame:
         "cantidad": field("numeric.integer_number", start=1, end=1000),
     }
 
-    schema = Schema(schema=schema_definition, iterations=100)
+    schema = Schema(schema=schema_definition, iterations=num_materias_primas)
     materias_primas = schema.create()
 
     df_materias_primas = pd.DataFrame(data=materias_primas)
+    df_materias_primas.__table_name__ = "MateriasPrimas"
     return df_materias_primas

@@ -13,7 +13,9 @@ products = [
     "Cuchillo", "Tijera", "Alicates", "Destornillador", "Taladro"
 ]
 
-def get_data_productos() -> pd.DataFrame:
+def get_data_productos(
+        num_productos: int = 50,
+    ) -> pd.DataFrame:
     field = get_default_field()
     schema_definition = lambda: {
         "id_producto": field("numeric.integer_number", start=10**5, end=10**6-1),
@@ -22,9 +24,10 @@ def get_data_productos() -> pd.DataFrame:
         "cantidad": field("numeric.integer_number", start=1, end=500),
     }
 
-    schema = Schema(schema=schema_definition, iterations=50)
+    schema = Schema(schema=schema_definition, iterations=num_productos)
     productos = schema.create()
     
     df_productos = pd.DataFrame(data=productos)
     df_productos["nombre"] = products
+    df_productos.__table_name__ = "Productos"
     return df_productos

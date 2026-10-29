@@ -32,9 +32,10 @@ def get_data_estaciones_trabajo() -> pd.DataFrame:
         "tiempo_evaluacion": field("numeric.float_number", start=1, end=9, precision=2),
     }
 
-    schema = Schema(schema=schema_definition, iterations=50)
+    schema = Schema(schema=schema_definition, iterations=len(workstations))
     estaciones_trabajo = schema.create()
     
     df_estaciones_trabajo = pd.DataFrame(data=estaciones_trabajo)
     df_estaciones_trabajo["nombre"] = workstations
+    df_estaciones_trabajo.__table_name__ = "EstacionesTrabajo"
     return df_estaciones_trabajo

@@ -14,7 +14,7 @@ def get_data_etapas_produccion(
         "tiempo_completar_operacion": field("numeric.floats", start=10, end=10**4-1, precision=4, n=10),
     }
 
-    schema = Schema(schema=schema_definition, iterations=50)
+    schema = Schema(schema=schema_definition, iterations=len(df_productos))
     etapas_produccion = schema.create()
 
     df_list_etapas_produccion = []
@@ -26,4 +26,5 @@ def get_data_etapas_produccion(
         df_list_etapas_produccion.append(df_product)
 
     df_etapas_produccion = pd.concat(df_list_etapas_produccion)
+    df_etapas_produccion.__table_name__ = "EtapasProduccion"
     return df_etapas_produccion

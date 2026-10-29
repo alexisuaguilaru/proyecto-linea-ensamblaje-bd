@@ -6,6 +6,7 @@ from src.utils import get_default_field
 def get_data_requerimientos(
         df_materias_primas: pd.DataFrame, 
         df_productos: pd.DataFrame,
+        num_requerimientos: int = 50,
     ) -> pd.DataFrame:
     field = get_default_field()
     schema_definition = lambda: {
@@ -13,7 +14,7 @@ def get_data_requerimientos(
         "cantidad": field("numeric.integers", start=1, end=20, n=20),
     }
 
-    schema = Schema(schema=schema_definition, iterations=50)
+    schema = Schema(schema=schema_definition, iterations=num_requerimientos)
     requerimientos = schema.create()
 
     df_list_requerimientos = []
@@ -23,4 +24,5 @@ def get_data_requerimientos(
         df_list_requerimientos.append(df_requerimiento)
 
     df_requerimientos = pd.concat(df_list_requerimientos)
+    df_requerimientos.__table_name__ = "Requerimientos"
     return df_requerimientos

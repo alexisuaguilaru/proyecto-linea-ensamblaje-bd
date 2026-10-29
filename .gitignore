@@ -17,3 +17,4 @@
 # Python files
 .venv
 .ipynb
+__pycache__
