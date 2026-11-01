@@ -3,10 +3,17 @@ from pathlib import Path
 from src import *
 
 if __name__ == "__main__":
-    data = get_all_data()
+    base_path = Path("../database")
+    
+    dml_data, orders_data = get_all_data()
 
-    base_path = Path("../database/02_dml.sql")
-    with open(base_path, "w", encoding="utf8") as sql_file:
-        insert_comments_header(sql_file)
-        for table in data:
-            dump_data_to_file(sql_file, table)
+    path_dml = base_path/"02_dml.sql"
+    with open(path_dml, "w", encoding="utf8") as dml_sql:
+        insert_dml_comments_header(dml_sql)
+        for table in dml_data:
+            dump_data_to_dml_file(dml_sql, table)
+
+    path_orders = base_path/"06_orders.sql"
+    with open(path_orders, "w", encoding="utf8") as orders_sql:
+        insert_orders_comments_header(orders_sql)
+        dump_orders_to_orders_file(orders_sql, orders_data)

@@ -5,14 +5,23 @@ import datetime
 import pandas as pd
 import numpy as np
 
-def dump_data_to_file(
+def dump_data_to_dml_file(
         sql_file: io.TextIOWrapper, 
         table: pd.DataFrame,
     ) -> None:
-    sql_file.write(_insert_header(table))
-    sql_file.write(_insert_values(table))
+    sql_file.write(_insert_dml_header(table))
+    sql_file.write(_insert_dml_values(table))
 
-def insert_comments_header(
+def dump_orders_to_orders_file(
+        sql_file: io.TextIOWrapper, 
+        orders_data: pd.DataFrame,
+    ) -> None:
+    procedure_call = "CALL CrearOrden('{comprador}', '{fecha_peticion}', '{productos}');\n"
+    for order in map(dict, orders_data.iloc):
+        create_order = procedure_call.format_map(order)
+        sql_file.write(create_order)
+
+def insert_dml_comments_header(
         sql_file: io.TextIOWrapper,
     ) -> None:
     comments_header = (
@@ -25,12 +34,25 @@ def insert_comments_header(
     )
     sql_file.write(comments_header)
 
-def _insert_header(table: pd.DataFrame) -> str:
+def insert_orders_comments_header(
+        sql_file: io.TextIOWrapper,
+    ) -> None:
+    comments_header = (
+        "--------------------\n"
+        "-- ETAPA 06: Población de tablas de `Ordenes` y `OrdenesProductos`.\n"
+        "--  Poblado de las tablas empleando el procedimiento almacenado `CrearOrden`\n"
+        "--  Los datos fueron escogidos de forma aleatoria usando `mimesis` y los datos previamente generados\n"
+        "--  El proceso completo en código se encuentra en la carpeta `./data` del proyecto\n"
+        "--------------------\n\n"
+    )
+    sql_file.write(comments_header)
+
+def _insert_dml_header(table: pd.DataFrame) -> str:
     table_name = table.__table_name__
     columns = ", ".join(table.columns)
     return f"INSERT INTO {table_name} ({columns}) VALUES \n"
 
-def _insert_values(table: pd.DataFrame) -> str:
+def _insert_dml_values(table: pd.DataFrame) -> str:
     inserts = ""
     for row in table.iloc:
         insert = ", ".join((_stringify(value) for value in row))
