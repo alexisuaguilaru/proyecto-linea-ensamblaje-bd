@@ -1,15 +1,101 @@
 --------------------
 -- ETAPA 04: Usuarios y roles de la Base de Datos.
---  Usuarios específicos para el acceso y consulta de la BD
+--  Usuarios específicos para el acceso y consulta de la BD según su gerencia o área de trabajo
 --  Roles para los DEFINERs en vistas, procedimientos y funciones
 --------------------
 
-CREATE OR REPLACE ROLE crear_ordenes;
-GRANT INSERT, SELECT(id_orden) ON Ordenes TO crear_ordenes;
-GRANT INSERT, SELECT(id_orden, subtotal) ON OrdenesProductos TO crear_ordenes;
-GRANT SELECT(id_producto, precio_unidad) ON Productos TO crear_ordenes;
-GRANT CREATE TEMPORARY TABLES ON LineaEnsamblaje.* TO crear_ordenes;
+-- Role y usuarios asociados al área de ventas
+CREATE OR REPLACE ROLE role_ventas;
+    CREATE USER 'gerente_ventas'@'localhost' IDENTIFIED BY 'ventas';
+    GRANT 'role_ventas' TO 'gerente_ventas'@'localhost';
+    GRANT SELECT ON Ordenes TO 'gerente_ventas'@'localhost';
+    GRANT SELECT ON OrdenesProductos TO 'gerente_ventas'@'localhost';
+    SET DEFAULT ROLE 'role_ventas' FOR 'gerente_ventas'@'localhost';
 
-CREATE USER 'ventas'@'%' IDENTIFIED BY 'ventas';
-GRANT 'crear_ordenes' TO 'ventas'@'%';
-SET DEFAULT ROLE 'crear_ordenes' FOR 'ventas'@'%';
+    CREATE USER 'empleado_ventas'@'localhost' IDENTIFIED BY 'ventas';
+    GRANT 'role_ventas' TO 'empleado_ventas'@'localhost';
+    SET DEFAULT ROLE 'role_ventas' FOR 'empleado_ventas'@'localhost';
+
+-- Role y usuarios asociados al área de almacén
+CREATE OR REPLACE ROLE role_almacen;
+    CREATE USER 'gerente_almacen'@'localhost' IDENTIFIED BY 'almacen';
+    GRANT 'role_almacen' TO 'gerente_almacen'@'localhost';
+    GRANT SELECT ON MateriasPrimas TO 'gerente_almacen'@'localhost';
+    GRANT SELECT ON Productos TO 'gerente_almacen'@'localhost';
+    GRANT SELECT ON Proveedores TO 'gerente_almacen'@'localhost';
+    GRANT SELECT ON Requerimientos TO 'gerente_almacen'@'localhost';
+    SET DEFAULT ROLE 'role_almacen' FOR 'gerente_almacen'@'localhost';
+
+    CREATE USER 'empleado_almacen'@'localhost' IDENTIFIED BY 'almacen';
+    GRANT 'role_almacen' TO 'empleado_almacen'@'localhost';
+    SET DEFAULT ROLE 'role_almacen' FOR 'empleado_almacen'@'localhost';
+
+-- Role y usuarios asociados al área de producción 
+CREATE OR REPLACE ROLE role_produccion;
+    CREATE USER 'gerente_produccion'@'localhost' IDENTIFIED BY 'produccion';
+    GRANT 'role_produccion' TO 'gerente_produccion'@'localhost';
+    GRANT SELECT ON Productos TO 'gerente_produccion'@'localhost';
+    GRANT SELECT ON OrdenesProductos TO 'gerente_produccion'@'localhost';
+    GRANT SELECT ON EtapasProduccion TO 'gerente_produccion'@'localhost';
+    GRANT SELECT ON EstacionesTrabajo TO 'gerente_produccion'@'localhost';
+    SET DEFAULT ROLE 'role_produccion' FOR 'gerente_produccion'@'localhost';
+
+    CREATE USER 'empleado_produccion'@'localhost' IDENTIFIED BY 'produccion';
+    GRANT 'role_produccion' TO 'empleado_produccion'@'localhost';
+    SET DEFAULT ROLE 'role_produccion' FOR 'empleado_produccion'@'localhost';
+
+-- Role y usuarios asociados al área de mantenimiento 
+CREATE OR REPLACE ROLE role_mantenimiento;
+    CREATE USER 'gerente_mantenimiento'@'localhost' IDENTIFIED BY 'mantenimiento';
+    GRANT 'role_mantenimiento' TO 'gerente_mantenimiento'@'localhost';
+    GRANT SELECT ON EstacionesTrabajo TO 'gerente_produccion'@'localhost';
+    GRANT SELECT ON EtapasProduccion TO 'gerente_produccion'@'localhost';
+    SET DEFAULT ROLE 'role_mantenimiento' FOR 'gerente_mantenimiento'@'localhost';
+
+    CREATE USER 'empleado_mantenimiento'@'localhost' IDENTIFIED BY 'mantenimiento';
+    GRANT 'role_mantenimiento' TO 'empleado_mantenimiento'@'localhost';
+    SET DEFAULT ROLE 'role_mantenimiento' FOR 'empleado_mantenimiento'@'localhost';
+
+-- Roles asociados a procedimientos y funciones almacenados
+CREATE OR REPLACE ROLE role_crear_ordenes;
+    GRANT INSERT ON Ordenes TO role_crear_ordenes;
+    GRANT INSERT ON OrdenesProductos TO role_crear_ordenes;
+    GRANT SELECT(id_producto, precio_unidad) ON Productos TO role_crear_ordenes;
+    GRANT CREATE TEMPORARY TABLES ON LineaEnsamblaje.* TO role_crear_ordenes;
+
+-- Roles asociados a vistas
+CREATE OR REPLACE ROLE role_view__resumen_ventas;
+    GRANT SELECT(fecha_peticion, total, estado) ON Ordenes TO role_view__resumen_ventas;
+
+CREATE OR REPLACE ROLE role_view__materias_no_disponibles;
+    GRANT SELECT(nombre, cantidad) ON MateriasPrimas TO role_view__materias_no_disponibles;
+
+CREATE OR REPLACE ROLE role_view__cantidad_producto;
+    GRANT SELECT(id_producto, nombre, precio_unidad, cantidad) ON Productos TO role_view__cantidad_producto;
+
+CREATE OR REPLACE ROLE role_view__ordenes_pendientes;
+    GRANT SELECT(id_orden, fecha_peticion, estado) ON Ordenes TO role_view__ordenes_pendientes;
+
+CREATE OR REPLACE ROLE role_view__condicion_estacion_trabajo;
+    GRANT SELECT(id_estacion_trabajo, nombre, condicion_funcionamiento) ON EstacionesTrabajo TO role_view__condicion_estacion_trabajo;
+
+CREATE OR REPLACE ROLE role_view__productos_ensamblar_pendientes;
+    GRANT SELECT(id_producto, cantidad_unidades, estado) ON OrdenesProductos TO role_view__productos_ensamblar_pendientes;
+    GRANT SELECT(id_producto, nombre, cantidad) ON Productos TO role_view__productos_ensamblar_pendientes;
+
+CREATE OR REPLACE ROLE role_view__demanda_productos;
+    GRANT SELECT(id_producto, cantidad_unidades) ON OrdenesProductos TO role_view__demanda_productos;
+    GRANT SELECT(id_producto, nombre) ON Productos TO role_view__demanda_productos;
+
+CREATE OR REPLACE ROLE role_view__tiempo_ensamblaje;
+    GRANT SELECT(id_producto, tiempo_completar_operacion) ON EtapasProduccion TO role_view__tiempo_ensamblaje;
+    GRANT SELECT(id_producto, nombre) ON Productos TO role_view__tiempo_ensamblaje;
+
+CREATE OR REPLACE ROLE role_view__productos_sin_ensamblaje_posible;
+    GRANT SELECT(id_producto) ON Productos TO role_view__productos_sin_ensamblaje_posible;
+    GRANT SELECT(id_producto, id_estacion_trabajo) ON EtapasProduccion TO role_view__productos_sin_ensamblaje_posible;
+    GRANT SELECT(id_estacion_trabajo, condicion_funcionamiento) ON EstacionesTrabajo TO role_view__productos_sin_ensamblaje_posible;
+
+CREATE OR REPLACE ROLE role_view__carga_trabajo_estacion;
+    GRANT SELECT(id_estacion_trabajo, id_producto, tiempo_completar_operacion) ON EtapasProduccion TO role_view__carga_trabajo_estacion;
+    GRANT SELECT(id_estacion_trabajo, nombre) ON EstacionesTrabajo TO role_view__carga_trabajo_estacion;

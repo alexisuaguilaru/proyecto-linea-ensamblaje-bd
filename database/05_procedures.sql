@@ -7,7 +7,7 @@
 DELIMITER //
 
 CREATE OR REPLACE 
-    DEFINER = crear_ordenes 
+    DEFINER = role_crear_ordenes 
 PROCEDURE CrearOrden (
     IN _comprador VARCHAR(256),
     IN _fecha_peticion DATE,
@@ -59,5 +59,5 @@ END //
 
 DELIMITER ;
 
-GRANT EXECUTE ON PROCEDURE LineaEnsamblaje.CrearOrden TO crear_ordenes;
-GRANT EXECUTE ON PROCEDURE LineaEnsamblaje.CrearOrden TO 'root'@'localhost';
+GRANT EXECUTE ON PROCEDURE CrearOrden TO role_crear_ordenes;
+GRANT EXECUTE ON PROCEDURE CrearOrden TO 'root'@'localhost';
