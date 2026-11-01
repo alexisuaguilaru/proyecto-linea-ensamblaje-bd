@@ -69,18 +69,18 @@ CREATE TABLE IF NOT EXISTS EtapasProduccion (
 );
 
 CREATE TABLE IF NOT EXISTS Ordenes (
-    id_orden INT PRIMARY KEY,
+    id_orden UUID DEFAULT UUID_v7() PRIMARY KEY,
     fecha_peticion DATE NOT NULL,
-    estado ENUM('PENDIENTE', 'PROCESANDO', 'COMPLETADA') NOT NULL,
+    estado ENUM('PENDIENTE', 'PROCESANDO', 'COMPLETADA') NOT NULL DEFAULT 'PENDIENTE',
     total DECIMAL(16,2) NOT NULL CHECK(0 < total),
-    comprador TEXT NOT NULL
+    comprador VARCHAR(256) NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS OrdenesProductos (
-    id_orden INT NOT NULL,
+    id_orden UUID NOT NULL,
     id_producto INT NOT NULL,
     cantidad_unidades INT NOT NULL CHECK(0 < cantidad_unidades),
-    estado ENUM('PENDIENTE', 'PROCESANDO', 'COMPLETADA') NOT NULL,
+    estado ENUM('PENDIENTE', 'PROCESANDO', 'COMPLETADA') NOT NULL DEFAULT 'PENDIENTE',
     subtotal DECIMAL(13,2) NOT NULL CHECK(0 < subtotal),
     CONSTRAINT fk_id_ordenes_orden FOREIGN KEY (id_orden) REFERENCES Ordenes(id_orden) ON DELETE CASCADE,
     CONSTRAINT fk_id_ordenes_producto FOREIGN KEY (id_producto) REFERENCES Productos(id_producto) ON DELETE CASCADE
