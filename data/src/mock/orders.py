@@ -7,7 +7,7 @@ from src.utils import get_default_field
 
 def get_data_orders(
         df_productos: pd.DataFrame,
-        num_orders: int = 100,
+        num_orders: int = 150,
     ) -> pd.DataFrame:
     field = get_default_field()
     schema_definition = lambda: {

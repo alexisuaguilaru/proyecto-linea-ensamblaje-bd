@@ -17,9 +17,11 @@ def dump_orders_to_orders_file(
         orders_data: pd.DataFrame,
     ) -> None:
     procedure_call = "CALL CrearOrden('{comprador}', '{fecha_peticion}', '{productos}');\n"
+    current_date = datetime.date.today()
     for order in map(dict, orders_data.iloc):
-        create_order = procedure_call.format_map(order)
-        sql_file.write(create_order)
+        if order["fecha_peticion"] <= current_date:
+            create_order = procedure_call.format_map(order)
+            sql_file.write(create_order)
 
 def insert_dml_comments_header(
         sql_file: io.TextIOWrapper,
