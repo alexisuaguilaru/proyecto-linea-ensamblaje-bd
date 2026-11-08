@@ -1,9 +1,22 @@
 \section{Descripción y Diseño de la Base de Datos}
-    De lo planteado en la \cref{sec:justification}, se delimitan las 
-    principales entidades que se presentan en la \cref{fig:diagram_lr}, 
-    destacando que la tabla principal es la de los \texttt{Productos}. 
-    Pero para los diferentes departamentos y empleados, algunas de las 
-    tablas tendrán una mayor relevancia para sus operaciones.
+    De lo planteado en la \cref{sec:justification}, se puede derivar las 
+    entidades relacionadas a los productos, materias primas, ordenes o 
+    ventas, estaciones de trabajo y los requisitos para fabricar un producto. 
+    Como el elemento central de la empresa es la productividad, determinar 
+    si se puede fabricar un producto requiere saber qué materias primas 
+    y cuáles estaciones de trabajo son necesarias; por esta nota, podemos 
+    justificar la existencia de las entidades para \texttt{Productos}, 
+    \texttt{EstacionesTrabajo}, \texttt{MateriasPrimas} y \texttt{Requerimientos}, 
+    a las cuales se les puede añadir la transitiva \texttt{EtapasProduccion} 
+    y la fuerte de \texttt{Proveedores}. Esto por el lado de productividad, 
+    pero también se le puede añadir la dimensión de ventas que surge al 
+    considerar qué productos son requeridos por los clientes o compradores, 
+    y por esta circunstancia surgen la tabla de \texttt{Ordenes} y la 
+    transitiva de \texttt{OrdenesProductos}. El anterior análisis evoca a 
+    la creación del diagrama lógico relacional \cref{fig:diagram_lr}, el cual presenta las 
+    respectivas tablas, campos y relaciones que serán relevantes en una 
+    mayor o menor medida según las necesidades de información de los 
+    diferentes departamentos o usuarios de la base de datos. \\
 
     \begin{figure}[h]
         \centering
@@ -12,5 +25,13 @@
         \label{fig:diagram_lr}
     \end{figure}
 
-    El anterior diagrama es convertido a DDL preservando sus tipos 
-    de datos de cada campo y sus relaciones entre tablas. 
+    En el diseño actual, es posible encontrar los campos imprescindibles 
+    para extraer la información necesaria para tomar las decisiones centrales 
+    de qué productos fabricar y qué materias primas solicitar para evitar 
+    un desabasto o retraso de las ordenes de clientes, esto derivado de contar 
+    con datos acerca de los cantidades disponibles tanto de productos como 
+    materias primas, estado de las estaciones de trabajo requeridas y las 
+    ordenes pendientes o en proceso. Estos datos, que serán transformados 
+    en información a través de vistas presentadas en una interfaz de usuario, 
+    permitirán una mejora en la comunicación de los departamentos, gerentes 
+    y empleados, resultando en una mejor coordinación operativa. \\

@@ -1,6 +1,7 @@
 --------------------
 -- PROYECTO DE BASE DE DATOS AVANZADAS
 -- ELABORADO POR: Aguilar Uribe Alexis Uriel
+-- Linea de Ensamblaje
 --------------------
 
 --------------------
@@ -14,13 +15,15 @@
 --------------------
 -- ETAPA 01: Esquema (DDL) de la Base de Datos.
 --  Creación de la base de datos (DB)
---  Definición de las tablas en la DB
+--  Definición de las tablas y relaciones en la DB
 --------------------
 
+-- -- Creación y conexión inicial a la base de datos del proyecto (`LineaEnsamblaje`)
 CREATE OR REPLACE DATABASE LineaEnsamblaje CHARACTER SET = utf8;
-
 USE LineaEnsamblaje;
 
+-- -- Definición de las diferentes tablas y relaciones presentadas en el diagrama lógico-relacional
+-- -- Adicional a los campos que se muestran en el DLR, también se añaden restricciones (checks) sobre los valores que se ingresan
 CREATE TABLE IF NOT EXISTS Proveedores (
     id_proveedor INT PRIMARY KEY CHECK (0 < id_proveedor),
     nombre VARCHAR(256) NOT NULL,

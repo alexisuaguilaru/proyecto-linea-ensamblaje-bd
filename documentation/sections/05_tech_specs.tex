@@ -1,1 +1,31 @@
-\section{Aspectos Técnicos e Implementación de la Base de Datos} 
+\section{Aspectos Técnicos e Implementación de la Base de Datos}
+    \subsection{Requerimientos, Instalación y Uso}
+        % Considerar dos vertientes: Docker y en metal
+        % Pasos exactos junto con versiones 
+
+    \subsection{Creación y Definición de la Base de Datos}
+        A nivel implementación, este proyecto estará contenido en la 
+        bases de datos \texttt{LineaEnsamblaje} creada en MariaDB. Donde 
+        primero se crean las tablas presentes en la \cref{fig:diagram_lr}, 
+        este diagrama presenta los tipos de datos primitivos de los diferentes 
+        campos que conforman a las tablas, la selección de estos tipos 
+        de datos proviene de las operaciones que se ejecutarán sobre ellos y 
+        el número de registros que se van a almacenar. En las tablas como 
+        \texttt{Ordenes} y \texttt{OrdenesProductos} donde el número de registros 
+        puede ser exponencial, se emplea de UUIDv7 (Universally Unique Identifier Version 7) 
+        como llave primaria el cual permite manejar una alta escala de registros 
+        con identificadores de 128 bits de longitud a los que se les añade su 
+        estampa de tiempo de creación. En estas mismas tablas junto con la de 
+        \texttt{EstacionesTrabajo} aparecen campos cuyo tipo de dato es \texttt{ENUM}, 
+        los cuales tienen el fin de crear un catálogo del estado de las ordenes 
+        y estaciones de trabajo, según si se está procesando los productos solicitados 
+        o el funcionamiento de las máquinas, respectivamente. \\
+
+        Además de las restricciones resultantes de las llaves foráneas, 
+        también se integró la evaluación de que algunos campos numéricos 
+        solamente admitan valores no negativos para evitar actualizarlos 
+        con cantidades que no tienen un significado real para las operaciones 
+        de la empresa. Esta restricción se puede omitir al usar el tipo de dato 
+        sin signo, pero en algunas funciones y procedimientos estas cantidades 
+        se operan con valores negativos por lo que podrían tener un 
+        comportamiento no esperado o fallar directamente.
