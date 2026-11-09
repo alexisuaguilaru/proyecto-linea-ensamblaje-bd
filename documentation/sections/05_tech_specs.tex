@@ -29,3 +29,20 @@
         sin signo, pero en algunas funciones y procedimientos estas cantidades 
         se operan con valores negativos por lo que podrían tener un 
         comportamiento no esperado o fallar directamente.
+
+    \subsection{Poblado de las Tablas}
+        Los datos persistidos en la base de datos fueron generados de forma sintética 
+        empleando la librería ``mimesis'' en Python, salvo por algunos valores 
+        categóricos iniciales que fueron generados con inteligencia artificial 
+        generativa. Empleando esta metodología de datos sintéticos fue posible 
+        poblar directamente todas las tablas salvo las de \texttt{Ordenes} y \texttt{OrdenesProductos}, 
+        que requieren cruzar y validar datos de diferentes tablas, por ello, se 
+        optó por definir un procedimiento almacenado (\texttt{CrearOrden}) para 
+        insertar los datos de una orden de forma que se realice estas validaciones  
+        de integridad como consultas en MariaDB. \\ 
+        
+        De forma general, el código en Python para generar los datos sintéticos 
+        empieza con las tablas fuertes empleando algunos valores generados por 
+        GenAI, seguido por las tablas transitivas considerando las llaves primarias 
+        generadas y termina con la creación de las llamadas a la función \texttt{CrearOrden} 
+        usando los valores de los productos previamente generados y otros sintéticos.
