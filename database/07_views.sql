@@ -153,3 +153,5 @@ VIEW view__carga_trabajo_estacion AS
         LEFT JOIN EstacionesTrabajo USING(id_estacion_trabajo)
     GROUP BY EtapasProduccion.id_estacion_trabajo
     ORDER BY `carga_trabajo` DESC;
+GRANT SELECT ON  view__carga_trabajo_estacion TO role_produccion;
+GRANT SELECT ON  view__carga_trabajo_estacion TO role_mantenimiento;
