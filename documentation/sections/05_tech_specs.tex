@@ -46,3 +46,46 @@
         GenAI, seguido por las tablas transitivas considerando las llaves primarias 
         generadas y termina con la creación de las llamadas a la función \texttt{CrearOrden} 
         usando los valores de los productos previamente generados y otros sintéticos.
+
+    \subsection{Roles y Usuarios}
+        Para administrar al personal que pueden ingresar y consultar la base de datos 
+        se crean tanto roles como usuarios específicos asociados a cada departamento de forma 
+        que los empleados puedan acceder a los datos e información necesaria para tomar 
+        decisiones importantes.  Se crearon los roles para los departamentos: ventas, 
+        almacenamiento, producción y mantenimiento. Adicional, se crearon dos usuarios, 
+        gerente y empleado, en cada uno los cuales podrán consultar las vistas posteriormente 
+        definidas. \\
+
+        Con el fin de añadir una capa de seguridad sobre las vistas y procedimientos almacenados, 
+        se definen roles específicos para ejecutar las instrucciones SQL en sus definiciones. Esto 
+        permite reducir el área ataques si se ejecuta una vista o procedimiento con intenciones 
+        maliciosa (SQL injection), principalmente porque estos roles tienen los privilegios 
+        mínimos para realizar su función.
+    
+    % \subsection{Procedimientos Almacenados}
+        % -
+    
+    % \subsection{Funciones}
+        % -
+    
+    \subsection{Vistas}
+        Las vistas consideradas en la base de datos cumplen con el objetivo de visualizar 
+        de forma sencilla información relevante para los empleados, a modo que les 
+        permita accionar según el estado de sus respectivos departamentos o de la propia 
+        empresa. Como se mencionó, cada vista tiene asignado como definer un rol 
+        para limitar el tipo de datos que puede consultar. Algunas de estas vistas 
+        son compartidas por más de usuario, esto para que exista una mejor comunicación 
+        basada en datos entre departamentos. \\
+
+        Por medio de algunas de las vistas definidas, se puede consultar la siguiente 
+        información:
+        \begin{itemize}
+            \item Ventas realizadas en el último
+            \item Materias primas y productos en existencia
+            \item Listar ordenes pendientes
+            \item Productos pendientes para completar ordenes
+            \item Condición de cada estación de trabajo
+        \end{itemize}
+    
+    % \subsection{Indices}
+        -
