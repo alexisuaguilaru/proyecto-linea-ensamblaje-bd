@@ -16,7 +16,7 @@ def dump_orders_to_orders_file(
         sql_file: io.TextIOWrapper, 
         orders_data: pd.DataFrame,
     ) -> None:
-    procedure_call = "CALL CrearOrden('{comprador}', '{fecha_peticion}', '{productos}');\n"
+    procedure_call = "CALL sp__CrearOrden('{comprador}', '{fecha_peticion}', '{productos}', @id_orden);\n"
     current_date = datetime.date.today()
     for order in map(dict, orders_data.iloc):
         if order["fecha_peticion"] <= current_date:

@@ -4,17 +4,18 @@
 --  Adicional, se le proporciona los privilegios de ejecución a roles y usuarios específicos
 --------------------
 
+-- Procedimiento para crear una nueva orden dada una lista de productos. 
+-- Devuelve el ID de la orden creada
 DELIMITER //
-
 CREATE OR REPLACE 
-    DEFINER = role_crear_ordenes 
-PROCEDURE CrearOrden (
+    DEFINER = role_sp__crear_ordenes 
+PROCEDURE sp__CrearOrden (
     IN _comprador VARCHAR(256),
     IN _fecha_peticion DATE,
-    IN _productos JSON
+    IN _productos JSON,
+    OUT _id_orden UUID
 )
 BEGIN 
-    DECLARE _id_orden UUID;
     DECLARE _total DECIMAL(16,2);
 
     SET _id_orden = UUID_v7();
@@ -54,10 +55,75 @@ BEGIN
     SELECT id_orden, id_producto, cantidad_unidades, subtotal FROM temp_OrdenesProductos;
 
     DROP TEMPORARY TABLE IF EXISTS temp_OrdenesProductos;
-
 END //
-
 DELIMITER ;
+GRANT EXECUTE ON PROCEDURE sp__CrearOrden TO role_sp__crear_ordenes;
+GRANT EXECUTE ON PROCEDURE sp__CrearOrden TO 'root'@'localhost';
+GRANT EXECUTE ON PROCEDURE sp__CrearOrden TO role_ventas;
 
-GRANT EXECUTE ON PROCEDURE CrearOrden TO role_crear_ordenes;
-GRANT EXECUTE ON PROCEDURE CrearOrden TO 'root'@'localhost';
+
+-- Procedimiento para actualizar el estado de los productos en una orden
+-- Devuelve el estado de la actualización realizada donde: 
+-- -- 0: Actualización correctamente
+-- -- 1: Productos insuficientes para actualizar la orden
+-- -- -1: ID de orden o producto no existentes. Actualización incorrecta
+DELIMITER //
+CREATE OR REPLACE
+    DEFINER = role_sp__actualizar_productos_orden
+PROCEDURE sp__ActualizarProductosEnOrden(
+    IN _id_orden UUID,
+    IN _id_producto INT, 
+    IN _nuevo_estado ENUM('PENDIENTE', 'PROCESANDO', 'COMPLETADA'),
+    OUT _actualizacion TINYINT
+) 
+BEGIN
+    DECLARE _estado_actual VARCHAR(16);
+    DECLARE _unidades_disponibles INT;
+    DECLARE _unidades_orden INT;
+
+    SELECT estado INTO _estado_actual
+    FROM OrdenesProductos 
+    WHERE id_orden = _id_orden AND id_producto = _id_producto;
+
+    IF _estado_actual IS NULL THEN 
+        SET _actualizacion = -1;
+
+    ELSEIF _estado_actual = 'PENDIENTE' AND _nuevo_estado = 'PROCESANDO' THEN
+        UPDATE OrdenesProductos
+        SET estado = _nuevo_estado
+        WHERE id_orden = _id_orden AND id_producto = _id_producto;
+
+        SET _actualizacion = 0;
+
+    ELSEIF _estado_actual = 'PROCESANDO' AND _nuevo_estado = 'COMPLETADA' THEN
+        SELECT cantidad_unidades INTO _unidades_orden
+        FROM OrdenesProductos 
+        WHERE id_orden = _id_orden AND id_producto = _id_producto;
+
+        SELECT cantidad INTO _unidades_disponibles
+        FROM Productos
+        WHERE id_producto = _id_producto;
+
+        IF _unidades_orden <= _unidades_disponibles THEN
+            UPDATE OrdenesProductos
+            SET estado = _nuevo_estado
+            WHERE id_orden = _id_orden AND id_producto = _id_producto;
+
+            UPDATE Productos
+            SET cantidad = cantidad-_unidades_orden
+            WHERE id_producto = _id_producto;
+            
+            SET _actualizacion = 0;
+        ELSE 
+            SET _actualizacion = 1;
+        END IF;
+
+    ELSE
+        SET _actualizacion = -1;
+    END IF;
+END //
+DELIMITER ;
+GRANT EXECUTE ON PROCEDURE sp__ActualizarProductosEnOrden TO role_sp__actualizar_productos_orden;
+GRANT EXECUTE ON PROCEDURE sp__ActualizarProductosEnOrden TO 'root'@'localhost';
+GRANT EXECUTE ON PROCEDURE sp__ActualizarProductosEnOrden TO role_ventas;
+GRANT EXECUTE ON PROCEDURE sp__ActualizarProductosEnOrden TO role_produccion;
