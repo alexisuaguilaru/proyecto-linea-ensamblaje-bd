@@ -224,3 +224,59 @@ DELIMITER ;
 GRANT EXECUTE ON PROCEDURE sp__OrdenarMateriasPrimas TO role_sp__ordenar_materias_primas;
 GRANT EXECUTE ON PROCEDURE sp__OrdenarMateriasPrimas TO 'root'@'localhost';
 GRANT EXECUTE ON PROCEDURE sp__OrdenarMateriasPrimas TO role_almacen;
+
+
+-- Procedimiento para actualizar la condición de funcionamiento de una estación de trabajo
+-- Devuelve el estado de la actualización donde:
+-- -- 0: Se realizó correctamente la actualización de la condición (transición a una condición valida)
+-- -- -1: La ID de la estación de trabajo no existe o es invalida. Actualización de condición inválida
+DELIMITER //
+CREATE OR REPLACE 
+    DEFINER = role_sp__actualizar_condicion_estacion_trabajo
+PROCEDURE sp__ActualizarCondicionEstacionTrabajo(
+    IN _id_estacion_trabajo INT,
+    IN _nueva_condicion ENUM('EXCELENTE', 'NORMAL', 'FALLA', 'MANTENIMIENTO'),
+    OUT _actualizacion TINYINT
+)
+BEGIN
+    DECLARE _condicion_actual VARCHAR(16);
+
+    SELECT condicion_funcionamiento INTO _condicion_actual
+    FROM EstacionesTrabajo
+    WHERE id_estacion_trabajo = _id_estacion_trabajo;
+
+    IF _condicion_actual IS NULL THEN
+        SET _actualizacion = -1;
+    
+    ELSEIF _condicion_actual = 'EXCELENTE' AND _nueva_condicion = 'NORMAL' THEN 
+        UPDATE EstacionesTrabajo
+        SET condicion_funcionamiento = _nueva_condicion
+        WHERE id_estacion_trabajo = _id_estacion_trabajo;
+        SET _actualizacion = 0;
+    
+    ELSEIF _condicion_actual = 'NORMAL' AND _nueva_condicion = 'FALLA' THEN 
+        UPDATE EstacionesTrabajo
+        SET condicion_funcionamiento = _nueva_condicion
+        WHERE id_estacion_trabajo = _id_estacion_trabajo;
+        SET _actualizacion = 0;
+    
+    ELSEIF _condicion_actual = 'FALLA' AND _nueva_condicion = 'MANTENIMIENTO' THEN 
+        UPDATE EstacionesTrabajo
+        SET condicion_funcionamiento = _nueva_condicion
+        WHERE id_estacion_trabajo = _id_estacion_trabajo;
+        SET _actualizacion = 0;
+    
+    ELSEIF _condicion_actual = 'MANTENIMIENTO' AND _nueva_condicion = 'EXCELENTE' THEN 
+        UPDATE EstacionesTrabajo
+        SET condicion_funcionamiento = _nueva_condicion
+        WHERE id_estacion_trabajo = _id_estacion_trabajo;
+        SET _actualizacion = 0;
+    
+    ELSE
+        SET _actualizacion = -1;
+    END IF;
+END //
+DELIMITER ;
+GRANT EXECUTE ON PROCEDURE sp__ActualizarCondicionEstacionTrabajo TO role_sp__actualizar_condicion_estacion_trabajo;
+GRANT EXECUTE ON PROCEDURE sp__ActualizarCondicionEstacionTrabajo TO 'root'@'localhost';
+GRANT EXECUTE ON PROCEDURE sp__ActualizarCondicionEstacionTrabajo TO role_mantenimiento;

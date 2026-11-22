@@ -82,6 +82,10 @@ CREATE OR REPLACE ROLE role_sp__ordenar_materias_primas;
     GRANT SELECT(id_materia_prima, cantidad) ON MateriasPrimas TO role_sp__ordenar_materias_primas;
     GRANT UPDATE(cantidad) ON MateriasPrimas TO role_sp__ordenar_materias_primas;
 
+CREATE OR REPLACE ROLE role_sp__actualizar_condicion_estacion_trabajo;
+    GRANT SELECT(id_estacion_trabajo, condicion_funcionamiento) ON EstacionesTrabajo TO role_sp__actualizar_condicion_estacion_trabajo;
+    GRANT UPDATE(condicion_funcionamiento) ON EstacionesTrabajo TO role_sp__actualizar_condicion_estacion_trabajo;
+
 -- Roles asociados a vistas
 CREATE OR REPLACE ROLE role_view__resumen_ventas;
     GRANT SELECT(fecha_peticion, total, estado) ON Ordenes TO role_view__resumen_ventas;
