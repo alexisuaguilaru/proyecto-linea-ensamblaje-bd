@@ -62,8 +62,15 @@
         maliciosa (SQL injection), principalmente porque estos roles tienen los privilegios 
         mínimos para realizar su función.
     
-    % \subsection{Procedimientos Almacenados}
-        % -
+    \subsection{Procedimientos Almacenados}
+        Los procedimientos definidos tiene el propósito de insertar y actualizar datos 
+        de forma consistente y lógica en las diferentes tablas, principalmente se consideró 
+        definir las operaciones para crear ordenes de clientes, actualizar el estado de los 
+        productos que conforman una orden, producir una cantidad de un cierto productos, añadir 
+        más materias primas y actualizar la condición de funcionamiento de una estación de 
+        trabajo. Cada uno de estos procedimientos son ejecutados con roles con los privilegios 
+        mínimos para realizar las operaciones SQL, esto para reducir los datos que se pueden 
+        acceder y modificar de forma no autorizada.
     
     % \subsection{Funciones}
         % -
