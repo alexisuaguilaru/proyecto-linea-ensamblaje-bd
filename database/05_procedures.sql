@@ -184,10 +184,43 @@ BEGIN
     END IF; 
 
     DROP TEMPORARY TABLE IF EXISTS temp_MateriasPrimasDisReq;
-
 END // 
 DELIMITER ;
 GRANT EXECUTE ON PROCEDURE sp__ProducirProducto TO role_sp__producir_producto;
 GRANT EXECUTE ON PROCEDURE sp__ProducirProducto TO 'root'@'localhost';
 GRANT EXECUTE ON PROCEDURE sp__ProducirProducto TO role_produccion;
-GRANT EXECUTE ON PROCEDURE sp__ProducirProducto TO role_almacen;
+
+
+-- Procedimiento para ordenar (añadir) más cantidad de una cierta materia prima
+-- Devuelve el estado de la actualización realizada donde: 
+-- -- 0: Se añadió (ordenó) correctamente más materia prima de la solicitada
+-- -- -1: El ID de la materia prima no existe o es inválido
+DELIMITER //
+CREATE OR REPLACE
+    DEFINER = role_sp__ordenar_materias_primas
+PROCEDURE sp__OrdenarMateriasPrimas(
+    IN _id_materia_prima INT,
+    IN _cantidad_ordenar INT,
+    OUT _actualizacion TINYINT
+)
+BEGIN
+    DECLARE _existe_materia_prima TINYINT;
+
+    SELECT COUNT(*) INTO _existe_materia_prima
+    FROM MateriasPrimas
+    WHERE id_materia_prima = _id_materia_prima;
+
+    IF 0 < _existe_materia_prima THEN 
+        UPDATE MateriasPrimas
+        SET cantidad = cantidad+_cantidad_ordenar
+        WHERE id_materia_prima = _id_materia_prima;
+
+        SET _actualizacion = 0;
+    ELSE
+        SET _actualizacion = -1;
+    END IF;
+END //
+DELIMITER ;
+GRANT EXECUTE ON PROCEDURE sp__OrdenarMateriasPrimas TO role_sp__ordenar_materias_primas;
+GRANT EXECUTE ON PROCEDURE sp__OrdenarMateriasPrimas TO 'root'@'localhost';
+GRANT EXECUTE ON PROCEDURE sp__OrdenarMateriasPrimas TO role_almacen;

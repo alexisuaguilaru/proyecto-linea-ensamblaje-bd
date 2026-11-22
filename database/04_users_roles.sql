@@ -56,6 +56,7 @@ CREATE OR REPLACE ROLE role_mantenimiento;
     GRANT 'role_mantenimiento' TO 'empleado_mantenimiento'@'localhost';
     SET DEFAULT ROLE 'role_mantenimiento' FOR 'empleado_mantenimiento'@'localhost';
 
+
 -- Roles asociados a procedimientos y funciones almacenados
 CREATE OR REPLACE ROLE role_sp__crear_ordenes;
     GRANT INSERT ON Ordenes TO role_sp__crear_ordenes;
@@ -76,6 +77,10 @@ CREATE OR REPLACE ROLE role_sp__producir_producto;
     GRANT UPDATE(cantidad) ON MateriasPrimas TO role_sp__producir_producto;
     GRANT UPDATE(cantidad) ON Productos TO role_sp__producir_producto;
     GRANT CREATE TEMPORARY TABLES ON LineaEnsamblaje.* TO role_sp__producir_producto;
+
+CREATE OR REPLACE ROLE role_sp__ordenar_materias_primas;
+    GRANT SELECT(id_materia_prima, cantidad) ON MateriasPrimas TO role_sp__ordenar_materias_primas;
+    GRANT UPDATE(cantidad) ON MateriasPrimas TO role_sp__ordenar_materias_primas;
 
 -- Roles asociados a vistas
 CREATE OR REPLACE ROLE role_view__resumen_ventas;
