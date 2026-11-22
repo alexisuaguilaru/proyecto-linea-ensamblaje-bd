@@ -127,3 +127,67 @@ GRANT EXECUTE ON PROCEDURE sp__ActualizarProductosEnOrden TO role_sp__actualizar
 GRANT EXECUTE ON PROCEDURE sp__ActualizarProductosEnOrden TO 'root'@'localhost';
 GRANT EXECUTE ON PROCEDURE sp__ActualizarProductosEnOrden TO role_ventas;
 GRANT EXECUTE ON PROCEDURE sp__ActualizarProductosEnOrden TO role_produccion;
+
+
+-- Procedimiento para producir (añadir) más cantidad de un cierto producto
+-- Devuelve el estado de la actualización realizada donde: 
+-- -- 0: Se realizó la actualización correctamente. No materias primas faltantes 
+-- -- -1: Por al menos una de las materias primas para producir la cantidad solicitada es insuficiente y se muestran cuáles materia
+DELIMITER //
+CREATE OR REPLACE
+    DEFINER = role_sp__producir_producto
+PROCEDURE sp__ProducirProducto(
+    IN _id_producto INT, 
+    IN _cantidad_producir INT,
+    OUT _produccion TINYINT
+)
+BEGIN 
+    DECLARE _materias_insuficientes INT;
+
+    SET _materias_insuficientes = 0;
+
+    CREATE TEMPORARY TABLE IF NOT EXISTS temp_MateriasPrimasDisReq (
+        nombre_materia VARCHAR(256),
+        id_materia_prima INT,
+        materia_prima_disponibles INT,
+        materia_prima_requerida INT
+    );
+
+    INSERT INTO temp_MateriasPrimasDisReq (nombre_materia, id_materia_prima, materia_prima_disponibles, materia_prima_requerida)
+    SELECT 
+        m_p.nombre AS nombre_materia,
+        m_p.id_materia_prima AS id_materia_prima, 
+        m_p.cantidad AS materia_prima_disponibles,  
+        r.cantidad*_cantidad_producir AS materia_prima_requerida
+    FROM Requerimientos AS r
+        INNER JOIN MateriasPrimas AS m_p USING(id_materia_prima)
+    WHERE r.id_producto = _id_producto;
+
+    SELECT COUNT(*) INTO _materias_insuficientes FROM temp_MateriasPrimasDisReq WHERE materia_prima_disponibles < materia_prima_requerida;
+
+    IF 0 < _materias_insuficientes THEN
+        SELECT * FROM temp_MateriasPrimasDisReq WHERE materia_prima_disponibles < materia_prima_requerida;
+        SET _produccion = -1;
+    ELSE 
+        FOR _materia_prima IN (SELECT id_materia_prima, materia_prima_requerida FROM temp_MateriasPrimasDisReq)
+        DO 
+            UPDATE MateriasPrimas
+            SET cantidad = cantidad-_materia_prima.materia_prima_requerida
+            WHERE id_materia_prima = _materia_prima.id_materia_prima;
+        END FOR;
+
+        UPDATE Productos
+        SET cantidad = cantidad+_cantidad_producir
+        WHERE id_producto = _id_producto;
+
+        SET _produccion = 0;
+    END IF; 
+
+    DROP TEMPORARY TABLE IF EXISTS temp_MateriasPrimasDisReq;
+
+END // 
+DELIMITER ;
+GRANT EXECUTE ON PROCEDURE sp__ProducirProducto TO role_sp__producir_producto;
+GRANT EXECUTE ON PROCEDURE sp__ProducirProducto TO 'root'@'localhost';
+GRANT EXECUTE ON PROCEDURE sp__ProducirProducto TO role_produccion;
+GRANT EXECUTE ON PROCEDURE sp__ProducirProducto TO role_almacen;

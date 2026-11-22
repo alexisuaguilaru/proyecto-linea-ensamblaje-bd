@@ -69,6 +69,14 @@ CREATE OR REPLACE ROLE role_sp__actualizar_productos_orden;
     GRANT UPDATE(estado) ON OrdenesProductos TO role_sp__actualizar_productos_orden;
     GRANT UPDATE(cantidad) ON Productos TO role_sp__actualizar_productos_orden;
 
+CREATE OR REPLACE ROLE role_sp__producir_producto;
+    GRANT SELECT(id_materia_prima, id_producto, cantidad) ON Requerimientos TO role_sp__producir_producto;
+    GRANT SELECT(id_materia_prima, nombre, cantidad) ON MateriasPrimas TO role_sp__producir_producto;
+    GRANT SELECT(id_producto, cantidad) ON Productos TO role_sp__producir_producto;
+    GRANT UPDATE(cantidad) ON MateriasPrimas TO role_sp__producir_producto;
+    GRANT UPDATE(cantidad) ON Productos TO role_sp__producir_producto;
+    GRANT CREATE TEMPORARY TABLES ON LineaEnsamblaje.* TO role_sp__producir_producto;
+
 -- Roles asociados a vistas
 CREATE OR REPLACE ROLE role_view__resumen_ventas;
     GRANT SELECT(fecha_peticion, total, estado) ON Ordenes TO role_view__resumen_ventas;
