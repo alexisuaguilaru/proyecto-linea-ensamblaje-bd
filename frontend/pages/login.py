@@ -1,0 +1,15 @@
+import streamlit as st
+
+from src.login import login
+
+with st.form("login_form"):
+    st.subheader("Inicio de Sesión")
+    user = st.text_input("Usuario")
+    password = st.text_input("Contraseña", type="password")
+    submitted = st.form_submit_button("Ingresar")
+
+    if submitted:
+        if login(user, password):
+            st.rerun()
+        else:
+            st.error("Usuario inexistente o contraseña incorrecta.")

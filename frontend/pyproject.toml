@@ -1,0 +1,13 @@
+[project]
+name = "frontend_ui"
+version = "0.1.0"
+description = "Frontend para la base de datos"
+authors = [
+    { name = "Alexis Aguilar", email = "alexis.uaguilaru@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "mariadb>=1.1.15",
+    "pydantic-settings>=2.16.3",
+    "streamlit>=1.67.0",
+]
