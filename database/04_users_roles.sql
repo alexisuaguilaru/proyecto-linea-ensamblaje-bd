@@ -95,14 +95,14 @@ CREATE OR REPLACE ROLE role_sp__ordenar_materias_primas;
 
 CREATE OR REPLACE ROLE role_sp__actualizar_condicion_estacion_trabajo;
     GRANT SELECT(id_estacion_trabajo, condicion_funcionamiento) ON EstacionesTrabajo TO role_sp__actualizar_condicion_estacion_trabajo;
-    GRANT UPDATE(condicion_funcionamiento) ON EstacionesTrabajo TO role_sp__actualizar_condicion_estacion_trabajo;
+    GRANT UPDATE(condicion_funcionamiento, ultimo_mantenimiento) ON EstacionesTrabajo TO role_sp__actualizar_condicion_estacion_trabajo;
 
 -- Roles asociados a vistas
 CREATE OR REPLACE ROLE role_view__resumen_ventas;
     GRANT SELECT(fecha_peticion, total, estado) ON Ordenes TO role_view__resumen_ventas;
 
-CREATE OR REPLACE ROLE role_view__materias_no_disponibles;
-    GRANT SELECT(nombre, cantidad) ON MateriasPrimas TO role_view__materias_no_disponibles;
+CREATE OR REPLACE ROLE role_view__materias_disponibles;
+    GRANT SELECT(nombre, cantidad) ON MateriasPrimas TO role_view__materias_disponibles;
 
 CREATE OR REPLACE ROLE role_view__cantidad_producto;
     GRANT SELECT(id_producto, nombre, precio_unidad, cantidad) ON Productos TO role_view__cantidad_producto;
@@ -133,6 +133,3 @@ CREATE OR REPLACE ROLE role_view__productos_sin_ensamblaje_posible;
 CREATE OR REPLACE ROLE role_view__carga_trabajo_estacion;
     GRANT SELECT(id_estacion_trabajo, id_producto, tiempo_completar_operacion) ON EtapasProduccion TO role_view__carga_trabajo_estacion;
     GRANT SELECT(id_estacion_trabajo, nombre) ON EstacionesTrabajo TO role_view__carga_trabajo_estacion;
-
-CREATE OR REPLACE ROLE role_view__list_productos;
-    GRANT SELECT(id_producto, nombre) ON Productos TO role_view__list_productos;

@@ -19,19 +19,19 @@ VIEW view__resumen_ventas AS
     ORDER BY fecha_peticion;
 GRANT SELECT ON view__resumen_ventas TO role_ventas;
 
--- Materias primas no disponibles
+-- Materias primas disponibles
 CREATE OR REPLACE 
-    DEFINER = role_view__materias_no_disponibles
-VIEW view__materias_no_disponibles AS
+    DEFINER = role_view__materias_disponibles
+VIEW view__materias_disponibles AS
     SELECT
         nombre,
         cantidad
     FROM MateriasPrimas
-    WHERE cantidad = 0
     ORDER BY cantidad;
-GRANT SELECT ON view__materias_no_disponibles TO role_almacen;
+GRANT SELECT ON view__materias_disponibles TO role_almacen;
+GRANT SELECT ON view__materias_disponibles TO role_produccion;
 
--- Productos con stock
+-- Lista de productos 
 CREATE OR REPLACE 
     DEFINER = role_view__cantidad_producto
 VIEW view__cantidad_producto AS
@@ -41,13 +41,12 @@ VIEW view__cantidad_producto AS
         precio_unidad,
         cantidad
     FROM Productos
-    WHERE 0 < cantidad
     ORDER BY precio_unidad;
 GRANT SELECT ON view__cantidad_producto TO role_ventas;
 GRANT SELECT ON view__cantidad_producto TO role_almacen;
 GRANT SELECT ON view__cantidad_producto TO role_produccion;
 
--- Ordenes pendientes o en proceso
+-- Lista de todas las ordenes
 CREATE OR REPLACE 
     DEFINER = role_view__ordenes_pendientes
 VIEW view__ordenes AS
@@ -74,7 +73,7 @@ VIEW view__condicion_estacion_trabajo AS
 GRANT SELECT ON view__condicion_estacion_trabajo TO role_produccion;
 GRANT SELECT ON view__condicion_estacion_trabajo TO role_mantenimiento;
 
--- Productos a ensamblar para completar ordenes pendientes
+-- Productos a ensamblar para completar ordenes pendientes o en proceso
 CREATE OR REPLACE 
     DEFINER = role_view__productos_ensamblar_pendientes
 VIEW view__productos_ensamblar_pendientes AS
@@ -85,7 +84,7 @@ VIEW view__productos_ensamblar_pendientes AS
     FROM 
         OrdenesProductos
         LEFT JOIN Productos USING(id_producto)
-    WHERE OrdenesProductos.estado = 'PENDIENTE'
+    WHERE OrdenesProductos.estado = 'PENDIENTE' OR OrdenesProductos.estado = 'PROCESANDO'
     GROUP BY OrdenesProductos.id_producto
     HAVING 0 < `cantidad_pendiente`;
 GRANT SELECT ON view__productos_ensamblar_pendientes TO role_almacen;
@@ -156,14 +155,3 @@ VIEW view__carga_trabajo_estacion AS
     ORDER BY `carga_trabajo` DESC;
 GRANT SELECT ON  view__carga_trabajo_estacion TO role_produccion;
 GRANT SELECT ON  view__carga_trabajo_estacion TO role_mantenimiento;
-
-CREATE OR REPLACE
-    DEFINER = role_view__list_productos
-VIEW view__list_productos AS 
-    SELECT 
-        id_producto, 
-        nombre 
-    FROM Productos
-    ORDER BY nombre;
-GRANT SELECT ON view__list_productos TO role_ventas;
-GRANT SELECT ON view__list_productos TO role_produccion;

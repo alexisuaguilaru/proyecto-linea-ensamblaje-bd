@@ -298,6 +298,7 @@ DELIMITER ;
 GRANT EXECUTE ON PROCEDURE sp__OrdenarMateriasPrimas TO role_sp__ordenar_materias_primas;
 GRANT EXECUTE ON PROCEDURE sp__OrdenarMateriasPrimas TO 'root'@'localhost';
 GRANT EXECUTE ON PROCEDURE sp__OrdenarMateriasPrimas TO role_almacen;
+GRANT EXECUTE ON PROCEDURE sp__OrdenarMateriasPrimas TO role_produccion;
 
 
 -- Procedimiento para actualizar la condición de funcionamiento de una estación de trabajo
@@ -344,6 +345,11 @@ BEGIN
         UPDATE EstacionesTrabajo
         SET condicion_funcionamiento = _nueva_condicion
         WHERE id_estacion_trabajo = _id_estacion_trabajo;
+
+        UPDATE EstacionesTrabajo
+        SET ultimo_mantenimiento = CURDATE()
+        WHERE id_estacion_trabajo = _id_estacion_trabajo;
+
         SET _actualizacion = 0;
     
     ELSE
