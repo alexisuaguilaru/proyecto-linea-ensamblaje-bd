@@ -10,12 +10,13 @@ CREATE OR REPLACE
 VIEW view__resumen_ventas AS
     SELECT 
         fecha_peticion, 
+        estado,
         COUNT(total) AS `num_ventas`,
         SUM(total) AS `total`,
         AVG(total) AS `promedio`
     FROM Ordenes
-    WHERE estado = 'PENDIENTE' AND TIMESTAMPDIFF(MONTH, fecha_peticion, CURDATE()) < 1
-    GROUP BY fecha_peticion
+    WHERE TIMESTAMPDIFF(MONTH, fecha_peticion, CURDATE()) < 1
+    GROUP BY fecha_peticion, estado
     ORDER BY fecha_peticion;
 GRANT SELECT ON view__resumen_ventas TO role_ventas;
 

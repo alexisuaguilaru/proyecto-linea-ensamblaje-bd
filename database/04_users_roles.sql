@@ -69,11 +69,16 @@ CREATE OR REPLACE ROLE role_sp__buscar_orden;
     GRANT SELECT(id_orden, id_producto, cantidad_unidades, subtotal) ON OrdenesProductos TO role_sp__buscar_orden;
     GRANT SELECT(id_producto, nombre) ON Productos TO role_sp__buscar_orden;
 
-CREATE OR REPLACE ROLE role_st__EliminarOrden;
-    GRANT SELECT(id_orden) ON Ordenes TO role_st__EliminarOrden;
-    GRANT SELECT(id_orden) ON OrdenesProductos TO role_st__EliminarOrden;
-    GRANT DELETE ON Ordenes TO role_st__EliminarOrden;
-    GRANT DELETE ON OrdenesProductos TO role_st__EliminarOrden;
+CREATE OR REPLACE ROLE role_st__eliminar_orden;
+    GRANT SELECT(id_orden) ON Ordenes TO role_st__eliminar_orden;
+    GRANT SELECT(id_orden) ON OrdenesProductos TO role_st__eliminar_orden;
+    GRANT DELETE ON Ordenes TO role_st__eliminar_orden;
+    GRANT DELETE ON OrdenesProductos TO role_st__eliminar_orden;
+
+CREATE OR REPLACE ROLE role_st__actualizar_orden;
+    GRANT SELECT(id_orden, estado) ON Ordenes TO role_st__actualizar_orden;
+    GRANT SELECT(id_orden, estado) ON OrdenesProductos TO role_st__actualizar_orden;
+    GRANT UPDATE(estado) ON Ordenes TO role_st__actualizar_orden;
 
 CREATE OR REPLACE ROLE role_sp__actualizar_productos_orden;
     GRANT SELECT(id_orden, id_producto, estado, cantidad_unidades) ON OrdenesProductos TO role_sp__actualizar_productos_orden;
