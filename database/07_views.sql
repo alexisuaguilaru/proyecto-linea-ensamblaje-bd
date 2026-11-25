@@ -47,18 +47,19 @@ GRANT SELECT ON view__cantidad_producto TO role_ventas;
 GRANT SELECT ON view__cantidad_producto TO role_almacen;
 GRANT SELECT ON view__cantidad_producto TO role_produccion;
 
--- Ordenes pendientes
+-- Ordenes pendientes o en proceso
 CREATE OR REPLACE 
     DEFINER = role_view__ordenes_pendientes
-VIEW view__ordenes_pendientes AS
+VIEW view__ordenes AS
     SELECT 
         id_orden,
-        fecha_peticion
+        comprador,
+        fecha_peticion,
+        estado
     FROM Ordenes
-    WHERE estado = 'PENDIENTE'
     ORDER BY fecha_peticion;
-GRANT SELECT ON view__cantidad_producto TO role_ventas;
-GRANT SELECT ON view__cantidad_producto TO role_produccion;
+GRANT SELECT ON view__ordenes TO role_ventas;
+GRANT SELECT ON view__ordenes TO role_produccion;
 
 -- Condición de cada estación de trabajo
 CREATE OR REPLACE 
@@ -70,8 +71,8 @@ VIEW view__condicion_estacion_trabajo AS
         condicion_funcionamiento 
     FROM EstacionesTrabajo
     ORDER BY condicion_funcionamiento DESC;
-GRANT SELECT ON view__cantidad_producto TO role_produccion;
-GRANT SELECT ON view__cantidad_producto TO role_mantenimiento;
+GRANT SELECT ON view__condicion_estacion_trabajo TO role_produccion;
+GRANT SELECT ON view__condicion_estacion_trabajo TO role_mantenimiento;
 
 -- Productos a ensamblar para completar ordenes pendientes
 CREATE OR REPLACE 
@@ -135,9 +136,9 @@ VIEW view__productos_sin_ensamblaje_posible AS
         LEFT JOIN EstacionesTrabajo USING(id_estacion_trabajo)
     WHERE EstacionesTrabajo.condicion_funcionamiento in ('FALLA', 'MANTENIMIENTO') 
     GROUP BY Productos.id_producto;
-GRANT SELECT ON view__tiempo_ensamblaje TO role_ventas;
-GRANT SELECT ON view__tiempo_ensamblaje TO role_produccion;
-GRANT SELECT ON view__tiempo_ensamblaje TO role_mantenimiento;
+GRANT SELECT ON view__productos_sin_ensamblaje_posible TO role_ventas;
+GRANT SELECT ON view__productos_sin_ensamblaje_posible TO role_produccion;
+GRANT SELECT ON view__productos_sin_ensamblaje_posible TO role_mantenimiento;
 
 -- Carga de trabajo por estación
 CREATE OR REPLACE 
@@ -155,3 +156,14 @@ VIEW view__carga_trabajo_estacion AS
     ORDER BY `carga_trabajo` DESC;
 GRANT SELECT ON  view__carga_trabajo_estacion TO role_produccion;
 GRANT SELECT ON  view__carga_trabajo_estacion TO role_mantenimiento;
+
+CREATE OR REPLACE
+    DEFINER = role_view__list_productos
+VIEW view__list_productos AS 
+    SELECT 
+        id_producto, 
+        nombre 
+    FROM Productos
+    ORDER BY nombre;
+GRANT SELECT ON view__list_productos TO role_ventas;
+GRANT SELECT ON view__list_productos TO role_produccion;

@@ -64,6 +64,17 @@ CREATE OR REPLACE ROLE role_sp__crear_ordenes;
     GRANT SELECT(id_producto, precio_unidad) ON Productos TO role_sp__crear_ordenes;
     GRANT CREATE TEMPORARY TABLES ON LineaEnsamblaje.* TO role_sp__crear_ordenes;
 
+CREATE OR REPLACE ROLE role_sp__buscar_orden;
+    GRANT SELECT(id_orden, total) ON Ordenes TO role_sp__buscar_orden;
+    GRANT SELECT(id_orden, id_producto, cantidad_unidades, subtotal) ON OrdenesProductos TO role_sp__buscar_orden;
+    GRANT SELECT(id_producto, nombre) ON Productos TO role_sp__buscar_orden;
+
+CREATE OR REPLACE ROLE role_st__EliminarOrden;
+    GRANT SELECT(id_orden) ON Ordenes TO role_st__EliminarOrden;
+    GRANT SELECT(id_orden) ON OrdenesProductos TO role_st__EliminarOrden;
+    GRANT DELETE ON Ordenes TO role_st__EliminarOrden;
+    GRANT DELETE ON OrdenesProductos TO role_st__EliminarOrden;
+
 CREATE OR REPLACE ROLE role_sp__actualizar_productos_orden;
     GRANT SELECT(id_orden, id_producto, estado, cantidad_unidades) ON OrdenesProductos TO role_sp__actualizar_productos_orden;
     GRANT SELECT(id_producto, cantidad) ON Productos TO role_sp__actualizar_productos_orden;
@@ -97,7 +108,7 @@ CREATE OR REPLACE ROLE role_view__cantidad_producto;
     GRANT SELECT(id_producto, nombre, precio_unidad, cantidad) ON Productos TO role_view__cantidad_producto;
 
 CREATE OR REPLACE ROLE role_view__ordenes_pendientes;
-    GRANT SELECT(id_orden, fecha_peticion, estado) ON Ordenes TO role_view__ordenes_pendientes;
+    GRANT SELECT(id_orden, comprador, fecha_peticion, estado) ON Ordenes TO role_view__ordenes_pendientes;
 
 CREATE OR REPLACE ROLE role_view__condicion_estacion_trabajo;
     GRANT SELECT(id_estacion_trabajo, nombre, condicion_funcionamiento) ON EstacionesTrabajo TO role_view__condicion_estacion_trabajo;
@@ -122,3 +133,6 @@ CREATE OR REPLACE ROLE role_view__productos_sin_ensamblaje_posible;
 CREATE OR REPLACE ROLE role_view__carga_trabajo_estacion;
     GRANT SELECT(id_estacion_trabajo, id_producto, tiempo_completar_operacion) ON EtapasProduccion TO role_view__carga_trabajo_estacion;
     GRANT SELECT(id_estacion_trabajo, nombre) ON EstacionesTrabajo TO role_view__carga_trabajo_estacion;
+
+CREATE OR REPLACE ROLE role_view__list_productos;
+    GRANT SELECT(id_producto, nombre) ON Productos TO role_view__list_productos;

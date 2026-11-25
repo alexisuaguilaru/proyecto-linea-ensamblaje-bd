@@ -74,6 +74,7 @@ CREATE TABLE IF NOT EXISTS EtapasProduccion (
 CREATE TABLE IF NOT EXISTS Ordenes (
     id_orden UUID DEFAULT UUID_v7() PRIMARY KEY,
     fecha_peticion DATE NOT NULL,
+    fecha_completada DATE,
     estado ENUM('PENDIENTE', 'PROCESANDO', 'COMPLETADA') NOT NULL DEFAULT 'PENDIENTE',
     total DECIMAL(16,2) NOT NULL CHECK(0 < total),
     comprador VARCHAR(256) NOT NULL

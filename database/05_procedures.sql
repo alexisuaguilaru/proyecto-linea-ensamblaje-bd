@@ -62,6 +62,80 @@ GRANT EXECUTE ON PROCEDURE sp__CrearOrden TO 'root'@'localhost';
 GRANT EXECUTE ON PROCEDURE sp__CrearOrden TO role_ventas;
 
 
+-- Procedimiento para buscar una orden y obtener el precio total y los productos que la componen
+-- Devuelve el estado de la búsqueda donde:
+-- -- 0: Búsqueda correcta
+-- -- 1: No existe orden con tal ID
+DELIMITER //
+CREATE OR REPLACE
+    DEFINER = role_sp__buscar_orden
+PROCEDURE sp__BuscarOrden (
+    IN _id_orden UUID,
+    OUT _busqueda TINYINT 
+)
+BEGIN 
+    DECLARE _existe_orden TINYINT;
+
+    SELECT COUNT(id_orden) INTO _existe_orden
+    FROM Ordenes
+    WHERE id_orden = _id_orden;
+
+    IF _existe_orden=1 THEN
+        SET _busqueda = 0;
+
+        SELECT total AS total_orden
+        FROM Ordenes
+        WHERE id_orden = _id_orden;
+
+        SELECT 
+            p.nombre AS nombre_producto,
+            o_p.cantidad_unidades AS unidades_producto,
+            o_p.subtotal AS subtotal_product
+        FROM OrdenesProductos AS o_p
+            LEFT JOIN Productos AS p USING (id_producto)
+        WHERE o_p.id_orden = _id_orden;
+    ELSE
+        SET _busqueda = -1;
+    END IF;
+END // 
+DELIMITER ;
+GRANT EXECUTE ON PROCEDURE sp__BuscarOrden TO role_sp__buscar_orden;
+GRANT EXECUTE ON PROCEDURE sp__BuscarOrden TO 'root'@'localhost';
+GRANT EXECUTE ON PROCEDURE sp__BuscarOrden TO role_ventas;
+
+
+-- Procedimiento para eliminar una orden dada su ID
+-- Devuelve el estado de la eliminación donde:
+-- -- 0: Eliminación correcta
+-- -- 1: No existe orden con tal ID
+DELIMITER //
+CREATE OR REPLACE
+    DEFINER = role_st__EliminarOrden
+PROCEDURE st__EliminarOrden(
+    IN _id_orden UUID,
+    OUT _eliminacion TINYINT 
+)
+BEGIN
+    DECLARE _existe_orden TINYINT;
+
+    SELECT COUNT(id_orden) INTO _existe_orden
+    FROM Ordenes
+    WHERE id_orden = _id_orden;
+
+    IF _existe_orden=1 THEN
+        DELETE FROM Ordenes
+        WHERE id_orden = _id_orden;
+        SET _eliminacion = 0;
+    ELSE
+        SET _eliminacion = -1;
+    END IF;
+END //
+DELIMITER ;
+GRANT EXECUTE ON PROCEDURE st__EliminarOrden TO role_st__EliminarOrden;
+GRANT EXECUTE ON PROCEDURE st__EliminarOrden TO 'root'@'localhost';
+GRANT EXECUTE ON PROCEDURE st__EliminarOrden TO role_ventas;
+
+
 -- Procedimiento para actualizar el estado de los productos en una orden
 -- Devuelve el estado de la actualización realizada donde: 
 -- -- 0: Actualización correctamente

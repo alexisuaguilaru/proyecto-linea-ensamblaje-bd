@@ -1,0 +1,4 @@
+--------------------
+-- ETAPA 09: Definición de triggers de la Base de Datos.
+--  
+--------------------
