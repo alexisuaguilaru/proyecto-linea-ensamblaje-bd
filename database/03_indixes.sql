@@ -1,17 +1,13 @@
 --------------------
 -- ETAPA 03: Indices de la Base de Datos.
---  Los indices considerados son para optimizar consultas, vistas y funciones.
+--  Los indices considerados son para optimizar consultas, vistas y procedimientos.
 --  No se crean indices en tablas transitivas con una alta actividad de escritura.
 --------------------
-
--- -- Tabla de `Proveedores`
-CREATE OR REPLACE INDEX idx_proveedores_nombre ON Proveedores (nombre);
 
 -- -- Tabla de `MateriasPrimas`
 CREATE OR REPLACE INDEX idx_materias_cantidad ON MateriasPrimas (cantidad);
 
 -- -- Tabla de `Productos`
-CREATE OR REPLACE INDEX idx_productos_precio_unidad ON Productos (precio_unidad);
 CREATE OR REPLACE INDEX idx_productos_cantidad ON Productos (cantidad);
 
 -- -- Tabla de `EstacionesTrabajo`

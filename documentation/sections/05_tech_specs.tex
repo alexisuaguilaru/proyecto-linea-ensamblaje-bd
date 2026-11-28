@@ -50,7 +50,9 @@
         decisiones importantes.  Se crearon los roles para los departamentos de: ventas, 
         almacenamiento, producción y mantenimiento. Adicional, se crearon dos usuarios, 
         gerente y empleado, en cada uno los cuales podrán consultar las vistas posteriormente 
-        definidas así como emplear ciertos procedimientos almacenados. \\
+        definidas así como emplear ciertos procedimientos almacenados; los de tipo empleado 
+        solamente puede hacer uso de las vistas y procedimientos mientras que los de tipo 
+        de gerentes tienen permisos de lectura a las tablas de forma directa.\\
 
         Con el fin de añadir una capa de seguridad sobre las vistas y procedimientos almacenados, 
         se definen roles específicos para ejecutar las instrucciones SQL en sus definiciones. Esto 
@@ -88,6 +90,9 @@
     
     % \subsection{Funciones}
         % -
+
+    % \subsection{Transacciones}
+        % -
     
     \subsection{Vistas}
         Las vistas definidas en la base de datos cumplen con el objetivo de visualizar 
@@ -103,7 +108,16 @@
         de esta información es empleada también en los procedimientos almacenados para 
         integrar las reglas de negocio en su definición sin tener que reescribir consultas.
     
-    % \subsection{Indices}
+    \subsection{Indices}
+        Aunque varias de las consultas y procedimientos principales emplean llaves primarias, 
+        los indices considerados permiten realizar un filtrado eficiente sobre el estado 
+        de las ordenes y estaciones de trabajo, así como las cantidades de productos y materias 
+        primas, esto con el fin de procesar de mejor manera las consultadas relacionadas con 
+        la disponibilidad y requisitos para completar ordenes pendientes. También se considera 
+        la creación de un indice sobre la fecha de petición de una orden para generar resúmenes 
+        de ganancias y ventas en periodos definidos de forma más eficiente.  
+
+    % \subsection{Triggers}
         % -
 
     \subsection{Requerimientos, Instalación y Uso}
