@@ -1,4 +1,5 @@
 import json
+import datetime
 
 from mimesis import Schema
 import pandas as pd
@@ -19,6 +20,7 @@ def get_data_orders(
 
     schema = Schema(schema=schema_definition, iterations=num_orders)
     orders = schema.create()
+
     for order in orders:
         id_productos = order.pop("id_productos")
         cantidad_productos = order.pop("cantidad_productos")
@@ -26,4 +28,6 @@ def get_data_orders(
         order["productos"] = json.dumps(products)
     
     df_orders = pd.DataFrame(data=orders)
+    current_date = datetime.date.today()
+    df_orders.query("fecha_peticion <= @current_date", inplace=True)
     return df_orders

@@ -1,6 +1,7 @@
 import io
 from typing import Any
 import datetime
+from pathlib import Path
 
 import pandas as pd
 import numpy as np
@@ -8,20 +9,23 @@ import numpy as np
 def dump_data_to_dml_file(
         sql_file: io.TextIOWrapper, 
         table: pd.DataFrame,
+        last_table: bool,
     ) -> None:
     sql_file.write(_insert_dml_header(table))
-    sql_file.write(_insert_dml_values(table))
+    sql_file.write(_insert_dml_values(table, last_table))
 
 def dump_orders_to_orders_file(
         sql_file: io.TextIOWrapper, 
         orders_data: pd.DataFrame,
     ) -> None:
     procedure_call = "CALL sp__CrearOrden('{comprador}', '{fecha_peticion}', '{productos}', @id_orden);\n"
-    current_date = datetime.date.today()
-    for order in map(dict, orders_data.iloc):
-        if order["fecha_peticion"] <= current_date:
-            create_order = procedure_call.format_map(order)
-            sql_file.write(create_order)
+    for order in map(dict, orders_data.iloc[:-1].iloc):
+        create_order = procedure_call.format_map(order)
+        sql_file.write(create_order)
+
+    order = dict(orders_data.iloc[-1])
+    create_order = procedure_call.format_map(order)[:-1]
+    sql_file.write(create_order)
 
 def insert_dml_comments_header(
         sql_file: io.TextIOWrapper,
@@ -49,18 +53,27 @@ def insert_orders_comments_header(
     )
     sql_file.write(comments_header)
 
+def write_sql_script(script_sql: io.TextIOWrapper, database_path: Path) -> None:
+    for file_sql in database_path.iterdir():
+        with open(file_sql, "r", encoding="utf8") as sql:
+            script_sql.write(sql.read())
+            script_sql.write("\n\n\n")
+
 def _insert_dml_header(table: pd.DataFrame) -> str:
     table_name = table.__table_name__
     columns = ", ".join(table.columns)
     return f"INSERT INTO {table_name} ({columns}) VALUES \n"
 
-def _insert_dml_values(table: pd.DataFrame) -> str:
+def _insert_dml_values(table: pd.DataFrame, last_table: bool) -> str:
     inserts = ""
     for row in table.iloc:
         insert = ", ".join((_stringify(value) for value in row))
         inserts += f"\t({insert}),\n"
-    
-    inserts = inserts[:-2]+";\n\n"
+
+    if not last_table:
+        inserts = inserts[:-2]+";\n\n"
+    else:
+        inserts = inserts[:-2]+";"
     return inserts
 
 def _stringify(value: Any) -> str:
