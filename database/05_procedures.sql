@@ -18,6 +18,8 @@ PROCEDURE sp__CrearOrden (
 BEGIN 
     DECLARE _total DECIMAL(16,2);
 
+    SET _id_orden = UUID_v7();
+
     IF _fecha_peticion IS NULL THEN
         SET _fecha_peticion = CURDATE();
     END IF;
@@ -49,8 +51,6 @@ BEGIN
     IF _total IS NULL THEN
         SET _id_orden = NULL;
     ELSE 
-        SET _id_orden = UUID_v7();
-
         INSERT INTO Ordenes (id_orden, fecha_peticion, comprador, total) 
         VALUES (_id_orden, _fecha_peticion, _comprador, _total);
 
@@ -137,72 +137,6 @@ DELIMITER ;
 GRANT EXECUTE ON PROCEDURE st__EliminarOrden TO role_st__eliminar_orden;
 GRANT EXECUTE ON PROCEDURE st__EliminarOrden TO 'root'@'localhost';
 GRANT EXECUTE ON PROCEDURE st__EliminarOrden TO role_ventas;
-
--- Procedimiento para actualizar el estado de una orden realizando la actualización lógica y consumo de los productos disponibles
--- -- 0: Actualización correcta. Suficiente productos disponibles
--- -- -1: La ID de la orden no existe. Productos en inventario insuficientes
-DELIMITER //
-CREATE OR REPLACE 
-    DEFINER = role_st__actualizar_orden
-PROCEDURE st__ActualizarOrden(
-    IN _id_orden UUID,
-    IN _nuevo_estado ENUM('PENDIENTE', 'PROCESANDO', 'COMPLETADA'),
-    OUT _actualizacion TINYINT 
-)
-BEGIN
-    DECLARE _estado_actual VARCHAR(16);
-    DECLARE _orden_productos_totales INT;
-    DECLARE _orden_productos_procesando INT;
-    DECLARE _orden_productos_completadas INT;
-
-    SELECT estado INTO _estado_actual
-    FROM Ordenes
-    WHERE id_orden = _id_orden;
-
-    IF _estado_actual IS NULL THEN 
-        SET _actualizacion = -1;
-
-    ELSEIF _estado_actual = 'PENDIENTE' AND _nuevo_estado = 'PROCESANDO' THEN
-        SELECT COUNT(id_orden) INTO _orden_productos_procesando
-        FROM OrdenesProductos
-        WHERE id_orden = _id_orden AND estado = 'PROCESANDO';
-
-        IF 0<_orden_productos_procesando THEN
-            UPDATE Ordenes
-            SET estado = 'PROCESANDO'
-            WHERE id_orden = _id_orden;
-            SET _actualizacion = 0;
-        ELSE 
-            SET _actualizacion = -1;
-        END IF;
-
-    ELSEIF _estado_actual = 'PROCESANDO' AND _nuevo_estado = 'COMPLETADA' THEN
-        SELECT COUNT(id_orden) INTO _orden_productos_completadas
-        FROM OrdenesProductos
-        WHERE id_orden = _id_orden AND estado = 'COMPLETADA';
-
-        SELECT COUNT(id_orden) INTO _orden_productos_totales
-        FROM OrdenesProductos
-        WHERE id_orden = _id_orden;
-
-        IF _orden_productos_completadas=_orden_productos_totales THEN
-            UPDATE Ordenes
-            SET estado = 'COMPLETADA'
-            WHERE id_orden = _id_orden;
-            SET _actualizacion = 0;
-        ELSE
-            SET _actualizacion = -1;
-        END IF;
-
-    ELSE
-        SET _actualizacion = -1;
-    END IF;
-END //
-DELIMITER ; 
-GRANT EXECUTE ON PROCEDURE st__ActualizarOrden TO role_st__actualizar_orden;
-GRANT EXECUTE ON PROCEDURE st__ActualizarOrden TO 'root'@'localhost';
-GRANT EXECUTE ON PROCEDURE st__ActualizarOrden TO role_ventas;
-GRANT EXECUTE ON PROCEDURE st__ActualizarOrden TO role_produccion;
 
 
 -- Procedimiento para actualizar el estado de los productos en una orden
