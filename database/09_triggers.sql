@@ -5,7 +5,7 @@
 
 -- Trigger para actualizar el estado de una orden según las actualizaciones que se realicen a sus productos que la conforman
 DELIMITER //
-CREATE OR REPLACE TRIGGER trg_actualizar_estado_orden
+CREATE OR REPLACE TRIGGER trg__actualizar_estado_orden
 AFTER UPDATE ON OrdenesProductos FOR EACH ROW
 BEGIN 
     DECLARE _productos_orden_total INT;
@@ -33,6 +33,19 @@ BEGIN
             SET fecha_completada = CURDATE()
             WHERE id_orden = OLD.id_orden;
         END IF;
+    END IF;
+END //
+DELIMITER ;
+
+
+-- Trigger para generar un historial de los mantenimientos aplicados a las estaciones de trabajo
+DELIMITER //
+CREATE OR REPLACE TRIGGER trg__actualizar_historial_mantenimiento
+AFTER UPDATE ON EstacionesTrabajo FOR EACH ROW
+BEGIN 
+    IF OLD.condicion_funcionamiento = 'MANTENIMIENTO' AND NEW.condicion_funcionamiento = 'EXCELENTE' THEN
+        INSERT INTO HistorialMantenimientoEstacionesTrabajo (id_estacion_trabajo, fecha_mantenimiento) 
+        VALUES (NEW.id_estacion_trabajo, NEW.ultimo_mantenimiento);
     END IF;
 END //
 DELIMITER ;

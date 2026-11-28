@@ -62,6 +62,12 @@ CREATE TABLE IF NOT EXISTS EstacionesTrabajo (
     tiempo_evaluacion DECIMAL(3,2) NOT NULL CHECK(0 < tiempo_evaluacion)
 );
 
+CREATE TABLE IF NOT EXISTS HistorialMantenimientoEstacionesTrabajo(
+    id_estacion_trabajo INT NOT NULL,
+    fecha_mantenimiento DATE NOT NULL,
+    CONSTRAINT fk_id_mantenimiento_estacion_trabajo FOREIGN KEY (id_estacion_trabajo) REFERENCES EstacionesTrabajo(id_estacion_trabajo) ON DELETE CASCADE
+);
+
 CREATE TABLE IF NOT EXISTS EtapasProduccion (
     id_producto INT NOT NULL,
     id_estacion_trabajo INT NOT NULL,
@@ -84,6 +90,7 @@ CREATE TABLE IF NOT EXISTS OrdenesProductos (
     id_orden UUID NOT NULL,
     id_producto INT NOT NULL,
     cantidad_unidades INT NOT NULL CHECK(0 < cantidad_unidades),
+    fecha_completada DATE,
     estado ENUM('PENDIENTE', 'PROCESANDO', 'COMPLETADA') NOT NULL DEFAULT 'PENDIENTE',
     subtotal DECIMAL(13,2) NOT NULL CHECK(0 < subtotal),
     CONSTRAINT fk_id_ordenes_orden FOREIGN KEY (id_orden) REFERENCES Ordenes(id_orden) ON DELETE CASCADE,

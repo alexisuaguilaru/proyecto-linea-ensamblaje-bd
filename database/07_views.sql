@@ -4,10 +4,10 @@
 --  Configuración de los privilegios para que los roles representativos puedan SELECT sus respectivas vistas
 --------------------
 
--- Ventas resumidas del último mes
+-- Resumes de ordenes del último mes
 CREATE OR REPLACE 
-    DEFINER = role_view__resumen_ventas
-VIEW view__resumen_ventas AS
+    DEFINER = role_view__resumen_ordenes
+VIEW view__resumen_ordenes AS
     SELECT 
         fecha_peticion, 
         estado,
@@ -18,7 +18,7 @@ VIEW view__resumen_ventas AS
     WHERE TIMESTAMPDIFF(MONTH, fecha_peticion, CURDATE()) < 1
     GROUP BY fecha_peticion, estado
     ORDER BY fecha_peticion;
-GRANT SELECT ON view__resumen_ventas TO role_ventas;
+GRANT SELECT ON view__resumen_ordenes TO role_ventas;
 
 -- Materias primas disponibles
 CREATE OR REPLACE 

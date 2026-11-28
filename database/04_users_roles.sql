@@ -103,8 +103,8 @@ CREATE OR REPLACE ROLE role_sp__actualizar_condicion_estacion_trabajo;
     GRANT UPDATE(condicion_funcionamiento, ultimo_mantenimiento) ON EstacionesTrabajo TO role_sp__actualizar_condicion_estacion_trabajo;
 
 -- Roles asociados a vistas
-CREATE OR REPLACE ROLE role_view__resumen_ventas;
-    GRANT SELECT(fecha_peticion, total, estado) ON Ordenes TO role_view__resumen_ventas;
+CREATE OR REPLACE ROLE role_view__resumen_ordenes;
+    GRANT SELECT(fecha_peticion, total, estado) ON Ordenes TO role_view__resumen_ordenes;
 
 CREATE OR REPLACE ROLE role_view__materias_disponibles;
     GRANT SELECT(nombre, cantidad) ON MateriasPrimas TO role_view__materias_disponibles;

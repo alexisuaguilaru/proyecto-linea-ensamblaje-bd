@@ -185,6 +185,10 @@ BEGIN
             SET estado = _nuevo_estado
             WHERE id_orden = _id_orden AND id_producto = _id_producto;
 
+            UPDATE OrdenesProductos
+            SET fecha_completada = CURDATE()
+            WHERE id_orden = _id_orden AND id_producto = _id_producto;
+
             UPDATE Productos
             SET cantidad = cantidad-_unidades_orden
             WHERE id_producto = _id_producto;
