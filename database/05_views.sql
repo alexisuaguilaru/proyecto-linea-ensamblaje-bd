@@ -1,5 +1,5 @@
 --------------------
--- ETAPA 07: Definición de vistas representativas de la Base de Datos.
+-- ETAPA 05: Definición de vistas representativas de la Base de Datos.
 --  Vistas empleadas para presentar los datos en una UI 
 --  Configuración de los privilegios para que los roles representativos puedan SELECT sus respectivas vistas
 --------------------

@@ -65,6 +65,20 @@
         proporciona los privilegios necesarios para seleccionarlas y ejecutarlos, alineándose 
         con la futura integración de una interfaz (paneles y dashboards) para visualizar los 
         datos de una forma más conveniente.
+
+    \subsection{Vistas}
+        Las vistas definidas en la base de datos cumplen con el objetivo de visualizar 
+        y leer de forma sencilla información relevante para el personal, a modo que les 
+        permita accionar según el estado de sus respectivos departamentos o de la propia 
+        empresa. Como se mencionó, algunas de estas vistas son compartidas por más de 
+        usuario o rol, esto para que exista una mejor comunicación basada en datos entre 
+        los departamentos.\\
+
+        Las vistas consideras permiten obtener la información relacionada a las ordenes 
+        completadas y pendientes, productos a producir y su disponibilidad, la condición y 
+        demanda de las estaciones de trabajo, y las materias primas disponibles. Parte 
+        de esta información es empleada también en los procedimientos almacenados para 
+        integrar las reglas de negocio en su definición sin tener que reescribir consultas.
     
     \subsection{Procedimientos Almacenados}
         Los procedimientos definidos tiene el propósito de insertar, actualizar y eliminar datos 
@@ -93,20 +107,6 @@
 
     % \subsection{Transacciones}
         % -
-    
-    \subsection{Vistas}
-        Las vistas definidas en la base de datos cumplen con el objetivo de visualizar 
-        y leer de forma sencilla información relevante para el personal, a modo que les 
-        permita accionar según el estado de sus respectivos departamentos o de la propia 
-        empresa. Como se mencionó, algunas de estas vistas son compartidas por más de 
-        usuario o rol, esto para que exista una mejor comunicación basada en datos entre 
-        los departamentos.\\
-
-        Las vistas consideras permiten obtener la información relacionada a las ordenes 
-        completadas y pendientes, productos a producir y su disponibilidad, la condición y 
-        demanda de las estaciones de trabajo, y las materias primas disponibles. Parte 
-        de esta información es empleada también en los procedimientos almacenados para 
-        integrar las reglas de negocio en su definición sin tener que reescribir consultas.
     
     \subsection{Indices}
         Aunque varias de las consultas y procedimientos principales emplean llaves primarias, 

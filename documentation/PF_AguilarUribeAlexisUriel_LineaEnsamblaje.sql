@@ -62,6 +62,12 @@ CREATE TABLE IF NOT EXISTS EstacionesTrabajo (
     tiempo_evaluacion DECIMAL(3,2) NOT NULL CHECK(0 < tiempo_evaluacion)
 );
 
+CREATE TABLE IF NOT EXISTS HistorialMantenimientoEstacionesTrabajo(
+    id_estacion_trabajo INT NOT NULL,
+    fecha_mantenimiento DATE NOT NULL,
+    CONSTRAINT fk_id_mantenimiento_estacion_trabajo FOREIGN KEY (id_estacion_trabajo) REFERENCES EstacionesTrabajo(id_estacion_trabajo) ON DELETE CASCADE
+);
+
 CREATE TABLE IF NOT EXISTS EtapasProduccion (
     id_producto INT NOT NULL,
     id_estacion_trabajo INT NOT NULL,
@@ -84,6 +90,7 @@ CREATE TABLE IF NOT EXISTS OrdenesProductos (
     id_orden UUID NOT NULL,
     id_producto INT NOT NULL,
     cantidad_unidades INT NOT NULL CHECK(0 < cantidad_unidades),
+    fecha_completada DATE,
     estado ENUM('PENDIENTE', 'PROCESANDO', 'COMPLETADA') NOT NULL DEFAULT 'PENDIENTE',
     subtotal DECIMAL(13,2) NOT NULL CHECK(0 < subtotal),
     CONSTRAINT fk_id_ordenes_orden FOREIGN KEY (id_orden) REFERENCES Ordenes(id_orden) ON DELETE CASCADE,
@@ -2037,8 +2044,8 @@ CREATE OR REPLACE ROLE role_sp__actualizar_condicion_estacion_trabajo;
     GRANT UPDATE(condicion_funcionamiento, ultimo_mantenimiento) ON EstacionesTrabajo TO role_sp__actualizar_condicion_estacion_trabajo;
 
 -- Roles asociados a vistas
-CREATE OR REPLACE ROLE role_view__resumen_ventas;
-    GRANT SELECT(fecha_peticion, total, estado) ON Ordenes TO role_view__resumen_ventas;
+CREATE OR REPLACE ROLE role_view__resumen_ordenes;
+    GRANT SELECT(fecha_peticion, total, estado) ON Ordenes TO role_view__resumen_ordenes;
 
 CREATE OR REPLACE ROLE role_view__materias_disponibles;
     GRANT SELECT(nombre, cantidad) ON MateriasPrimas TO role_view__materias_disponibles;
@@ -2075,7 +2082,318 @@ CREATE OR REPLACE ROLE role_view__carga_trabajo_estacion;
 
 
 --------------------
--- ETAPA 05: Procedimiento almacenados de la Base de Datos.
+-- ETAPA 05: Definición de vistas representativas de la Base de Datos.
+--  Vistas empleadas para presentar los datos en una UI 
+--  Configuración de los privilegios para que los roles representativos puedan SELECT sus respectivas vistas
+--------------------
+
+-- Resumes de ordenes del último mes
+CREATE OR REPLACE 
+    DEFINER = role_view__resumen_ordenes
+VIEW view__resumen_ordenes AS
+    SELECT 
+        fecha_peticion, 
+        estado,
+        COUNT(total) AS `num_ventas`,
+        SUM(total) AS `total`,
+        AVG(total) AS `promedio`
+    FROM Ordenes
+    WHERE TIMESTAMPDIFF(MONTH, fecha_peticion, CURDATE()) < 1
+    GROUP BY fecha_peticion, estado
+    ORDER BY fecha_peticion;
+GRANT SELECT ON view__resumen_ordenes TO role_ventas;
+
+-- Materias primas disponibles
+CREATE OR REPLACE 
+    DEFINER = role_view__materias_disponibles
+VIEW view__materias_disponibles AS
+    SELECT
+        nombre,
+        cantidad
+    FROM MateriasPrimas
+    ORDER BY cantidad;
+GRANT SELECT ON view__materias_disponibles TO role_almacen;
+GRANT SELECT ON view__materias_disponibles TO role_produccion;
+
+-- Lista de productos 
+CREATE OR REPLACE 
+    DEFINER = role_view__cantidad_producto
+VIEW view__cantidad_producto AS
+    SELECT 
+        id_producto,
+        nombre,
+        precio_unidad,
+        cantidad
+    FROM Productos
+    ORDER BY precio_unidad;
+GRANT SELECT ON view__cantidad_producto TO role_ventas;
+GRANT SELECT ON view__cantidad_producto TO role_almacen;
+GRANT SELECT ON view__cantidad_producto TO role_produccion;
+
+-- Lista de todas las ordenes
+CREATE OR REPLACE 
+    DEFINER = role_view__ordenes_pendientes
+VIEW view__ordenes AS
+    SELECT 
+        id_orden,
+        comprador,
+        fecha_peticion,
+        estado
+    FROM Ordenes
+    ORDER BY fecha_peticion;
+GRANT SELECT ON view__ordenes TO role_ventas;
+GRANT SELECT ON view__ordenes TO role_produccion;
+
+-- Condición de cada estación de trabajo
+CREATE OR REPLACE 
+    DEFINER = role_view__condicion_estacion_trabajo
+VIEW view__condicion_estacion_trabajo AS
+    SELECT
+        id_estacion_trabajo,
+        nombre,
+        condicion_funcionamiento 
+    FROM EstacionesTrabajo
+    ORDER BY condicion_funcionamiento DESC;
+GRANT SELECT ON view__condicion_estacion_trabajo TO role_produccion;
+GRANT SELECT ON view__condicion_estacion_trabajo TO role_mantenimiento;
+
+-- Productos a ensamblar para completar ordenes pendientes o en proceso
+CREATE OR REPLACE 
+    DEFINER = role_view__productos_ensamblar_pendientes
+VIEW view__productos_ensamblar_pendientes AS
+    SELECT 
+        OrdenesProductos.id_producto,
+        Productos.nombre,
+        SUM(OrdenesProductos.cantidad_unidades)-Productos.cantidad AS `cantidad_pendiente`
+    FROM 
+        OrdenesProductos
+        LEFT JOIN Productos USING(id_producto)
+    WHERE OrdenesProductos.estado = 'PENDIENTE' OR OrdenesProductos.estado = 'PROCESANDO'
+    GROUP BY OrdenesProductos.id_producto
+    HAVING 0 < `cantidad_pendiente`;
+GRANT SELECT ON view__productos_ensamblar_pendientes TO role_almacen;
+GRANT SELECT ON view__productos_ensamblar_pendientes TO role_produccion;
+GRANT SELECT ON view__productos_ensamblar_pendientes TO role_view__carga_trabajo_estacion;
+
+-- Productos por demanda
+CREATE OR REPLACE 
+    DEFINER = role_view__demanda_productos
+VIEW view__demanda_productos AS
+    SELECT 
+        OrdenesProductos.id_producto,
+        Productos.nombre,
+        SUM(OrdenesProductos.cantidad_unidades) AS `demanda`
+    FROM 
+        OrdenesProductos
+        LEFT JOIN Productos USING(id_producto)
+    GROUP BY OrdenesProductos.id_producto
+    ORDER BY demanda DESC;
+GRANT SELECT ON view__demanda_productos TO role_ventas;
+GRANT SELECT ON view__demanda_productos TO role_produccion;
+
+-- Tiempo requerido para completar el ensamblaje de un producto
+CREATE OR REPLACE 
+    DEFINER = role_view__tiempo_ensamblaje
+VIEW view__tiempo_ensamblaje AS
+    SELECT
+        EtapasProduccion.id_producto,
+        Productos.nombre,
+        SUM(EtapasProduccion.tiempo_completar_operacion) AS `tiempo_ensamblaje`
+    FROM 
+        EtapasProduccion
+        LEFT JOIN Productos USING(id_producto)
+    GROUP BY EtapasProduccion.id_producto
+    ORDER BY `tiempo_ensamblaje`;
+GRANT SELECT ON view__tiempo_ensamblaje TO role_almacen;
+GRANT SELECT ON view__tiempo_ensamblaje TO role_produccion;
+
+-- Productos que no se puede fabricar debido a que alguna de sus estaciones de trabajo no está funcionando
+CREATE OR REPLACE 
+    DEFINER = role_view__productos_sin_ensamblaje_posible
+VIEW view__productos_sin_ensamblaje_posible AS
+    SELECT 
+        p.id_producto AS id_producto,
+        e_t.id_estacion_trabajo AS id_estacion_trabajo,
+        e_t.condicion_funcionamiento AS condicion_funcionamiento
+    FROM 
+        Productos AS p
+        LEFT JOIN EtapasProduccion AS e_p USING(id_producto)
+        LEFT JOIN EstacionesTrabajo AS e_t USING(id_estacion_trabajo)
+    WHERE e_t.condicion_funcionamiento in ('FALLA', 'MANTENIMIENTO');
+GRANT SELECT ON view__productos_sin_ensamblaje_posible TO role_ventas;
+GRANT SELECT ON view__productos_sin_ensamblaje_posible TO role_produccion;
+GRANT SELECT ON view__productos_sin_ensamblaje_posible TO role_mantenimiento;
+GRANT SELECT ON view__productos_sin_ensamblaje_posible TO role_sp__producir_producto;
+
+-- Carga de trabajo por estación
+CREATE OR REPLACE 
+    DEFINER = role_view__carga_trabajo_estacion
+VIEW view__carga_trabajo_estacion AS
+    SELECT 
+        EtapasProduccion.id_estacion_trabajo,
+        EstacionesTrabajo.nombre,
+        SUM(EtapasProduccion.tiempo_completar_operacion*productos_pendientes.cantidad_pendiente) AS `carga_trabajo`
+    FROM 
+        view__productos_ensamblar_pendientes AS productos_pendientes
+        LEFT JOIN EtapasProduccion USING(id_producto)
+        LEFT JOIN EstacionesTrabajo USING(id_estacion_trabajo)
+    GROUP BY EtapasProduccion.id_estacion_trabajo
+    ORDER BY `carga_trabajo` DESC;
+GRANT SELECT ON  view__carga_trabajo_estacion TO role_produccion;
+GRANT SELECT ON  view__carga_trabajo_estacion TO role_mantenimiento;
+
+
+--------------------
+-- ETAPA 06: Población de tablas de `Ordenes` y `OrdenesProductos`.
+--  Poblado de las tablas empleando el procedimiento almacenado `CrearOrden`
+--  Los datos fueron escogidos de forma aleatoria usando `mimesis` y los datos previamente generados
+--  El proceso completo en código se encuentra en la carpeta `./data` del proyecto
+--------------------
+
+CALL sp__CrearOrden('Pueblo Mercado', '2026-11-26', '[{"id_producto": 100754, "cantidad_unidades": 3}, {"id_producto": 340702, "cantidad_unidades": 16}, {"id_producto": 726072, "cantidad_unidades": 16}, {"id_producto": 922695, "cantidad_unidades": 10}, {"id_producto": 533991, "cantidad_unidades": 2}]', @id_orden);
+CALL sp__CrearOrden('Garbina Abeyta', '2026-08-24', '[{"id_producto": 739969, "cantidad_unidades": 3}, {"id_producto": 922695, "cantidad_unidades": 15}, {"id_producto": 162962, "cantidad_unidades": 17}, {"id_producto": 531563, "cantidad_unidades": 6}, {"id_producto": 828965, "cantidad_unidades": 10}]', @id_orden);
+CALL sp__CrearOrden('Allyce Gracia', '2026-08-04', '[{"id_producto": 184100, "cantidad_unidades": 17}, {"id_producto": 533991, "cantidad_unidades": 7}, {"id_producto": 922695, "cantidad_unidades": 14}, {"id_producto": 616123, "cantidad_unidades": 17}, {"id_producto": 610090, "cantidad_unidades": 15}]', @id_orden);
+CALL sp__CrearOrden('Ruben Rascón', '2026-04-24', '[{"id_producto": 149345, "cantidad_unidades": 3}, {"id_producto": 181850, "cantidad_unidades": 13}, {"id_producto": 100754, "cantidad_unidades": 10}, {"id_producto": 535407, "cantidad_unidades": 8}, {"id_producto": 603739, "cantidad_unidades": 18}]', @id_orden);
+CALL sp__CrearOrden('Dina Kanzaki', '2026-07-29', '[{"id_producto": 808211, "cantidad_unidades": 19}, {"id_producto": 922695, "cantidad_unidades": 19}, {"id_producto": 583731, "cantidad_unidades": 8}, {"id_producto": 697399, "cantidad_unidades": 6}, {"id_producto": 609074, "cantidad_unidades": 12}]', @id_orden);
+CALL sp__CrearOrden('Severo Botello', '2026-05-26', '[{"id_producto": 181850, "cantidad_unidades": 6}, {"id_producto": 743103, "cantidad_unidades": 19}, {"id_producto": 569432, "cantidad_unidades": 13}, {"id_producto": 733497, "cantidad_unidades": 16}, {"id_producto": 227623, "cantidad_unidades": 11}]', @id_orden);
+CALL sp__CrearOrden('Mannie Limón', '2026-02-20', '[{"id_producto": 722727, "cantidad_unidades": 11}, {"id_producto": 120276, "cantidad_unidades": 13}, {"id_producto": 603739, "cantidad_unidades": 9}, {"id_producto": 179398, "cantidad_unidades": 3}, {"id_producto": 967015, "cantidad_unidades": 17}]', @id_orden);
+CALL sp__CrearOrden('Carmita Ureña', '2026-08-11', '[{"id_producto": 617885, "cantidad_unidades": 18}, {"id_producto": 916827, "cantidad_unidades": 13}, {"id_producto": 743103, "cantidad_unidades": 8}, {"id_producto": 886036, "cantidad_unidades": 18}, {"id_producto": 174536, "cantidad_unidades": 10}]', @id_orden);
+CALL sp__CrearOrden('Elvira Montaño', '2026-06-29', '[{"id_producto": 616123, "cantidad_unidades": 19}, {"id_producto": 174536, "cantidad_unidades": 3}, {"id_producto": 340702, "cantidad_unidades": 9}, {"id_producto": 617885, "cantidad_unidades": 3}, {"id_producto": 743103, "cantidad_unidades": 16}]', @id_orden);
+CALL sp__CrearOrden('Benigna Sánchez', '2026-10-13', '[{"id_producto": 328507, "cantidad_unidades": 13}, {"id_producto": 497296, "cantidad_unidades": 17}, {"id_producto": 531563, "cantidad_unidades": 16}, {"id_producto": 313886, "cantidad_unidades": 5}, {"id_producto": 120276, "cantidad_unidades": 4}]', @id_orden);
+CALL sp__CrearOrden('Bibiana Echevarría', '2026-05-19', '[{"id_producto": 340702, "cantidad_unidades": 5}, {"id_producto": 241384, "cantidad_unidades": 10}, {"id_producto": 697399, "cantidad_unidades": 15}, {"id_producto": 181850, "cantidad_unidades": 14}, {"id_producto": 300610, "cantidad_unidades": 19}]', @id_orden);
+CALL sp__CrearOrden('Amalure Robles', '2026-05-22', '[{"id_producto": 739969, "cantidad_unidades": 16}, {"id_producto": 340702, "cantidad_unidades": 6}, {"id_producto": 497296, "cantidad_unidades": 10}, {"id_producto": 162962, "cantidad_unidades": 12}, {"id_producto": 743103, "cantidad_unidades": 17}]', @id_orden);
+CALL sp__CrearOrden('Dolce Muñoz', '2026-11-14', '[{"id_producto": 179398, "cantidad_unidades": 16}, {"id_producto": 561036, "cantidad_unidades": 13}, {"id_producto": 184100, "cantidad_unidades": 3}, {"id_producto": 535407, "cantidad_unidades": 7}, {"id_producto": 922695, "cantidad_unidades": 13}]', @id_orden);
+CALL sp__CrearOrden('Julian Ocampo', '2026-09-13', '[{"id_producto": 603739, "cantidad_unidades": 15}, {"id_producto": 181850, "cantidad_unidades": 10}, {"id_producto": 924564, "cantidad_unidades": 19}, {"id_producto": 617885, "cantidad_unidades": 2}, {"id_producto": 241384, "cantidad_unidades": 18}]', @id_orden);
+CALL sp__CrearOrden('Rufo Esquivel', '2026-11-07', '[{"id_producto": 924564, "cantidad_unidades": 5}, {"id_producto": 174536, "cantidad_unidades": 12}, {"id_producto": 313886, "cantidad_unidades": 10}, {"id_producto": 777155, "cantidad_unidades": 6}, {"id_producto": 603739, "cantidad_unidades": 5}]', @id_orden);
+CALL sp__CrearOrden('Engracia Paz', '2026-07-03', '[{"id_producto": 931434, "cantidad_unidades": 8}, {"id_producto": 967015, "cantidad_unidades": 11}, {"id_producto": 300610, "cantidad_unidades": 16}, {"id_producto": 722727, "cantidad_unidades": 17}, {"id_producto": 916827, "cantidad_unidades": 17}]', @id_orden);
+CALL sp__CrearOrden('Quique Barraza', '2026-10-21', '[{"id_producto": 777155, "cantidad_unidades": 13}, {"id_producto": 569432, "cantidad_unidades": 16}, {"id_producto": 174536, "cantidad_unidades": 6}, {"id_producto": 100754, "cantidad_unidades": 17}, {"id_producto": 181850, "cantidad_unidades": 12}]', @id_orden);
+CALL sp__CrearOrden('Juan Quinta', '2026-10-31', '[{"id_producto": 149345, "cantidad_unidades": 9}, {"id_producto": 184778, "cantidad_unidades": 2}, {"id_producto": 561036, "cantidad_unidades": 9}, {"id_producto": 610090, "cantidad_unidades": 3}, {"id_producto": 340702, "cantidad_unidades": 7}]', @id_orden);
+CALL sp__CrearOrden('Estevon Raya', '2026-01-21', '[{"id_producto": 181850, "cantidad_unidades": 9}, {"id_producto": 533991, "cantidad_unidades": 10}, {"id_producto": 179398, "cantidad_unidades": 16}, {"id_producto": 561036, "cantidad_unidades": 3}, {"id_producto": 174536, "cantidad_unidades": 2}]', @id_orden);
+CALL sp__CrearOrden('Eneas Carrero', '2026-02-14', '[{"id_producto": 278407, "cantidad_unidades": 19}, {"id_producto": 722070, "cantidad_unidades": 8}, {"id_producto": 120276, "cantidad_unidades": 3}, {"id_producto": 313886, "cantidad_unidades": 9}, {"id_producto": 650727, "cantidad_unidades": 19}]', @id_orden);
+CALL sp__CrearOrden('Victoro Ponce', '2026-01-08', '[{"id_producto": 569432, "cantidad_unidades": 10}, {"id_producto": 922695, "cantidad_unidades": 17}, {"id_producto": 149345, "cantidad_unidades": 12}, {"id_producto": 227623, "cantidad_unidades": 7}, {"id_producto": 722070, "cantidad_unidades": 10}]', @id_orden);
+CALL sp__CrearOrden('Belle Vélez', '2026-10-20', '[{"id_producto": 922695, "cantidad_unidades": 18}, {"id_producto": 609074, "cantidad_unidades": 3}, {"id_producto": 192178, "cantidad_unidades": 4}, {"id_producto": 185673, "cantidad_unidades": 16}, {"id_producto": 179398, "cantidad_unidades": 8}]', @id_orden);
+CALL sp__CrearOrden('Hermosa Tórrez', '2026-04-23', '[{"id_producto": 227623, "cantidad_unidades": 16}, {"id_producto": 181850, "cantidad_unidades": 2}, {"id_producto": 650727, "cantidad_unidades": 6}, {"id_producto": 340702, "cantidad_unidades": 16}, {"id_producto": 497296, "cantidad_unidades": 18}]', @id_orden);
+CALL sp__CrearOrden('Teo Valentín', '2026-09-07', '[{"id_producto": 931434, "cantidad_unidades": 13}, {"id_producto": 722727, "cantidad_unidades": 17}, {"id_producto": 561036, "cantidad_unidades": 5}, {"id_producto": 739969, "cantidad_unidades": 15}, {"id_producto": 120276, "cantidad_unidades": 2}]', @id_orden);
+CALL sp__CrearOrden('Xalvador Kanzaki', '2026-10-25', '[{"id_producto": 328507, "cantidad_unidades": 18}, {"id_producto": 616123, "cantidad_unidades": 13}, {"id_producto": 583731, "cantidad_unidades": 15}, {"id_producto": 571913, "cantidad_unidades": 10}, {"id_producto": 535407, "cantidad_unidades": 16}]', @id_orden);
+CALL sp__CrearOrden('Aldonza Rivas', '2026-05-21', '[{"id_producto": 616123, "cantidad_unidades": 5}, {"id_producto": 967015, "cantidad_unidades": 14}, {"id_producto": 497296, "cantidad_unidades": 18}, {"id_producto": 100754, "cantidad_unidades": 19}, {"id_producto": 583731, "cantidad_unidades": 7}]', @id_orden);
+CALL sp__CrearOrden('Damario Tamez', '2026-10-17', '[{"id_producto": 328507, "cantidad_unidades": 18}, {"id_producto": 120276, "cantidad_unidades": 17}, {"id_producto": 922695, "cantidad_unidades": 18}, {"id_producto": 931434, "cantidad_unidades": 7}, {"id_producto": 497296, "cantidad_unidades": 8}]', @id_orden);
+CALL sp__CrearOrden('Roldan Toledo', '2026-10-22', '[{"id_producto": 149345, "cantidad_unidades": 14}, {"id_producto": 739969, "cantidad_unidades": 10}, {"id_producto": 328507, "cantidad_unidades": 8}, {"id_producto": 697399, "cantidad_unidades": 7}, {"id_producto": 179398, "cantidad_unidades": 5}]', @id_orden);
+CALL sp__CrearOrden('Estephanie Ibarra', '2026-05-30', '[{"id_producto": 162962, "cantidad_unidades": 11}, {"id_producto": 300610, "cantidad_unidades": 2}, {"id_producto": 328507, "cantidad_unidades": 3}, {"id_producto": 662099, "cantidad_unidades": 8}, {"id_producto": 569432, "cantidad_unidades": 14}]', @id_orden);
+CALL sp__CrearOrden('Mano Macías', '2026-01-17', '[{"id_producto": 616123, "cantidad_unidades": 2}, {"id_producto": 610090, "cantidad_unidades": 16}, {"id_producto": 227623, "cantidad_unidades": 13}, {"id_producto": 922695, "cantidad_unidades": 7}, {"id_producto": 497296, "cantidad_unidades": 13}]', @id_orden);
+CALL sp__CrearOrden('Dreena Puga', '2026-03-30', '[{"id_producto": 886036, "cantidad_unidades": 6}, {"id_producto": 609074, "cantidad_unidades": 15}, {"id_producto": 733497, "cantidad_unidades": 17}, {"id_producto": 328507, "cantidad_unidades": 17}, {"id_producto": 617885, "cantidad_unidades": 5}]', @id_orden);
+CALL sp__CrearOrden('Teyo Hernández', '2026-11-09', '[{"id_producto": 497296, "cantidad_unidades": 3}, {"id_producto": 340702, "cantidad_unidades": 2}, {"id_producto": 227623, "cantidad_unidades": 18}, {"id_producto": 313886, "cantidad_unidades": 7}, {"id_producto": 531563, "cantidad_unidades": 15}]', @id_orden);
+CALL sp__CrearOrden('Abund Tamayo', '2026-08-11', '[{"id_producto": 571913, "cantidad_unidades": 6}, {"id_producto": 650727, "cantidad_unidades": 5}, {"id_producto": 513560, "cantidad_unidades": 17}, {"id_producto": 916827, "cantidad_unidades": 10}, {"id_producto": 535407, "cantidad_unidades": 8}]', @id_orden);
+CALL sp__CrearOrden('Clementina Lemus', '2026-09-16', '[{"id_producto": 922695, "cantidad_unidades": 4}, {"id_producto": 886036, "cantidad_unidades": 6}, {"id_producto": 571913, "cantidad_unidades": 7}, {"id_producto": 617885, "cantidad_unidades": 12}, {"id_producto": 967015, "cantidad_unidades": 11}]', @id_orden);
+CALL sp__CrearOrden('Silverio Navarrete', '2026-10-29', '[{"id_producto": 743103, "cantidad_unidades": 6}, {"id_producto": 722070, "cantidad_unidades": 6}, {"id_producto": 535407, "cantidad_unidades": 6}, {"id_producto": 192178, "cantidad_unidades": 2}, {"id_producto": 533991, "cantidad_unidades": 14}]', @id_orden);
+CALL sp__CrearOrden('Cesaro Leyva', '2026-05-02', '[{"id_producto": 313886, "cantidad_unidades": 8}, {"id_producto": 513560, "cantidad_unidades": 2}, {"id_producto": 610090, "cantidad_unidades": 9}, {"id_producto": 967015, "cantidad_unidades": 4}, {"id_producto": 733497, "cantidad_unidades": 13}]', @id_orden);
+CALL sp__CrearOrden('Eli Quiñones', '2026-10-14', '[{"id_producto": 340702, "cantidad_unidades": 6}, {"id_producto": 241384, "cantidad_unidades": 16}, {"id_producto": 922695, "cantidad_unidades": 18}, {"id_producto": 726072, "cantidad_unidades": 16}, {"id_producto": 610090, "cantidad_unidades": 17}]', @id_orden);
+CALL sp__CrearOrden('Ramirez Adame', '2026-06-02', '[{"id_producto": 184100, "cantidad_unidades": 16}, {"id_producto": 916827, "cantidad_unidades": 4}, {"id_producto": 185673, "cantidad_unidades": 6}, {"id_producto": 535407, "cantidad_unidades": 13}, {"id_producto": 278407, "cantidad_unidades": 7}]', @id_orden);
+CALL sp__CrearOrden('Celesta Pérez', '2026-11-03', '[{"id_producto": 184778, "cantidad_unidades": 13}, {"id_producto": 497296, "cantidad_unidades": 4}, {"id_producto": 726072, "cantidad_unidades": 19}, {"id_producto": 739969, "cantidad_unidades": 19}, {"id_producto": 241384, "cantidad_unidades": 15}]', @id_orden);
+CALL sp__CrearOrden('Tauro Paredes', '2026-06-29', '[{"id_producto": 616123, "cantidad_unidades": 2}, {"id_producto": 571913, "cantidad_unidades": 17}, {"id_producto": 777155, "cantidad_unidades": 18}, {"id_producto": 916827, "cantidad_unidades": 17}, {"id_producto": 278407, "cantidad_unidades": 14}]', @id_orden);
+CALL sp__CrearOrden('Dalila Sisneros', '2026-10-16', '[{"id_producto": 609074, "cantidad_unidades": 15}, {"id_producto": 603739, "cantidad_unidades": 15}, {"id_producto": 184778, "cantidad_unidades": 19}, {"id_producto": 227623, "cantidad_unidades": 18}, {"id_producto": 931434, "cantidad_unidades": 16}]', @id_orden);
+CALL sp__CrearOrden('Bryssa Jimínez', '2026-11-01', '[{"id_producto": 609074, "cantidad_unidades": 10}, {"id_producto": 227623, "cantidad_unidades": 13}, {"id_producto": 617885, "cantidad_unidades": 4}, {"id_producto": 571913, "cantidad_unidades": 16}, {"id_producto": 924564, "cantidad_unidades": 12}]', @id_orden);
+CALL sp__CrearOrden('Alegria Centeno', '2026-06-16', '[{"id_producto": 743103, "cantidad_unidades": 4}, {"id_producto": 184778, "cantidad_unidades": 11}, {"id_producto": 149345, "cantidad_unidades": 4}, {"id_producto": 808211, "cantidad_unidades": 19}, {"id_producto": 533991, "cantidad_unidades": 6}]', @id_orden);
+CALL sp__CrearOrden('Hernandez Montemayor', '2026-08-14', '[{"id_producto": 617885, "cantidad_unidades": 12}, {"id_producto": 497296, "cantidad_unidades": 11}, {"id_producto": 184778, "cantidad_unidades": 11}, {"id_producto": 278407, "cantidad_unidades": 11}, {"id_producto": 610090, "cantidad_unidades": 7}]', @id_orden);
+CALL sp__CrearOrden('Coleta Escamilla', '2026-09-19', '[{"id_producto": 192178, "cantidad_unidades": 18}, {"id_producto": 916827, "cantidad_unidades": 10}, {"id_producto": 531563, "cantidad_unidades": 5}, {"id_producto": 886036, "cantidad_unidades": 3}, {"id_producto": 184100, "cantidad_unidades": 2}]', @id_orden);
+CALL sp__CrearOrden('Criston Holguín', '2026-05-09', '[{"id_producto": 916827, "cantidad_unidades": 3}, {"id_producto": 513560, "cantidad_unidades": 19}, {"id_producto": 828965, "cantidad_unidades": 14}, {"id_producto": 300610, "cantidad_unidades": 9}, {"id_producto": 241384, "cantidad_unidades": 11}]', @id_orden);
+CALL sp__CrearOrden('Chrisanne Banda', '2026-02-05', '[{"id_producto": 697399, "cantidad_unidades": 19}, {"id_producto": 886036, "cantidad_unidades": 2}, {"id_producto": 227623, "cantidad_unidades": 3}, {"id_producto": 617885, "cantidad_unidades": 10}, {"id_producto": 610090, "cantidad_unidades": 7}]', @id_orden);
+CALL sp__CrearOrden('Armanda Arce', '2026-06-26', '[{"id_producto": 185673, "cantidad_unidades": 16}, {"id_producto": 662099, "cantidad_unidades": 11}, {"id_producto": 162962, "cantidad_unidades": 6}, {"id_producto": 184778, "cantidad_unidades": 13}, {"id_producto": 828965, "cantidad_unidades": 2}]', @id_orden);
+CALL sp__CrearOrden('Pirro Rael', '2026-06-14', '[{"id_producto": 184100, "cantidad_unidades": 3}, {"id_producto": 739969, "cantidad_unidades": 7}, {"id_producto": 922695, "cantidad_unidades": 13}, {"id_producto": 722727, "cantidad_unidades": 7}, {"id_producto": 278407, "cantidad_unidades": 18}]', @id_orden);
+CALL sp__CrearOrden('Teyo Archuleta', '2026-01-05', '[{"id_producto": 184778, "cantidad_unidades": 18}, {"id_producto": 241384, "cantidad_unidades": 12}, {"id_producto": 697399, "cantidad_unidades": 2}, {"id_producto": 278407, "cantidad_unidades": 17}, {"id_producto": 743103, "cantidad_unidades": 2}]', @id_orden);
+CALL sp__CrearOrden('Renaldo Pacheco', '2026-08-26', '[{"id_producto": 924564, "cantidad_unidades": 4}, {"id_producto": 184100, "cantidad_unidades": 18}, {"id_producto": 149345, "cantidad_unidades": 17}, {"id_producto": 313886, "cantidad_unidades": 17}, {"id_producto": 227623, "cantidad_unidades": 16}]', @id_orden);
+CALL sp__CrearOrden('Sebastiano Krauel natera', '2026-02-21', '[{"id_producto": 743103, "cantidad_unidades": 17}, {"id_producto": 571913, "cantidad_unidades": 17}, {"id_producto": 162962, "cantidad_unidades": 15}, {"id_producto": 569432, "cantidad_unidades": 16}, {"id_producto": 924564, "cantidad_unidades": 8}]', @id_orden);
+CALL sp__CrearOrden('Xalbador Dueñas', '2026-04-27', '[{"id_producto": 227623, "cantidad_unidades": 7}, {"id_producto": 162962, "cantidad_unidades": 9}, {"id_producto": 603739, "cantidad_unidades": 8}, {"id_producto": 300610, "cantidad_unidades": 13}, {"id_producto": 583731, "cantidad_unidades": 19}]', @id_orden);
+CALL sp__CrearOrden('Pirro Rosario', '2026-03-26', '[{"id_producto": 100754, "cantidad_unidades": 17}, {"id_producto": 181850, "cantidad_unidades": 18}, {"id_producto": 241384, "cantidad_unidades": 12}, {"id_producto": 184778, "cantidad_unidades": 8}, {"id_producto": 533991, "cantidad_unidades": 6}]', @id_orden);
+CALL sp__CrearOrden('Mauricio Barragán', '2026-04-22', '[{"id_producto": 916827, "cantidad_unidades": 18}, {"id_producto": 535407, "cantidad_unidades": 3}, {"id_producto": 722727, "cantidad_unidades": 8}, {"id_producto": 610090, "cantidad_unidades": 7}, {"id_producto": 278407, "cantidad_unidades": 14}]', @id_orden);
+CALL sp__CrearOrden('Adella Nevárez', '2026-03-31', '[{"id_producto": 179398, "cantidad_unidades": 19}, {"id_producto": 726072, "cantidad_unidades": 15}, {"id_producto": 149345, "cantidad_unidades": 5}, {"id_producto": 916827, "cantidad_unidades": 6}, {"id_producto": 886036, "cantidad_unidades": 13}]', @id_orden);
+CALL sp__CrearOrden('Gustavo Vergara', '2026-03-10', '[{"id_producto": 603739, "cantidad_unidades": 17}, {"id_producto": 924564, "cantidad_unidades": 17}, {"id_producto": 650727, "cantidad_unidades": 2}, {"id_producto": 184100, "cantidad_unidades": 17}, {"id_producto": 828965, "cantidad_unidades": 4}]', @id_orden);
+CALL sp__CrearOrden('Ginebra Lucero', '2026-11-23', '[{"id_producto": 120276, "cantidad_unidades": 18}, {"id_producto": 313886, "cantidad_unidades": 15}, {"id_producto": 662099, "cantidad_unidades": 19}, {"id_producto": 184100, "cantidad_unidades": 10}, {"id_producto": 174536, "cantidad_unidades": 10}]', @id_orden);
+CALL sp__CrearOrden('Anunciacion Anguiano', '2026-06-30', '[{"id_producto": 120276, "cantidad_unidades": 19}, {"id_producto": 662099, "cantidad_unidades": 6}, {"id_producto": 583731, "cantidad_unidades": 17}, {"id_producto": 100754, "cantidad_unidades": 3}, {"id_producto": 313886, "cantidad_unidades": 3}]', @id_orden);
+CALL sp__CrearOrden('Jovian Salas', '2026-04-21', '[{"id_producto": 179398, "cantidad_unidades": 7}, {"id_producto": 922695, "cantidad_unidades": 11}, {"id_producto": 617885, "cantidad_unidades": 16}, {"id_producto": 328507, "cantidad_unidades": 4}, {"id_producto": 100754, "cantidad_unidades": 19}]', @id_orden);
+CALL sp__CrearOrden('Romano Dávila', '2026-09-03', '[{"id_producto": 916827, "cantidad_unidades": 14}, {"id_producto": 571913, "cantidad_unidades": 16}, {"id_producto": 561036, "cantidad_unidades": 14}, {"id_producto": 808211, "cantidad_unidades": 14}, {"id_producto": 241384, "cantidad_unidades": 17}]', @id_orden);
+CALL sp__CrearOrden('Mauro Alva', '2026-01-23', '[{"id_producto": 149345, "cantidad_unidades": 18}, {"id_producto": 616123, "cantidad_unidades": 2}, {"id_producto": 922695, "cantidad_unidades": 18}, {"id_producto": 174536, "cantidad_unidades": 18}, {"id_producto": 609074, "cantidad_unidades": 16}]', @id_orden);
+CALL sp__CrearOrden('Camila Villegas', '2026-01-26', '[{"id_producto": 278407, "cantidad_unidades": 18}, {"id_producto": 571913, "cantidad_unidades": 9}, {"id_producto": 561036, "cantidad_unidades": 14}, {"id_producto": 184778, "cantidad_unidades": 19}, {"id_producto": 179398, "cantidad_unidades": 15}]', @id_orden);
+CALL sp__CrearOrden('Evarado Xana', '2026-11-01', '[{"id_producto": 617885, "cantidad_unidades": 6}, {"id_producto": 610090, "cantidad_unidades": 13}, {"id_producto": 192178, "cantidad_unidades": 6}, {"id_producto": 185673, "cantidad_unidades": 19}, {"id_producto": 184100, "cantidad_unidades": 5}]', @id_orden);
+CALL sp__CrearOrden('Placido Guajardo', '2026-10-20', '[{"id_producto": 531563, "cantidad_unidades": 5}, {"id_producto": 603739, "cantidad_unidades": 9}, {"id_producto": 726072, "cantidad_unidades": 2}, {"id_producto": 571913, "cantidad_unidades": 3}, {"id_producto": 617885, "cantidad_unidades": 14}]', @id_orden);
+CALL sp__CrearOrden('Filipa Mateo', '2026-06-28', '[{"id_producto": 561036, "cantidad_unidades": 13}, {"id_producto": 583731, "cantidad_unidades": 16}, {"id_producto": 931434, "cantidad_unidades": 6}, {"id_producto": 603739, "cantidad_unidades": 6}, {"id_producto": 743103, "cantidad_unidades": 12}]', @id_orden);
+CALL sp__CrearOrden('Victor Jiménez', '2026-04-29', '[{"id_producto": 583731, "cantidad_unidades": 6}, {"id_producto": 313886, "cantidad_unidades": 19}, {"id_producto": 120276, "cantidad_unidades": 19}, {"id_producto": 571913, "cantidad_unidades": 18}, {"id_producto": 967015, "cantidad_unidades": 12}]', @id_orden);
+CALL sp__CrearOrden('Galeno Rolón', '2026-02-14', '[{"id_producto": 185673, "cantidad_unidades": 5}, {"id_producto": 278407, "cantidad_unidades": 8}, {"id_producto": 828965, "cantidad_unidades": 3}, {"id_producto": 886036, "cantidad_unidades": 5}, {"id_producto": 120276, "cantidad_unidades": 13}]', @id_orden);
+CALL sp__CrearOrden('Abel Gastélum', '2026-09-01', '[{"id_producto": 531563, "cantidad_unidades": 7}, {"id_producto": 227623, "cantidad_unidades": 13}, {"id_producto": 561036, "cantidad_unidades": 14}, {"id_producto": 697399, "cantidad_unidades": 14}, {"id_producto": 828965, "cantidad_unidades": 10}]', @id_orden);
+CALL sp__CrearOrden('Aurkena Heredia', '2026-05-21', '[{"id_producto": 610090, "cantidad_unidades": 14}, {"id_producto": 497296, "cantidad_unidades": 7}, {"id_producto": 616123, "cantidad_unidades": 13}, {"id_producto": 603739, "cantidad_unidades": 16}, {"id_producto": 733497, "cantidad_unidades": 11}]', @id_orden);
+CALL sp__CrearOrden('Miguel Marrero', '2026-04-21', '[{"id_producto": 278407, "cantidad_unidades": 2}, {"id_producto": 916827, "cantidad_unidades": 16}, {"id_producto": 328507, "cantidad_unidades": 14}, {"id_producto": 300610, "cantidad_unidades": 15}, {"id_producto": 617885, "cantidad_unidades": 19}]', @id_orden);
+CALL sp__CrearOrden('Everardo Zamudio', '2026-08-23', '[{"id_producto": 931434, "cantidad_unidades": 9}, {"id_producto": 561036, "cantidad_unidades": 14}, {"id_producto": 571913, "cantidad_unidades": 11}, {"id_producto": 617885, "cantidad_unidades": 17}, {"id_producto": 192178, "cantidad_unidades": 7}]', @id_orden);
+CALL sp__CrearOrden('Fonda Otero', '2026-03-27', '[{"id_producto": 184100, "cantidad_unidades": 18}, {"id_producto": 181850, "cantidad_unidades": 5}, {"id_producto": 733497, "cantidad_unidades": 4}, {"id_producto": 916827, "cantidad_unidades": 14}, {"id_producto": 609074, "cantidad_unidades": 17}]', @id_orden);
+CALL sp__CrearOrden('Cirilo Tórrez', '2026-04-10', '[{"id_producto": 561036, "cantidad_unidades": 4}, {"id_producto": 533991, "cantidad_unidades": 6}, {"id_producto": 609074, "cantidad_unidades": 11}, {"id_producto": 931434, "cantidad_unidades": 6}, {"id_producto": 583731, "cantidad_unidades": 13}]', @id_orden);
+CALL sp__CrearOrden('Franco Jaimes', '2026-09-08', '[{"id_producto": 241384, "cantidad_unidades": 10}, {"id_producto": 886036, "cantidad_unidades": 2}, {"id_producto": 777155, "cantidad_unidades": 12}, {"id_producto": 931434, "cantidad_unidades": 4}, {"id_producto": 617885, "cantidad_unidades": 4}]', @id_orden);
+CALL sp__CrearOrden('Palben Paredes', '2026-01-08', '[{"id_producto": 313886, "cantidad_unidades": 18}, {"id_producto": 149345, "cantidad_unidades": 9}, {"id_producto": 828965, "cantidad_unidades": 4}, {"id_producto": 179398, "cantidad_unidades": 9}, {"id_producto": 916827, "cantidad_unidades": 8}]', @id_orden);
+CALL sp__CrearOrden('Heloise Vigil', '2026-04-09', '[{"id_producto": 828965, "cantidad_unidades": 4}, {"id_producto": 569432, "cantidad_unidades": 10}, {"id_producto": 184100, "cantidad_unidades": 10}, {"id_producto": 300610, "cantidad_unidades": 11}, {"id_producto": 650727, "cantidad_unidades": 16}]', @id_orden);
+CALL sp__CrearOrden('Marcos Flores', '2026-09-23', '[{"id_producto": 184778, "cantidad_unidades": 12}, {"id_producto": 610090, "cantidad_unidades": 16}, {"id_producto": 886036, "cantidad_unidades": 10}, {"id_producto": 340702, "cantidad_unidades": 18}, {"id_producto": 739969, "cantidad_unidades": 9}]', @id_orden);
+CALL sp__CrearOrden('Garbina Armijo', '2026-01-23', '[{"id_producto": 227623, "cantidad_unidades": 14}, {"id_producto": 179398, "cantidad_unidades": 18}, {"id_producto": 722070, "cantidad_unidades": 11}, {"id_producto": 149345, "cantidad_unidades": 5}, {"id_producto": 722727, "cantidad_unidades": 14}]', @id_orden);
+CALL sp__CrearOrden('Tohias Benavides', '2026-02-08', '[{"id_producto": 535407, "cantidad_unidades": 4}, {"id_producto": 609074, "cantidad_unidades": 19}, {"id_producto": 777155, "cantidad_unidades": 14}, {"id_producto": 328507, "cantidad_unidades": 7}, {"id_producto": 179398, "cantidad_unidades": 11}]', @id_orden);
+CALL sp__CrearOrden('Brissa Alcaraz', '2026-05-14', '[{"id_producto": 697399, "cantidad_unidades": 19}, {"id_producto": 192178, "cantidad_unidades": 11}, {"id_producto": 828965, "cantidad_unidades": 18}, {"id_producto": 733497, "cantidad_unidades": 8}, {"id_producto": 162962, "cantidad_unidades": 10}]', @id_orden);
+CALL sp__CrearOrden('Chavelle Zarate', '2026-02-26', '[{"id_producto": 162962, "cantidad_unidades": 17}, {"id_producto": 149345, "cantidad_unidades": 14}, {"id_producto": 227623, "cantidad_unidades": 12}, {"id_producto": 610090, "cantidad_unidades": 2}, {"id_producto": 583731, "cantidad_unidades": 2}]', @id_orden);
+CALL sp__CrearOrden('Xavier Kranz sans', '2026-05-09', '[{"id_producto": 184778, "cantidad_unidades": 4}, {"id_producto": 179398, "cantidad_unidades": 14}, {"id_producto": 808211, "cantidad_unidades": 2}, {"id_producto": 583731, "cantidad_unidades": 10}, {"id_producto": 241384, "cantidad_unidades": 8}]', @id_orden);
+CALL sp__CrearOrden('Orland Rivera', '2026-10-15', '[{"id_producto": 531563, "cantidad_unidades": 3}, {"id_producto": 149345, "cantidad_unidades": 4}, {"id_producto": 120276, "cantidad_unidades": 17}, {"id_producto": 650727, "cantidad_unidades": 8}, {"id_producto": 616123, "cantidad_unidades": 3}]', @id_orden);
+CALL sp__CrearOrden('Teodoro Gaona', '2026-10-29', '[{"id_producto": 924564, "cantidad_unidades": 8}, {"id_producto": 617885, "cantidad_unidades": 11}, {"id_producto": 571913, "cantidad_unidades": 11}, {"id_producto": 583731, "cantidad_unidades": 19}, {"id_producto": 184778, "cantidad_unidades": 5}]', @id_orden);
+CALL sp__CrearOrden('Nicanor Fajardo', '2026-09-07', '[{"id_producto": 531563, "cantidad_unidades": 12}, {"id_producto": 616123, "cantidad_unidades": 5}, {"id_producto": 743103, "cantidad_unidades": 4}, {"id_producto": 722070, "cantidad_unidades": 8}, {"id_producto": 650727, "cantidad_unidades": 17}]', @id_orden);
+CALL sp__CrearOrden('Alfreda Flórez', '2026-11-03', '[{"id_producto": 241384, "cantidad_unidades": 11}, {"id_producto": 603739, "cantidad_unidades": 6}, {"id_producto": 184100, "cantidad_unidades": 8}, {"id_producto": 922695, "cantidad_unidades": 14}, {"id_producto": 300610, "cantidad_unidades": 3}]', @id_orden);
+CALL sp__CrearOrden('Dina Escamilla', '2026-05-26', '[{"id_producto": 617885, "cantidad_unidades": 17}, {"id_producto": 497296, "cantidad_unidades": 7}, {"id_producto": 313886, "cantidad_unidades": 6}, {"id_producto": 179398, "cantidad_unidades": 3}, {"id_producto": 328507, "cantidad_unidades": 16}]', @id_orden);
+CALL sp__CrearOrden('Alfredo Véliz', '2026-08-12', '[{"id_producto": 278407, "cantidad_unidades": 7}, {"id_producto": 916827, "cantidad_unidades": 13}, {"id_producto": 162962, "cantidad_unidades": 16}, {"id_producto": 184778, "cantidad_unidades": 2}, {"id_producto": 967015, "cantidad_unidades": 10}]', @id_orden);
+CALL sp__CrearOrden('Toli Ayala', '2026-05-20', '[{"id_producto": 739969, "cantidad_unidades": 8}, {"id_producto": 916827, "cantidad_unidades": 5}, {"id_producto": 328507, "cantidad_unidades": 13}, {"id_producto": 184100, "cantidad_unidades": 15}, {"id_producto": 227623, "cantidad_unidades": 19}]', @id_orden);
+CALL sp__CrearOrden('Rico Zayas', '2026-10-17', '[{"id_producto": 313886, "cantidad_unidades": 17}, {"id_producto": 227623, "cantidad_unidades": 6}, {"id_producto": 569432, "cantidad_unidades": 2}, {"id_producto": 828965, "cantidad_unidades": 15}, {"id_producto": 650727, "cantidad_unidades": 2}]', @id_orden);
+CALL sp__CrearOrden('Adoracion Araña', '2026-10-07', '[{"id_producto": 617885, "cantidad_unidades": 4}, {"id_producto": 733497, "cantidad_unidades": 19}, {"id_producto": 497296, "cantidad_unidades": 11}, {"id_producto": 185673, "cantidad_unidades": 17}, {"id_producto": 149345, "cantidad_unidades": 15}]', @id_orden);
+CALL sp__CrearOrden('Miguel Quezada', '2026-09-19', '[{"id_producto": 569432, "cantidad_unidades": 3}, {"id_producto": 181850, "cantidad_unidades": 11}, {"id_producto": 743103, "cantidad_unidades": 2}, {"id_producto": 184778, "cantidad_unidades": 8}, {"id_producto": 583731, "cantidad_unidades": 6}]', @id_orden);
+CALL sp__CrearOrden('Galtero Krauel natera', '2026-02-07', '[{"id_producto": 726072, "cantidad_unidades": 14}, {"id_producto": 583731, "cantidad_unidades": 14}, {"id_producto": 603739, "cantidad_unidades": 15}, {"id_producto": 609074, "cantidad_unidades": 16}, {"id_producto": 610090, "cantidad_unidades": 10}]', @id_orden);
+CALL sp__CrearOrden('Salbatore Verdugo', '2026-08-07', '[{"id_producto": 181850, "cantidad_unidades": 15}, {"id_producto": 916827, "cantidad_unidades": 4}, {"id_producto": 120276, "cantidad_unidades": 3}, {"id_producto": 650727, "cantidad_unidades": 15}, {"id_producto": 886036, "cantidad_unidades": 12}]', @id_orden);
+CALL sp__CrearOrden('Alameda Esparza', '2026-02-21', '[{"id_producto": 241384, "cantidad_unidades": 2}, {"id_producto": 777155, "cantidad_unidades": 9}, {"id_producto": 924564, "cantidad_unidades": 7}, {"id_producto": 650727, "cantidad_unidades": 8}, {"id_producto": 571913, "cantidad_unidades": 6}]', @id_orden);
+CALL sp__CrearOrden('Victorino Lomeli', '2026-01-05', '[{"id_producto": 192178, "cantidad_unidades": 18}, {"id_producto": 610090, "cantidad_unidades": 10}, {"id_producto": 340702, "cantidad_unidades": 19}, {"id_producto": 569432, "cantidad_unidades": 3}, {"id_producto": 662099, "cantidad_unidades": 10}]', @id_orden);
+CALL sp__CrearOrden('Carlita Estrada', '2026-08-17', '[{"id_producto": 184778, "cantidad_unidades": 19}, {"id_producto": 571913, "cantidad_unidades": 6}, {"id_producto": 922695, "cantidad_unidades": 5}, {"id_producto": 583731, "cantidad_unidades": 5}, {"id_producto": 241384, "cantidad_unidades": 11}]', @id_orden);
+CALL sp__CrearOrden('Eleanora Suárez', '2026-01-02', '[{"id_producto": 610090, "cantidad_unidades": 13}, {"id_producto": 535407, "cantidad_unidades": 9}, {"id_producto": 916827, "cantidad_unidades": 15}, {"id_producto": 184100, "cantidad_unidades": 2}, {"id_producto": 603739, "cantidad_unidades": 8}]', @id_orden);
+CALL sp__CrearOrden('Reyes Rosas', '2026-09-16', '[{"id_producto": 533991, "cantidad_unidades": 17}, {"id_producto": 616123, "cantidad_unidades": 6}, {"id_producto": 583731, "cantidad_unidades": 19}, {"id_producto": 726072, "cantidad_unidades": 4}, {"id_producto": 179398, "cantidad_unidades": 18}]', @id_orden);
+CALL sp__CrearOrden('Felippe Castellanos', '2026-05-27', '[{"id_producto": 300610, "cantidad_unidades": 7}, {"id_producto": 313886, "cantidad_unidades": 7}, {"id_producto": 241384, "cantidad_unidades": 7}, {"id_producto": 662099, "cantidad_unidades": 5}, {"id_producto": 924564, "cantidad_unidades": 16}]', @id_orden);
+CALL sp__CrearOrden('Victorio Yáñez', '2026-09-08', '[{"id_producto": 227623, "cantidad_unidades": 16}, {"id_producto": 497296, "cantidad_unidades": 7}, {"id_producto": 149345, "cantidad_unidades": 8}, {"id_producto": 617885, "cantidad_unidades": 6}, {"id_producto": 533991, "cantidad_unidades": 17}]', @id_orden);
+CALL sp__CrearOrden('Platon Jaramillo', '2026-01-07', '[{"id_producto": 722070, "cantidad_unidades": 2}, {"id_producto": 328507, "cantidad_unidades": 8}, {"id_producto": 241384, "cantidad_unidades": 7}, {"id_producto": 722727, "cantidad_unidades": 9}, {"id_producto": 278407, "cantidad_unidades": 12}]', @id_orden);
+CALL sp__CrearOrden('Iliana Guajardo', '2026-06-25', '[{"id_producto": 808211, "cantidad_unidades": 12}, {"id_producto": 886036, "cantidad_unidades": 17}, {"id_producto": 828965, "cantidad_unidades": 10}, {"id_producto": 922695, "cantidad_unidades": 4}, {"id_producto": 184778, "cantidad_unidades": 7}]', @id_orden);
+CALL sp__CrearOrden('Alfonsa Nava', '2026-06-07', '[{"id_producto": 184100, "cantidad_unidades": 11}, {"id_producto": 497296, "cantidad_unidades": 3}, {"id_producto": 603739, "cantidad_unidades": 9}, {"id_producto": 181850, "cantidad_unidades": 2}, {"id_producto": 777155, "cantidad_unidades": 19}]', @id_orden);
+CALL sp__CrearOrden('Agnes Villaseñor', '2026-10-19', '[{"id_producto": 571913, "cantidad_unidades": 6}, {"id_producto": 739969, "cantidad_unidades": 10}, {"id_producto": 569432, "cantidad_unidades": 3}, {"id_producto": 662099, "cantidad_unidades": 4}, {"id_producto": 924564, "cantidad_unidades": 3}]', @id_orden);
+CALL sp__CrearOrden('Damita Pagan', '2026-11-28', '[{"id_producto": 184778, "cantidad_unidades": 4}, {"id_producto": 886036, "cantidad_unidades": 7}, {"id_producto": 828965, "cantidad_unidades": 4}, {"id_producto": 149345, "cantidad_unidades": 14}, {"id_producto": 328507, "cantidad_unidades": 9}]', @id_orden);
+CALL sp__CrearOrden('Nemesio Yanes', '2026-04-05', '[{"id_producto": 967015, "cantidad_unidades": 17}, {"id_producto": 886036, "cantidad_unidades": 14}, {"id_producto": 184778, "cantidad_unidades": 15}, {"id_producto": 733497, "cantidad_unidades": 15}, {"id_producto": 569432, "cantidad_unidades": 19}]', @id_orden);
+CALL sp__CrearOrden('Patrido Rentería', '2026-11-26', '[{"id_producto": 726072, "cantidad_unidades": 16}, {"id_producto": 192178, "cantidad_unidades": 16}, {"id_producto": 924564, "cantidad_unidades": 17}, {"id_producto": 179398, "cantidad_unidades": 17}, {"id_producto": 617885, "cantidad_unidades": 4}]', @id_orden);
+CALL sp__CrearOrden('Beinvenido Elizondo', '2026-11-24', '[{"id_producto": 179398, "cantidad_unidades": 14}, {"id_producto": 100754, "cantidad_unidades": 17}, {"id_producto": 184778, "cantidad_unidades": 18}, {"id_producto": 120276, "cantidad_unidades": 13}, {"id_producto": 777155, "cantidad_unidades": 14}]', @id_orden);
+CALL sp__CrearOrden('Turi Leal', '2026-01-12', '[{"id_producto": 922695, "cantidad_unidades": 19}, {"id_producto": 583731, "cantidad_unidades": 12}, {"id_producto": 697399, "cantidad_unidades": 15}, {"id_producto": 328507, "cantidad_unidades": 7}, {"id_producto": 722727, "cantidad_unidades": 17}]', @id_orden);
+CALL sp__CrearOrden('Timoteo Valenzuela', '2026-05-03', '[{"id_producto": 650727, "cantidad_unidades": 13}, {"id_producto": 192178, "cantidad_unidades": 11}, {"id_producto": 722070, "cantidad_unidades": 12}, {"id_producto": 662099, "cantidad_unidades": 19}, {"id_producto": 179398, "cantidad_unidades": 19}]', @id_orden);
+CALL sp__CrearOrden('Cipriana Gamez', '2026-10-13', '[{"id_producto": 617885, "cantidad_unidades": 17}, {"id_producto": 733497, "cantidad_unidades": 12}, {"id_producto": 241384, "cantidad_unidades": 6}, {"id_producto": 886036, "cantidad_unidades": 4}, {"id_producto": 181850, "cantidad_unidades": 18}]', @id_orden);
+CALL sp__CrearOrden('Aldona Madrid', '2026-11-26', '[{"id_producto": 184778, "cantidad_unidades": 4}, {"id_producto": 967015, "cantidad_unidades": 13}, {"id_producto": 192178, "cantidad_unidades": 7}, {"id_producto": 149345, "cantidad_unidades": 18}, {"id_producto": 185673, "cantidad_unidades": 19}]', @id_orden);
+CALL sp__CrearOrden('Felisa Castro', '2026-08-15', '[{"id_producto": 181850, "cantidad_unidades": 19}, {"id_producto": 184778, "cantidad_unidades": 11}, {"id_producto": 561036, "cantidad_unidades": 3}, {"id_producto": 149345, "cantidad_unidades": 19}, {"id_producto": 609074, "cantidad_unidades": 4}]', @id_orden);
+CALL sp__CrearOrden('Ginebra Espinosa', '2026-09-21', '[{"id_producto": 278407, "cantidad_unidades": 3}, {"id_producto": 777155, "cantidad_unidades": 19}, {"id_producto": 149345, "cantidad_unidades": 8}, {"id_producto": 967015, "cantidad_unidades": 2}, {"id_producto": 733497, "cantidad_unidades": 8}]', @id_orden);
+CALL sp__CrearOrden('Raimundo Griego', '2026-10-16', '[{"id_producto": 181850, "cantidad_unidades": 19}, {"id_producto": 278407, "cantidad_unidades": 18}, {"id_producto": 120276, "cantidad_unidades": 18}, {"id_producto": 739969, "cantidad_unidades": 14}, {"id_producto": 513560, "cantidad_unidades": 19}]', @id_orden);
+CALL sp__CrearOrden('Esme Godoy', '2026-01-07', '[{"id_producto": 722070, "cantidad_unidades": 9}, {"id_producto": 922695, "cantidad_unidades": 16}, {"id_producto": 533991, "cantidad_unidades": 11}, {"id_producto": 650727, "cantidad_unidades": 6}, {"id_producto": 278407, "cantidad_unidades": 7}]', @id_orden);
+CALL sp__CrearOrden('Lazaro Saldivar', '2026-05-28', '[{"id_producto": 278407, "cantidad_unidades": 2}, {"id_producto": 777155, "cantidad_unidades": 6}, {"id_producto": 733497, "cantidad_unidades": 10}, {"id_producto": 571913, "cantidad_unidades": 9}, {"id_producto": 497296, "cantidad_unidades": 13}]', @id_orden);
+CALL sp__CrearOrden('Alyss Yami', '2026-10-13', '[{"id_producto": 617885, "cantidad_unidades": 8}, {"id_producto": 886036, "cantidad_unidades": 11}, {"id_producto": 610090, "cantidad_unidades": 7}, {"id_producto": 603739, "cantidad_unidades": 13}, {"id_producto": 609074, "cantidad_unidades": 10}]', @id_orden);
+CALL sp__CrearOrden('Frasco Puga', '2026-04-21', '[{"id_producto": 616123, "cantidad_unidades": 11}, {"id_producto": 162962, "cantidad_unidades": 2}, {"id_producto": 650727, "cantidad_unidades": 19}, {"id_producto": 697399, "cantidad_unidades": 5}, {"id_producto": 561036, "cantidad_unidades": 6}]', @id_orden);
+CALL sp__CrearOrden('Ramone Haro', '2026-01-24', '[{"id_producto": 184778, "cantidad_unidades": 14}, {"id_producto": 185673, "cantidad_unidades": 13}, {"id_producto": 697399, "cantidad_unidades": 7}, {"id_producto": 313886, "cantidad_unidades": 3}, {"id_producto": 616123, "cantidad_unidades": 2}]', @id_orden);
+CALL sp__CrearOrden('Danita Olmos', '2026-06-30', '[{"id_producto": 569432, "cantidad_unidades": 8}, {"id_producto": 617885, "cantidad_unidades": 5}, {"id_producto": 924564, "cantidad_unidades": 9}, {"id_producto": 697399, "cantidad_unidades": 2}, {"id_producto": 726072, "cantidad_unidades": 5}]', @id_orden);
+CALL sp__CrearOrden('Celestina Laureano', '2026-08-25', '[{"id_producto": 828965, "cantidad_unidades": 7}, {"id_producto": 181850, "cantidad_unidades": 9}, {"id_producto": 616123, "cantidad_unidades": 14}, {"id_producto": 924564, "cantidad_unidades": 19}, {"id_producto": 610090, "cantidad_unidades": 15}]', @id_orden);
+CALL sp__CrearOrden('Ismael Bétancourt', '2026-04-22', '[{"id_producto": 808211, "cantidad_unidades": 5}, {"id_producto": 922695, "cantidad_unidades": 4}, {"id_producto": 184778, "cantidad_unidades": 9}, {"id_producto": 328507, "cantidad_unidades": 16}, {"id_producto": 162962, "cantidad_unidades": 4}]', @id_orden);
+CALL sp__CrearOrden('Raimundo Bustos', '2026-08-21', '[{"id_producto": 149345, "cantidad_unidades": 2}, {"id_producto": 808211, "cantidad_unidades": 13}, {"id_producto": 184778, "cantidad_unidades": 4}, {"id_producto": 184100, "cantidad_unidades": 3}, {"id_producto": 278407, "cantidad_unidades": 17}]', @id_orden);
+CALL sp__CrearOrden('Bryssa Lovato', '2026-10-08', '[{"id_producto": 697399, "cantidad_unidades": 14}, {"id_producto": 808211, "cantidad_unidades": 13}, {"id_producto": 241384, "cantidad_unidades": 17}, {"id_producto": 100754, "cantidad_unidades": 10}, {"id_producto": 313886, "cantidad_unidades": 3}]', @id_orden);
+CALL sp__CrearOrden('Alvarita Escobedo', '2026-03-28', '[{"id_producto": 100754, "cantidad_unidades": 16}, {"id_producto": 886036, "cantidad_unidades": 14}, {"id_producto": 617885, "cantidad_unidades": 5}, {"id_producto": 610090, "cantidad_unidades": 3}, {"id_producto": 278407, "cantidad_unidades": 15}]', @id_orden);
+CALL sp__CrearOrden('Gualterio Santiago', '2026-05-29', '[{"id_producto": 603739, "cantidad_unidades": 3}, {"id_producto": 179398, "cantidad_unidades": 17}, {"id_producto": 162962, "cantidad_unidades": 18}, {"id_producto": 561036, "cantidad_unidades": 9}, {"id_producto": 278407, "cantidad_unidades": 14}]', @id_orden);
+CALL sp__CrearOrden('Constanza Covarrubias', '2026-03-22', '[{"id_producto": 922695, "cantidad_unidades": 13}, {"id_producto": 617885, "cantidad_unidades": 19}, {"id_producto": 697399, "cantidad_unidades": 14}, {"id_producto": 513560, "cantidad_unidades": 18}, {"id_producto": 185673, "cantidad_unidades": 10}]', @id_orden);
+CALL sp__CrearOrden('Calida Estévez', '2026-06-30', '[{"id_producto": 916827, "cantidad_unidades": 16}, {"id_producto": 931434, "cantidad_unidades": 5}, {"id_producto": 185673, "cantidad_unidades": 2}, {"id_producto": 340702, "cantidad_unidades": 8}, {"id_producto": 531563, "cantidad_unidades": 11}]', @id_orden);
+CALL sp__CrearOrden('Felisa Vega', '2026-07-16', '[{"id_producto": 828965, "cantidad_unidades": 11}, {"id_producto": 278407, "cantidad_unidades": 18}, {"id_producto": 227623, "cantidad_unidades": 3}, {"id_producto": 531563, "cantidad_unidades": 14}, {"id_producto": 120276, "cantidad_unidades": 13}]', @id_orden);
+CALL sp__CrearOrden('Mani Parra', '2026-05-08', '[{"id_producto": 561036, "cantidad_unidades": 10}, {"id_producto": 497296, "cantidad_unidades": 2}, {"id_producto": 886036, "cantidad_unidades": 7}, {"id_producto": 808211, "cantidad_unidades": 10}, {"id_producto": 777155, "cantidad_unidades": 14}]', @id_orden);
+CALL sp__CrearOrden('Carlos Franco', '2026-02-04', '[{"id_producto": 162962, "cantidad_unidades": 6}, {"id_producto": 828965, "cantidad_unidades": 4}, {"id_producto": 922695, "cantidad_unidades": 9}, {"id_producto": 497296, "cantidad_unidades": 4}, {"id_producto": 531563, "cantidad_unidades": 9}]', @id_orden);
+CALL sp__CrearOrden('Concepcion Alejandro', '2026-05-10', '[{"id_producto": 924564, "cantidad_unidades": 14}, {"id_producto": 650727, "cantidad_unidades": 12}, {"id_producto": 533991, "cantidad_unidades": 8}, {"id_producto": 184778, "cantidad_unidades": 8}, {"id_producto": 149345, "cantidad_unidades": 14}]', @id_orden);
+CALL sp__CrearOrden('Miguel Aguayo', '2026-09-28', '[{"id_producto": 931434, "cantidad_unidades": 11}, {"id_producto": 743103, "cantidad_unidades": 7}, {"id_producto": 162962, "cantidad_unidades": 18}, {"id_producto": 722727, "cantidad_unidades": 19}, {"id_producto": 184778, "cantidad_unidades": 18}]', @id_orden);
+CALL sp__CrearOrden('Aureliana Jaramillo', '2026-03-29', '[{"id_producto": 241384, "cantidad_unidades": 8}, {"id_producto": 739969, "cantidad_unidades": 15}, {"id_producto": 828965, "cantidad_unidades": 15}, {"id_producto": 733497, "cantidad_unidades": 2}, {"id_producto": 722727, "cantidad_unidades": 17}]', @id_orden);
+CALL sp__CrearOrden('Roberto Quintero de la cruz', '2026-02-07', '[{"id_producto": 531563, "cantidad_unidades": 3}, {"id_producto": 569432, "cantidad_unidades": 13}, {"id_producto": 808211, "cantidad_unidades": 14}, {"id_producto": 179398, "cantidad_unidades": 5}, {"id_producto": 886036, "cantidad_unidades": 3}]', @id_orden);
+CALL sp__CrearOrden('Elvira Gracia', '2026-06-29', '[{"id_producto": 535407, "cantidad_unidades": 18}, {"id_producto": 227623, "cantidad_unidades": 19}, {"id_producto": 924564, "cantidad_unidades": 11}, {"id_producto": 739969, "cantidad_unidades": 19}, {"id_producto": 162962, "cantidad_unidades": 5}]', @id_orden);
+CALL sp__CrearOrden('Elvio Morales', '2026-07-06', '[{"id_producto": 100754, "cantidad_unidades": 4}, {"id_producto": 931434, "cantidad_unidades": 15}, {"id_producto": 569432, "cantidad_unidades": 10}, {"id_producto": 571913, "cantidad_unidades": 10}, {"id_producto": 149345, "cantidad_unidades": 3}]', @id_orden);
+
+
+--------------------
+-- ETAPA 07: Procedimiento almacenados de la Base de Datos.
 --  Los procedimientos tienen el propósito de insertar datos de forma integra
 --  Adicional, se le proporciona los privilegios de ejecución a roles y usuarios específicos
 --------------------
@@ -2259,6 +2577,10 @@ BEGIN
         IF _unidades_orden <= _unidades_disponibles THEN
             UPDATE OrdenesProductos
             SET estado = _nuevo_estado
+            WHERE id_orden = _id_orden AND id_producto = _id_producto;
+
+            UPDATE OrdenesProductos
+            SET fecha_completada = CURDATE()
             WHERE id_orden = _id_orden AND id_producto = _id_producto;
 
             UPDATE Productos
@@ -2446,317 +2768,6 @@ GRANT EXECUTE ON PROCEDURE sp__ActualizarCondicionEstacionTrabajo TO role_manten
 
 
 --------------------
--- ETAPA 06: Población de tablas de `Ordenes` y `OrdenesProductos`.
---  Poblado de las tablas empleando el procedimiento almacenado `CrearOrden`
---  Los datos fueron escogidos de forma aleatoria usando `mimesis` y los datos previamente generados
---  El proceso completo en código se encuentra en la carpeta `./data` del proyecto
---------------------
-
-CALL sp__CrearOrden('Pueblo Mercado', '2026-11-26', '[{"id_producto": 100754, "cantidad_unidades": 3}, {"id_producto": 340702, "cantidad_unidades": 16}, {"id_producto": 726072, "cantidad_unidades": 16}, {"id_producto": 922695, "cantidad_unidades": 10}, {"id_producto": 533991, "cantidad_unidades": 2}]', @id_orden);
-CALL sp__CrearOrden('Garbina Abeyta', '2026-08-24', '[{"id_producto": 739969, "cantidad_unidades": 3}, {"id_producto": 922695, "cantidad_unidades": 15}, {"id_producto": 162962, "cantidad_unidades": 17}, {"id_producto": 531563, "cantidad_unidades": 6}, {"id_producto": 828965, "cantidad_unidades": 10}]', @id_orden);
-CALL sp__CrearOrden('Allyce Gracia', '2026-08-04', '[{"id_producto": 184100, "cantidad_unidades": 17}, {"id_producto": 533991, "cantidad_unidades": 7}, {"id_producto": 922695, "cantidad_unidades": 14}, {"id_producto": 616123, "cantidad_unidades": 17}, {"id_producto": 610090, "cantidad_unidades": 15}]', @id_orden);
-CALL sp__CrearOrden('Ruben Rascón', '2026-04-24', '[{"id_producto": 149345, "cantidad_unidades": 3}, {"id_producto": 181850, "cantidad_unidades": 13}, {"id_producto": 100754, "cantidad_unidades": 10}, {"id_producto": 535407, "cantidad_unidades": 8}, {"id_producto": 603739, "cantidad_unidades": 18}]', @id_orden);
-CALL sp__CrearOrden('Dina Kanzaki', '2026-07-29', '[{"id_producto": 808211, "cantidad_unidades": 19}, {"id_producto": 922695, "cantidad_unidades": 19}, {"id_producto": 583731, "cantidad_unidades": 8}, {"id_producto": 697399, "cantidad_unidades": 6}, {"id_producto": 609074, "cantidad_unidades": 12}]', @id_orden);
-CALL sp__CrearOrden('Severo Botello', '2026-05-26', '[{"id_producto": 181850, "cantidad_unidades": 6}, {"id_producto": 743103, "cantidad_unidades": 19}, {"id_producto": 569432, "cantidad_unidades": 13}, {"id_producto": 733497, "cantidad_unidades": 16}, {"id_producto": 227623, "cantidad_unidades": 11}]', @id_orden);
-CALL sp__CrearOrden('Mannie Limón', '2026-02-20', '[{"id_producto": 722727, "cantidad_unidades": 11}, {"id_producto": 120276, "cantidad_unidades": 13}, {"id_producto": 603739, "cantidad_unidades": 9}, {"id_producto": 179398, "cantidad_unidades": 3}, {"id_producto": 967015, "cantidad_unidades": 17}]', @id_orden);
-CALL sp__CrearOrden('Carmita Ureña', '2026-08-11', '[{"id_producto": 617885, "cantidad_unidades": 18}, {"id_producto": 916827, "cantidad_unidades": 13}, {"id_producto": 743103, "cantidad_unidades": 8}, {"id_producto": 886036, "cantidad_unidades": 18}, {"id_producto": 174536, "cantidad_unidades": 10}]', @id_orden);
-CALL sp__CrearOrden('Elvira Montaño', '2026-06-29', '[{"id_producto": 616123, "cantidad_unidades": 19}, {"id_producto": 174536, "cantidad_unidades": 3}, {"id_producto": 340702, "cantidad_unidades": 9}, {"id_producto": 617885, "cantidad_unidades": 3}, {"id_producto": 743103, "cantidad_unidades": 16}]', @id_orden);
-CALL sp__CrearOrden('Benigna Sánchez', '2026-10-13', '[{"id_producto": 328507, "cantidad_unidades": 13}, {"id_producto": 497296, "cantidad_unidades": 17}, {"id_producto": 531563, "cantidad_unidades": 16}, {"id_producto": 313886, "cantidad_unidades": 5}, {"id_producto": 120276, "cantidad_unidades": 4}]', @id_orden);
-CALL sp__CrearOrden('Bibiana Echevarría', '2026-05-19', '[{"id_producto": 340702, "cantidad_unidades": 5}, {"id_producto": 241384, "cantidad_unidades": 10}, {"id_producto": 697399, "cantidad_unidades": 15}, {"id_producto": 181850, "cantidad_unidades": 14}, {"id_producto": 300610, "cantidad_unidades": 19}]', @id_orden);
-CALL sp__CrearOrden('Amalure Robles', '2026-05-22', '[{"id_producto": 739969, "cantidad_unidades": 16}, {"id_producto": 340702, "cantidad_unidades": 6}, {"id_producto": 497296, "cantidad_unidades": 10}, {"id_producto": 162962, "cantidad_unidades": 12}, {"id_producto": 743103, "cantidad_unidades": 17}]', @id_orden);
-CALL sp__CrearOrden('Dolce Muñoz', '2026-11-14', '[{"id_producto": 179398, "cantidad_unidades": 16}, {"id_producto": 561036, "cantidad_unidades": 13}, {"id_producto": 184100, "cantidad_unidades": 3}, {"id_producto": 535407, "cantidad_unidades": 7}, {"id_producto": 922695, "cantidad_unidades": 13}]', @id_orden);
-CALL sp__CrearOrden('Julian Ocampo', '2026-09-13', '[{"id_producto": 603739, "cantidad_unidades": 15}, {"id_producto": 181850, "cantidad_unidades": 10}, {"id_producto": 924564, "cantidad_unidades": 19}, {"id_producto": 617885, "cantidad_unidades": 2}, {"id_producto": 241384, "cantidad_unidades": 18}]', @id_orden);
-CALL sp__CrearOrden('Rufo Esquivel', '2026-11-07', '[{"id_producto": 924564, "cantidad_unidades": 5}, {"id_producto": 174536, "cantidad_unidades": 12}, {"id_producto": 313886, "cantidad_unidades": 10}, {"id_producto": 777155, "cantidad_unidades": 6}, {"id_producto": 603739, "cantidad_unidades": 5}]', @id_orden);
-CALL sp__CrearOrden('Engracia Paz', '2026-07-03', '[{"id_producto": 931434, "cantidad_unidades": 8}, {"id_producto": 967015, "cantidad_unidades": 11}, {"id_producto": 300610, "cantidad_unidades": 16}, {"id_producto": 722727, "cantidad_unidades": 17}, {"id_producto": 916827, "cantidad_unidades": 17}]', @id_orden);
-CALL sp__CrearOrden('Quique Barraza', '2026-10-21', '[{"id_producto": 777155, "cantidad_unidades": 13}, {"id_producto": 569432, "cantidad_unidades": 16}, {"id_producto": 174536, "cantidad_unidades": 6}, {"id_producto": 100754, "cantidad_unidades": 17}, {"id_producto": 181850, "cantidad_unidades": 12}]', @id_orden);
-CALL sp__CrearOrden('Juan Quinta', '2026-10-31', '[{"id_producto": 149345, "cantidad_unidades": 9}, {"id_producto": 184778, "cantidad_unidades": 2}, {"id_producto": 561036, "cantidad_unidades": 9}, {"id_producto": 610090, "cantidad_unidades": 3}, {"id_producto": 340702, "cantidad_unidades": 7}]', @id_orden);
-CALL sp__CrearOrden('Estevon Raya', '2026-01-21', '[{"id_producto": 181850, "cantidad_unidades": 9}, {"id_producto": 533991, "cantidad_unidades": 10}, {"id_producto": 179398, "cantidad_unidades": 16}, {"id_producto": 561036, "cantidad_unidades": 3}, {"id_producto": 174536, "cantidad_unidades": 2}]', @id_orden);
-CALL sp__CrearOrden('Eneas Carrero', '2026-02-14', '[{"id_producto": 278407, "cantidad_unidades": 19}, {"id_producto": 722070, "cantidad_unidades": 8}, {"id_producto": 120276, "cantidad_unidades": 3}, {"id_producto": 313886, "cantidad_unidades": 9}, {"id_producto": 650727, "cantidad_unidades": 19}]', @id_orden);
-CALL sp__CrearOrden('Victoro Ponce', '2026-01-08', '[{"id_producto": 569432, "cantidad_unidades": 10}, {"id_producto": 922695, "cantidad_unidades": 17}, {"id_producto": 149345, "cantidad_unidades": 12}, {"id_producto": 227623, "cantidad_unidades": 7}, {"id_producto": 722070, "cantidad_unidades": 10}]', @id_orden);
-CALL sp__CrearOrden('Belle Vélez', '2026-10-20', '[{"id_producto": 922695, "cantidad_unidades": 18}, {"id_producto": 609074, "cantidad_unidades": 3}, {"id_producto": 192178, "cantidad_unidades": 4}, {"id_producto": 185673, "cantidad_unidades": 16}, {"id_producto": 179398, "cantidad_unidades": 8}]', @id_orden);
-CALL sp__CrearOrden('Hermosa Tórrez', '2026-04-23', '[{"id_producto": 227623, "cantidad_unidades": 16}, {"id_producto": 181850, "cantidad_unidades": 2}, {"id_producto": 650727, "cantidad_unidades": 6}, {"id_producto": 340702, "cantidad_unidades": 16}, {"id_producto": 497296, "cantidad_unidades": 18}]', @id_orden);
-CALL sp__CrearOrden('Teo Valentín', '2026-09-07', '[{"id_producto": 931434, "cantidad_unidades": 13}, {"id_producto": 722727, "cantidad_unidades": 17}, {"id_producto": 561036, "cantidad_unidades": 5}, {"id_producto": 739969, "cantidad_unidades": 15}, {"id_producto": 120276, "cantidad_unidades": 2}]', @id_orden);
-CALL sp__CrearOrden('Xalvador Kanzaki', '2026-10-25', '[{"id_producto": 328507, "cantidad_unidades": 18}, {"id_producto": 616123, "cantidad_unidades": 13}, {"id_producto": 583731, "cantidad_unidades": 15}, {"id_producto": 571913, "cantidad_unidades": 10}, {"id_producto": 535407, "cantidad_unidades": 16}]', @id_orden);
-CALL sp__CrearOrden('Aldonza Rivas', '2026-05-21', '[{"id_producto": 616123, "cantidad_unidades": 5}, {"id_producto": 967015, "cantidad_unidades": 14}, {"id_producto": 497296, "cantidad_unidades": 18}, {"id_producto": 100754, "cantidad_unidades": 19}, {"id_producto": 583731, "cantidad_unidades": 7}]', @id_orden);
-CALL sp__CrearOrden('Damario Tamez', '2026-10-17', '[{"id_producto": 328507, "cantidad_unidades": 18}, {"id_producto": 120276, "cantidad_unidades": 17}, {"id_producto": 922695, "cantidad_unidades": 18}, {"id_producto": 931434, "cantidad_unidades": 7}, {"id_producto": 497296, "cantidad_unidades": 8}]', @id_orden);
-CALL sp__CrearOrden('Roldan Toledo', '2026-10-22', '[{"id_producto": 149345, "cantidad_unidades": 14}, {"id_producto": 739969, "cantidad_unidades": 10}, {"id_producto": 328507, "cantidad_unidades": 8}, {"id_producto": 697399, "cantidad_unidades": 7}, {"id_producto": 179398, "cantidad_unidades": 5}]', @id_orden);
-CALL sp__CrearOrden('Estephanie Ibarra', '2026-05-30', '[{"id_producto": 162962, "cantidad_unidades": 11}, {"id_producto": 300610, "cantidad_unidades": 2}, {"id_producto": 328507, "cantidad_unidades": 3}, {"id_producto": 662099, "cantidad_unidades": 8}, {"id_producto": 569432, "cantidad_unidades": 14}]', @id_orden);
-CALL sp__CrearOrden('Mano Macías', '2026-01-17', '[{"id_producto": 616123, "cantidad_unidades": 2}, {"id_producto": 610090, "cantidad_unidades": 16}, {"id_producto": 227623, "cantidad_unidades": 13}, {"id_producto": 922695, "cantidad_unidades": 7}, {"id_producto": 497296, "cantidad_unidades": 13}]', @id_orden);
-CALL sp__CrearOrden('Dreena Puga', '2026-03-30', '[{"id_producto": 886036, "cantidad_unidades": 6}, {"id_producto": 609074, "cantidad_unidades": 15}, {"id_producto": 733497, "cantidad_unidades": 17}, {"id_producto": 328507, "cantidad_unidades": 17}, {"id_producto": 617885, "cantidad_unidades": 5}]', @id_orden);
-CALL sp__CrearOrden('Teyo Hernández', '2026-11-09', '[{"id_producto": 497296, "cantidad_unidades": 3}, {"id_producto": 340702, "cantidad_unidades": 2}, {"id_producto": 227623, "cantidad_unidades": 18}, {"id_producto": 313886, "cantidad_unidades": 7}, {"id_producto": 531563, "cantidad_unidades": 15}]', @id_orden);
-CALL sp__CrearOrden('Abund Tamayo', '2026-08-11', '[{"id_producto": 571913, "cantidad_unidades": 6}, {"id_producto": 650727, "cantidad_unidades": 5}, {"id_producto": 513560, "cantidad_unidades": 17}, {"id_producto": 916827, "cantidad_unidades": 10}, {"id_producto": 535407, "cantidad_unidades": 8}]', @id_orden);
-CALL sp__CrearOrden('Clementina Lemus', '2026-09-16', '[{"id_producto": 922695, "cantidad_unidades": 4}, {"id_producto": 886036, "cantidad_unidades": 6}, {"id_producto": 571913, "cantidad_unidades": 7}, {"id_producto": 617885, "cantidad_unidades": 12}, {"id_producto": 967015, "cantidad_unidades": 11}]', @id_orden);
-CALL sp__CrearOrden('Silverio Navarrete', '2026-10-29', '[{"id_producto": 743103, "cantidad_unidades": 6}, {"id_producto": 722070, "cantidad_unidades": 6}, {"id_producto": 535407, "cantidad_unidades": 6}, {"id_producto": 192178, "cantidad_unidades": 2}, {"id_producto": 533991, "cantidad_unidades": 14}]', @id_orden);
-CALL sp__CrearOrden('Cesaro Leyva', '2026-05-02', '[{"id_producto": 313886, "cantidad_unidades": 8}, {"id_producto": 513560, "cantidad_unidades": 2}, {"id_producto": 610090, "cantidad_unidades": 9}, {"id_producto": 967015, "cantidad_unidades": 4}, {"id_producto": 733497, "cantidad_unidades": 13}]', @id_orden);
-CALL sp__CrearOrden('Eli Quiñones', '2026-10-14', '[{"id_producto": 340702, "cantidad_unidades": 6}, {"id_producto": 241384, "cantidad_unidades": 16}, {"id_producto": 922695, "cantidad_unidades": 18}, {"id_producto": 726072, "cantidad_unidades": 16}, {"id_producto": 610090, "cantidad_unidades": 17}]', @id_orden);
-CALL sp__CrearOrden('Ramirez Adame', '2026-06-02', '[{"id_producto": 184100, "cantidad_unidades": 16}, {"id_producto": 916827, "cantidad_unidades": 4}, {"id_producto": 185673, "cantidad_unidades": 6}, {"id_producto": 535407, "cantidad_unidades": 13}, {"id_producto": 278407, "cantidad_unidades": 7}]', @id_orden);
-CALL sp__CrearOrden('Celesta Pérez', '2026-11-03', '[{"id_producto": 184778, "cantidad_unidades": 13}, {"id_producto": 497296, "cantidad_unidades": 4}, {"id_producto": 726072, "cantidad_unidades": 19}, {"id_producto": 739969, "cantidad_unidades": 19}, {"id_producto": 241384, "cantidad_unidades": 15}]', @id_orden);
-CALL sp__CrearOrden('Tauro Paredes', '2026-06-29', '[{"id_producto": 616123, "cantidad_unidades": 2}, {"id_producto": 571913, "cantidad_unidades": 17}, {"id_producto": 777155, "cantidad_unidades": 18}, {"id_producto": 916827, "cantidad_unidades": 17}, {"id_producto": 278407, "cantidad_unidades": 14}]', @id_orden);
-CALL sp__CrearOrden('Dalila Sisneros', '2026-10-16', '[{"id_producto": 609074, "cantidad_unidades": 15}, {"id_producto": 603739, "cantidad_unidades": 15}, {"id_producto": 184778, "cantidad_unidades": 19}, {"id_producto": 227623, "cantidad_unidades": 18}, {"id_producto": 931434, "cantidad_unidades": 16}]', @id_orden);
-CALL sp__CrearOrden('Bryssa Jimínez', '2026-11-01', '[{"id_producto": 609074, "cantidad_unidades": 10}, {"id_producto": 227623, "cantidad_unidades": 13}, {"id_producto": 617885, "cantidad_unidades": 4}, {"id_producto": 571913, "cantidad_unidades": 16}, {"id_producto": 924564, "cantidad_unidades": 12}]', @id_orden);
-CALL sp__CrearOrden('Alegria Centeno', '2026-06-16', '[{"id_producto": 743103, "cantidad_unidades": 4}, {"id_producto": 184778, "cantidad_unidades": 11}, {"id_producto": 149345, "cantidad_unidades": 4}, {"id_producto": 808211, "cantidad_unidades": 19}, {"id_producto": 533991, "cantidad_unidades": 6}]', @id_orden);
-CALL sp__CrearOrden('Hernandez Montemayor', '2026-08-14', '[{"id_producto": 617885, "cantidad_unidades": 12}, {"id_producto": 497296, "cantidad_unidades": 11}, {"id_producto": 184778, "cantidad_unidades": 11}, {"id_producto": 278407, "cantidad_unidades": 11}, {"id_producto": 610090, "cantidad_unidades": 7}]', @id_orden);
-CALL sp__CrearOrden('Coleta Escamilla', '2026-09-19', '[{"id_producto": 192178, "cantidad_unidades": 18}, {"id_producto": 916827, "cantidad_unidades": 10}, {"id_producto": 531563, "cantidad_unidades": 5}, {"id_producto": 886036, "cantidad_unidades": 3}, {"id_producto": 184100, "cantidad_unidades": 2}]', @id_orden);
-CALL sp__CrearOrden('Criston Holguín', '2026-05-09', '[{"id_producto": 916827, "cantidad_unidades": 3}, {"id_producto": 513560, "cantidad_unidades": 19}, {"id_producto": 828965, "cantidad_unidades": 14}, {"id_producto": 300610, "cantidad_unidades": 9}, {"id_producto": 241384, "cantidad_unidades": 11}]', @id_orden);
-CALL sp__CrearOrden('Chrisanne Banda', '2026-02-05', '[{"id_producto": 697399, "cantidad_unidades": 19}, {"id_producto": 886036, "cantidad_unidades": 2}, {"id_producto": 227623, "cantidad_unidades": 3}, {"id_producto": 617885, "cantidad_unidades": 10}, {"id_producto": 610090, "cantidad_unidades": 7}]', @id_orden);
-CALL sp__CrearOrden('Armanda Arce', '2026-06-26', '[{"id_producto": 185673, "cantidad_unidades": 16}, {"id_producto": 662099, "cantidad_unidades": 11}, {"id_producto": 162962, "cantidad_unidades": 6}, {"id_producto": 184778, "cantidad_unidades": 13}, {"id_producto": 828965, "cantidad_unidades": 2}]', @id_orden);
-CALL sp__CrearOrden('Pirro Rael', '2026-06-14', '[{"id_producto": 184100, "cantidad_unidades": 3}, {"id_producto": 739969, "cantidad_unidades": 7}, {"id_producto": 922695, "cantidad_unidades": 13}, {"id_producto": 722727, "cantidad_unidades": 7}, {"id_producto": 278407, "cantidad_unidades": 18}]', @id_orden);
-CALL sp__CrearOrden('Teyo Archuleta', '2026-01-05', '[{"id_producto": 184778, "cantidad_unidades": 18}, {"id_producto": 241384, "cantidad_unidades": 12}, {"id_producto": 697399, "cantidad_unidades": 2}, {"id_producto": 278407, "cantidad_unidades": 17}, {"id_producto": 743103, "cantidad_unidades": 2}]', @id_orden);
-CALL sp__CrearOrden('Renaldo Pacheco', '2026-08-26', '[{"id_producto": 924564, "cantidad_unidades": 4}, {"id_producto": 184100, "cantidad_unidades": 18}, {"id_producto": 149345, "cantidad_unidades": 17}, {"id_producto": 313886, "cantidad_unidades": 17}, {"id_producto": 227623, "cantidad_unidades": 16}]', @id_orden);
-CALL sp__CrearOrden('Sebastiano Krauel natera', '2026-02-21', '[{"id_producto": 743103, "cantidad_unidades": 17}, {"id_producto": 571913, "cantidad_unidades": 17}, {"id_producto": 162962, "cantidad_unidades": 15}, {"id_producto": 569432, "cantidad_unidades": 16}, {"id_producto": 924564, "cantidad_unidades": 8}]', @id_orden);
-CALL sp__CrearOrden('Xalbador Dueñas', '2026-04-27', '[{"id_producto": 227623, "cantidad_unidades": 7}, {"id_producto": 162962, "cantidad_unidades": 9}, {"id_producto": 603739, "cantidad_unidades": 8}, {"id_producto": 300610, "cantidad_unidades": 13}, {"id_producto": 583731, "cantidad_unidades": 19}]', @id_orden);
-CALL sp__CrearOrden('Pirro Rosario', '2026-03-26', '[{"id_producto": 100754, "cantidad_unidades": 17}, {"id_producto": 181850, "cantidad_unidades": 18}, {"id_producto": 241384, "cantidad_unidades": 12}, {"id_producto": 184778, "cantidad_unidades": 8}, {"id_producto": 533991, "cantidad_unidades": 6}]', @id_orden);
-CALL sp__CrearOrden('Mauricio Barragán', '2026-04-22', '[{"id_producto": 916827, "cantidad_unidades": 18}, {"id_producto": 535407, "cantidad_unidades": 3}, {"id_producto": 722727, "cantidad_unidades": 8}, {"id_producto": 610090, "cantidad_unidades": 7}, {"id_producto": 278407, "cantidad_unidades": 14}]', @id_orden);
-CALL sp__CrearOrden('Adella Nevárez', '2026-03-31', '[{"id_producto": 179398, "cantidad_unidades": 19}, {"id_producto": 726072, "cantidad_unidades": 15}, {"id_producto": 149345, "cantidad_unidades": 5}, {"id_producto": 916827, "cantidad_unidades": 6}, {"id_producto": 886036, "cantidad_unidades": 13}]', @id_orden);
-CALL sp__CrearOrden('Gustavo Vergara', '2026-03-10', '[{"id_producto": 603739, "cantidad_unidades": 17}, {"id_producto": 924564, "cantidad_unidades": 17}, {"id_producto": 650727, "cantidad_unidades": 2}, {"id_producto": 184100, "cantidad_unidades": 17}, {"id_producto": 828965, "cantidad_unidades": 4}]', @id_orden);
-CALL sp__CrearOrden('Ginebra Lucero', '2026-11-23', '[{"id_producto": 120276, "cantidad_unidades": 18}, {"id_producto": 313886, "cantidad_unidades": 15}, {"id_producto": 662099, "cantidad_unidades": 19}, {"id_producto": 184100, "cantidad_unidades": 10}, {"id_producto": 174536, "cantidad_unidades": 10}]', @id_orden);
-CALL sp__CrearOrden('Anunciacion Anguiano', '2026-06-30', '[{"id_producto": 120276, "cantidad_unidades": 19}, {"id_producto": 662099, "cantidad_unidades": 6}, {"id_producto": 583731, "cantidad_unidades": 17}, {"id_producto": 100754, "cantidad_unidades": 3}, {"id_producto": 313886, "cantidad_unidades": 3}]', @id_orden);
-CALL sp__CrearOrden('Jovian Salas', '2026-04-21', '[{"id_producto": 179398, "cantidad_unidades": 7}, {"id_producto": 922695, "cantidad_unidades": 11}, {"id_producto": 617885, "cantidad_unidades": 16}, {"id_producto": 328507, "cantidad_unidades": 4}, {"id_producto": 100754, "cantidad_unidades": 19}]', @id_orden);
-CALL sp__CrearOrden('Romano Dávila', '2026-09-03', '[{"id_producto": 916827, "cantidad_unidades": 14}, {"id_producto": 571913, "cantidad_unidades": 16}, {"id_producto": 561036, "cantidad_unidades": 14}, {"id_producto": 808211, "cantidad_unidades": 14}, {"id_producto": 241384, "cantidad_unidades": 17}]', @id_orden);
-CALL sp__CrearOrden('Mauro Alva', '2026-01-23', '[{"id_producto": 149345, "cantidad_unidades": 18}, {"id_producto": 616123, "cantidad_unidades": 2}, {"id_producto": 922695, "cantidad_unidades": 18}, {"id_producto": 174536, "cantidad_unidades": 18}, {"id_producto": 609074, "cantidad_unidades": 16}]', @id_orden);
-CALL sp__CrearOrden('Camila Villegas', '2026-01-26', '[{"id_producto": 278407, "cantidad_unidades": 18}, {"id_producto": 571913, "cantidad_unidades": 9}, {"id_producto": 561036, "cantidad_unidades": 14}, {"id_producto": 184778, "cantidad_unidades": 19}, {"id_producto": 179398, "cantidad_unidades": 15}]', @id_orden);
-CALL sp__CrearOrden('Evarado Xana', '2026-11-01', '[{"id_producto": 617885, "cantidad_unidades": 6}, {"id_producto": 610090, "cantidad_unidades": 13}, {"id_producto": 192178, "cantidad_unidades": 6}, {"id_producto": 185673, "cantidad_unidades": 19}, {"id_producto": 184100, "cantidad_unidades": 5}]', @id_orden);
-CALL sp__CrearOrden('Placido Guajardo', '2026-10-20', '[{"id_producto": 531563, "cantidad_unidades": 5}, {"id_producto": 603739, "cantidad_unidades": 9}, {"id_producto": 726072, "cantidad_unidades": 2}, {"id_producto": 571913, "cantidad_unidades": 3}, {"id_producto": 617885, "cantidad_unidades": 14}]', @id_orden);
-CALL sp__CrearOrden('Filipa Mateo', '2026-06-28', '[{"id_producto": 561036, "cantidad_unidades": 13}, {"id_producto": 583731, "cantidad_unidades": 16}, {"id_producto": 931434, "cantidad_unidades": 6}, {"id_producto": 603739, "cantidad_unidades": 6}, {"id_producto": 743103, "cantidad_unidades": 12}]', @id_orden);
-CALL sp__CrearOrden('Victor Jiménez', '2026-04-29', '[{"id_producto": 583731, "cantidad_unidades": 6}, {"id_producto": 313886, "cantidad_unidades": 19}, {"id_producto": 120276, "cantidad_unidades": 19}, {"id_producto": 571913, "cantidad_unidades": 18}, {"id_producto": 967015, "cantidad_unidades": 12}]', @id_orden);
-CALL sp__CrearOrden('Galeno Rolón', '2026-02-14', '[{"id_producto": 185673, "cantidad_unidades": 5}, {"id_producto": 278407, "cantidad_unidades": 8}, {"id_producto": 828965, "cantidad_unidades": 3}, {"id_producto": 886036, "cantidad_unidades": 5}, {"id_producto": 120276, "cantidad_unidades": 13}]', @id_orden);
-CALL sp__CrearOrden('Abel Gastélum', '2026-09-01', '[{"id_producto": 531563, "cantidad_unidades": 7}, {"id_producto": 227623, "cantidad_unidades": 13}, {"id_producto": 561036, "cantidad_unidades": 14}, {"id_producto": 697399, "cantidad_unidades": 14}, {"id_producto": 828965, "cantidad_unidades": 10}]', @id_orden);
-CALL sp__CrearOrden('Aurkena Heredia', '2026-05-21', '[{"id_producto": 610090, "cantidad_unidades": 14}, {"id_producto": 497296, "cantidad_unidades": 7}, {"id_producto": 616123, "cantidad_unidades": 13}, {"id_producto": 603739, "cantidad_unidades": 16}, {"id_producto": 733497, "cantidad_unidades": 11}]', @id_orden);
-CALL sp__CrearOrden('Miguel Marrero', '2026-04-21', '[{"id_producto": 278407, "cantidad_unidades": 2}, {"id_producto": 916827, "cantidad_unidades": 16}, {"id_producto": 328507, "cantidad_unidades": 14}, {"id_producto": 300610, "cantidad_unidades": 15}, {"id_producto": 617885, "cantidad_unidades": 19}]', @id_orden);
-CALL sp__CrearOrden('Everardo Zamudio', '2026-08-23', '[{"id_producto": 931434, "cantidad_unidades": 9}, {"id_producto": 561036, "cantidad_unidades": 14}, {"id_producto": 571913, "cantidad_unidades": 11}, {"id_producto": 617885, "cantidad_unidades": 17}, {"id_producto": 192178, "cantidad_unidades": 7}]', @id_orden);
-CALL sp__CrearOrden('Fonda Otero', '2026-03-27', '[{"id_producto": 184100, "cantidad_unidades": 18}, {"id_producto": 181850, "cantidad_unidades": 5}, {"id_producto": 733497, "cantidad_unidades": 4}, {"id_producto": 916827, "cantidad_unidades": 14}, {"id_producto": 609074, "cantidad_unidades": 17}]', @id_orden);
-CALL sp__CrearOrden('Cirilo Tórrez', '2026-04-10', '[{"id_producto": 561036, "cantidad_unidades": 4}, {"id_producto": 533991, "cantidad_unidades": 6}, {"id_producto": 609074, "cantidad_unidades": 11}, {"id_producto": 931434, "cantidad_unidades": 6}, {"id_producto": 583731, "cantidad_unidades": 13}]', @id_orden);
-CALL sp__CrearOrden('Franco Jaimes', '2026-09-08', '[{"id_producto": 241384, "cantidad_unidades": 10}, {"id_producto": 886036, "cantidad_unidades": 2}, {"id_producto": 777155, "cantidad_unidades": 12}, {"id_producto": 931434, "cantidad_unidades": 4}, {"id_producto": 617885, "cantidad_unidades": 4}]', @id_orden);
-CALL sp__CrearOrden('Palben Paredes', '2026-01-08', '[{"id_producto": 313886, "cantidad_unidades": 18}, {"id_producto": 149345, "cantidad_unidades": 9}, {"id_producto": 828965, "cantidad_unidades": 4}, {"id_producto": 179398, "cantidad_unidades": 9}, {"id_producto": 916827, "cantidad_unidades": 8}]', @id_orden);
-CALL sp__CrearOrden('Heloise Vigil', '2026-04-09', '[{"id_producto": 828965, "cantidad_unidades": 4}, {"id_producto": 569432, "cantidad_unidades": 10}, {"id_producto": 184100, "cantidad_unidades": 10}, {"id_producto": 300610, "cantidad_unidades": 11}, {"id_producto": 650727, "cantidad_unidades": 16}]', @id_orden);
-CALL sp__CrearOrden('Marcos Flores', '2026-09-23', '[{"id_producto": 184778, "cantidad_unidades": 12}, {"id_producto": 610090, "cantidad_unidades": 16}, {"id_producto": 886036, "cantidad_unidades": 10}, {"id_producto": 340702, "cantidad_unidades": 18}, {"id_producto": 739969, "cantidad_unidades": 9}]', @id_orden);
-CALL sp__CrearOrden('Garbina Armijo', '2026-01-23', '[{"id_producto": 227623, "cantidad_unidades": 14}, {"id_producto": 179398, "cantidad_unidades": 18}, {"id_producto": 722070, "cantidad_unidades": 11}, {"id_producto": 149345, "cantidad_unidades": 5}, {"id_producto": 722727, "cantidad_unidades": 14}]', @id_orden);
-CALL sp__CrearOrden('Tohias Benavides', '2026-02-08', '[{"id_producto": 535407, "cantidad_unidades": 4}, {"id_producto": 609074, "cantidad_unidades": 19}, {"id_producto": 777155, "cantidad_unidades": 14}, {"id_producto": 328507, "cantidad_unidades": 7}, {"id_producto": 179398, "cantidad_unidades": 11}]', @id_orden);
-CALL sp__CrearOrden('Brissa Alcaraz', '2026-05-14', '[{"id_producto": 697399, "cantidad_unidades": 19}, {"id_producto": 192178, "cantidad_unidades": 11}, {"id_producto": 828965, "cantidad_unidades": 18}, {"id_producto": 733497, "cantidad_unidades": 8}, {"id_producto": 162962, "cantidad_unidades": 10}]', @id_orden);
-CALL sp__CrearOrden('Chavelle Zarate', '2026-02-26', '[{"id_producto": 162962, "cantidad_unidades": 17}, {"id_producto": 149345, "cantidad_unidades": 14}, {"id_producto": 227623, "cantidad_unidades": 12}, {"id_producto": 610090, "cantidad_unidades": 2}, {"id_producto": 583731, "cantidad_unidades": 2}]', @id_orden);
-CALL sp__CrearOrden('Xavier Kranz sans', '2026-05-09', '[{"id_producto": 184778, "cantidad_unidades": 4}, {"id_producto": 179398, "cantidad_unidades": 14}, {"id_producto": 808211, "cantidad_unidades": 2}, {"id_producto": 583731, "cantidad_unidades": 10}, {"id_producto": 241384, "cantidad_unidades": 8}]', @id_orden);
-CALL sp__CrearOrden('Orland Rivera', '2026-10-15', '[{"id_producto": 531563, "cantidad_unidades": 3}, {"id_producto": 149345, "cantidad_unidades": 4}, {"id_producto": 120276, "cantidad_unidades": 17}, {"id_producto": 650727, "cantidad_unidades": 8}, {"id_producto": 616123, "cantidad_unidades": 3}]', @id_orden);
-CALL sp__CrearOrden('Teodoro Gaona', '2026-10-29', '[{"id_producto": 924564, "cantidad_unidades": 8}, {"id_producto": 617885, "cantidad_unidades": 11}, {"id_producto": 571913, "cantidad_unidades": 11}, {"id_producto": 583731, "cantidad_unidades": 19}, {"id_producto": 184778, "cantidad_unidades": 5}]', @id_orden);
-CALL sp__CrearOrden('Nicanor Fajardo', '2026-09-07', '[{"id_producto": 531563, "cantidad_unidades": 12}, {"id_producto": 616123, "cantidad_unidades": 5}, {"id_producto": 743103, "cantidad_unidades": 4}, {"id_producto": 722070, "cantidad_unidades": 8}, {"id_producto": 650727, "cantidad_unidades": 17}]', @id_orden);
-CALL sp__CrearOrden('Alfreda Flórez', '2026-11-03', '[{"id_producto": 241384, "cantidad_unidades": 11}, {"id_producto": 603739, "cantidad_unidades": 6}, {"id_producto": 184100, "cantidad_unidades": 8}, {"id_producto": 922695, "cantidad_unidades": 14}, {"id_producto": 300610, "cantidad_unidades": 3}]', @id_orden);
-CALL sp__CrearOrden('Dina Escamilla', '2026-05-26', '[{"id_producto": 617885, "cantidad_unidades": 17}, {"id_producto": 497296, "cantidad_unidades": 7}, {"id_producto": 313886, "cantidad_unidades": 6}, {"id_producto": 179398, "cantidad_unidades": 3}, {"id_producto": 328507, "cantidad_unidades": 16}]', @id_orden);
-CALL sp__CrearOrden('Alfredo Véliz', '2026-08-12', '[{"id_producto": 278407, "cantidad_unidades": 7}, {"id_producto": 916827, "cantidad_unidades": 13}, {"id_producto": 162962, "cantidad_unidades": 16}, {"id_producto": 184778, "cantidad_unidades": 2}, {"id_producto": 967015, "cantidad_unidades": 10}]', @id_orden);
-CALL sp__CrearOrden('Toli Ayala', '2026-05-20', '[{"id_producto": 739969, "cantidad_unidades": 8}, {"id_producto": 916827, "cantidad_unidades": 5}, {"id_producto": 328507, "cantidad_unidades": 13}, {"id_producto": 184100, "cantidad_unidades": 15}, {"id_producto": 227623, "cantidad_unidades": 19}]', @id_orden);
-CALL sp__CrearOrden('Rico Zayas', '2026-10-17', '[{"id_producto": 313886, "cantidad_unidades": 17}, {"id_producto": 227623, "cantidad_unidades": 6}, {"id_producto": 569432, "cantidad_unidades": 2}, {"id_producto": 828965, "cantidad_unidades": 15}, {"id_producto": 650727, "cantidad_unidades": 2}]', @id_orden);
-CALL sp__CrearOrden('Adoracion Araña', '2026-10-07', '[{"id_producto": 617885, "cantidad_unidades": 4}, {"id_producto": 733497, "cantidad_unidades": 19}, {"id_producto": 497296, "cantidad_unidades": 11}, {"id_producto": 185673, "cantidad_unidades": 17}, {"id_producto": 149345, "cantidad_unidades": 15}]', @id_orden);
-CALL sp__CrearOrden('Miguel Quezada', '2026-09-19', '[{"id_producto": 569432, "cantidad_unidades": 3}, {"id_producto": 181850, "cantidad_unidades": 11}, {"id_producto": 743103, "cantidad_unidades": 2}, {"id_producto": 184778, "cantidad_unidades": 8}, {"id_producto": 583731, "cantidad_unidades": 6}]', @id_orden);
-CALL sp__CrearOrden('Galtero Krauel natera', '2026-02-07', '[{"id_producto": 726072, "cantidad_unidades": 14}, {"id_producto": 583731, "cantidad_unidades": 14}, {"id_producto": 603739, "cantidad_unidades": 15}, {"id_producto": 609074, "cantidad_unidades": 16}, {"id_producto": 610090, "cantidad_unidades": 10}]', @id_orden);
-CALL sp__CrearOrden('Salbatore Verdugo', '2026-08-07', '[{"id_producto": 181850, "cantidad_unidades": 15}, {"id_producto": 916827, "cantidad_unidades": 4}, {"id_producto": 120276, "cantidad_unidades": 3}, {"id_producto": 650727, "cantidad_unidades": 15}, {"id_producto": 886036, "cantidad_unidades": 12}]', @id_orden);
-CALL sp__CrearOrden('Alameda Esparza', '2026-02-21', '[{"id_producto": 241384, "cantidad_unidades": 2}, {"id_producto": 777155, "cantidad_unidades": 9}, {"id_producto": 924564, "cantidad_unidades": 7}, {"id_producto": 650727, "cantidad_unidades": 8}, {"id_producto": 571913, "cantidad_unidades": 6}]', @id_orden);
-CALL sp__CrearOrden('Victorino Lomeli', '2026-01-05', '[{"id_producto": 192178, "cantidad_unidades": 18}, {"id_producto": 610090, "cantidad_unidades": 10}, {"id_producto": 340702, "cantidad_unidades": 19}, {"id_producto": 569432, "cantidad_unidades": 3}, {"id_producto": 662099, "cantidad_unidades": 10}]', @id_orden);
-CALL sp__CrearOrden('Carlita Estrada', '2026-08-17', '[{"id_producto": 184778, "cantidad_unidades": 19}, {"id_producto": 571913, "cantidad_unidades": 6}, {"id_producto": 922695, "cantidad_unidades": 5}, {"id_producto": 583731, "cantidad_unidades": 5}, {"id_producto": 241384, "cantidad_unidades": 11}]', @id_orden);
-CALL sp__CrearOrden('Eleanora Suárez', '2026-01-02', '[{"id_producto": 610090, "cantidad_unidades": 13}, {"id_producto": 535407, "cantidad_unidades": 9}, {"id_producto": 916827, "cantidad_unidades": 15}, {"id_producto": 184100, "cantidad_unidades": 2}, {"id_producto": 603739, "cantidad_unidades": 8}]', @id_orden);
-CALL sp__CrearOrden('Reyes Rosas', '2026-09-16', '[{"id_producto": 533991, "cantidad_unidades": 17}, {"id_producto": 616123, "cantidad_unidades": 6}, {"id_producto": 583731, "cantidad_unidades": 19}, {"id_producto": 726072, "cantidad_unidades": 4}, {"id_producto": 179398, "cantidad_unidades": 18}]', @id_orden);
-CALL sp__CrearOrden('Felippe Castellanos', '2026-05-27', '[{"id_producto": 300610, "cantidad_unidades": 7}, {"id_producto": 313886, "cantidad_unidades": 7}, {"id_producto": 241384, "cantidad_unidades": 7}, {"id_producto": 662099, "cantidad_unidades": 5}, {"id_producto": 924564, "cantidad_unidades": 16}]', @id_orden);
-CALL sp__CrearOrden('Victorio Yáñez', '2026-09-08', '[{"id_producto": 227623, "cantidad_unidades": 16}, {"id_producto": 497296, "cantidad_unidades": 7}, {"id_producto": 149345, "cantidad_unidades": 8}, {"id_producto": 617885, "cantidad_unidades": 6}, {"id_producto": 533991, "cantidad_unidades": 17}]', @id_orden);
-CALL sp__CrearOrden('Platon Jaramillo', '2026-01-07', '[{"id_producto": 722070, "cantidad_unidades": 2}, {"id_producto": 328507, "cantidad_unidades": 8}, {"id_producto": 241384, "cantidad_unidades": 7}, {"id_producto": 722727, "cantidad_unidades": 9}, {"id_producto": 278407, "cantidad_unidades": 12}]', @id_orden);
-CALL sp__CrearOrden('Iliana Guajardo', '2026-06-25', '[{"id_producto": 808211, "cantidad_unidades": 12}, {"id_producto": 886036, "cantidad_unidades": 17}, {"id_producto": 828965, "cantidad_unidades": 10}, {"id_producto": 922695, "cantidad_unidades": 4}, {"id_producto": 184778, "cantidad_unidades": 7}]', @id_orden);
-CALL sp__CrearOrden('Alfonsa Nava', '2026-06-07', '[{"id_producto": 184100, "cantidad_unidades": 11}, {"id_producto": 497296, "cantidad_unidades": 3}, {"id_producto": 603739, "cantidad_unidades": 9}, {"id_producto": 181850, "cantidad_unidades": 2}, {"id_producto": 777155, "cantidad_unidades": 19}]', @id_orden);
-CALL sp__CrearOrden('Agnes Villaseñor', '2026-10-19', '[{"id_producto": 571913, "cantidad_unidades": 6}, {"id_producto": 739969, "cantidad_unidades": 10}, {"id_producto": 569432, "cantidad_unidades": 3}, {"id_producto": 662099, "cantidad_unidades": 4}, {"id_producto": 924564, "cantidad_unidades": 3}]', @id_orden);
-CALL sp__CrearOrden('Damita Pagan', '2026-11-28', '[{"id_producto": 184778, "cantidad_unidades": 4}, {"id_producto": 886036, "cantidad_unidades": 7}, {"id_producto": 828965, "cantidad_unidades": 4}, {"id_producto": 149345, "cantidad_unidades": 14}, {"id_producto": 328507, "cantidad_unidades": 9}]', @id_orden);
-CALL sp__CrearOrden('Nemesio Yanes', '2026-04-05', '[{"id_producto": 967015, "cantidad_unidades": 17}, {"id_producto": 886036, "cantidad_unidades": 14}, {"id_producto": 184778, "cantidad_unidades": 15}, {"id_producto": 733497, "cantidad_unidades": 15}, {"id_producto": 569432, "cantidad_unidades": 19}]', @id_orden);
-CALL sp__CrearOrden('Patrido Rentería', '2026-11-26', '[{"id_producto": 726072, "cantidad_unidades": 16}, {"id_producto": 192178, "cantidad_unidades": 16}, {"id_producto": 924564, "cantidad_unidades": 17}, {"id_producto": 179398, "cantidad_unidades": 17}, {"id_producto": 617885, "cantidad_unidades": 4}]', @id_orden);
-CALL sp__CrearOrden('Beinvenido Elizondo', '2026-11-24', '[{"id_producto": 179398, "cantidad_unidades": 14}, {"id_producto": 100754, "cantidad_unidades": 17}, {"id_producto": 184778, "cantidad_unidades": 18}, {"id_producto": 120276, "cantidad_unidades": 13}, {"id_producto": 777155, "cantidad_unidades": 14}]', @id_orden);
-CALL sp__CrearOrden('Turi Leal', '2026-01-12', '[{"id_producto": 922695, "cantidad_unidades": 19}, {"id_producto": 583731, "cantidad_unidades": 12}, {"id_producto": 697399, "cantidad_unidades": 15}, {"id_producto": 328507, "cantidad_unidades": 7}, {"id_producto": 722727, "cantidad_unidades": 17}]', @id_orden);
-CALL sp__CrearOrden('Timoteo Valenzuela', '2026-05-03', '[{"id_producto": 650727, "cantidad_unidades": 13}, {"id_producto": 192178, "cantidad_unidades": 11}, {"id_producto": 722070, "cantidad_unidades": 12}, {"id_producto": 662099, "cantidad_unidades": 19}, {"id_producto": 179398, "cantidad_unidades": 19}]', @id_orden);
-CALL sp__CrearOrden('Cipriana Gamez', '2026-10-13', '[{"id_producto": 617885, "cantidad_unidades": 17}, {"id_producto": 733497, "cantidad_unidades": 12}, {"id_producto": 241384, "cantidad_unidades": 6}, {"id_producto": 886036, "cantidad_unidades": 4}, {"id_producto": 181850, "cantidad_unidades": 18}]', @id_orden);
-CALL sp__CrearOrden('Aldona Madrid', '2026-11-26', '[{"id_producto": 184778, "cantidad_unidades": 4}, {"id_producto": 967015, "cantidad_unidades": 13}, {"id_producto": 192178, "cantidad_unidades": 7}, {"id_producto": 149345, "cantidad_unidades": 18}, {"id_producto": 185673, "cantidad_unidades": 19}]', @id_orden);
-CALL sp__CrearOrden('Felisa Castro', '2026-08-15', '[{"id_producto": 181850, "cantidad_unidades": 19}, {"id_producto": 184778, "cantidad_unidades": 11}, {"id_producto": 561036, "cantidad_unidades": 3}, {"id_producto": 149345, "cantidad_unidades": 19}, {"id_producto": 609074, "cantidad_unidades": 4}]', @id_orden);
-CALL sp__CrearOrden('Ginebra Espinosa', '2026-09-21', '[{"id_producto": 278407, "cantidad_unidades": 3}, {"id_producto": 777155, "cantidad_unidades": 19}, {"id_producto": 149345, "cantidad_unidades": 8}, {"id_producto": 967015, "cantidad_unidades": 2}, {"id_producto": 733497, "cantidad_unidades": 8}]', @id_orden);
-CALL sp__CrearOrden('Raimundo Griego', '2026-10-16', '[{"id_producto": 181850, "cantidad_unidades": 19}, {"id_producto": 278407, "cantidad_unidades": 18}, {"id_producto": 120276, "cantidad_unidades": 18}, {"id_producto": 739969, "cantidad_unidades": 14}, {"id_producto": 513560, "cantidad_unidades": 19}]', @id_orden);
-CALL sp__CrearOrden('Esme Godoy', '2026-01-07', '[{"id_producto": 722070, "cantidad_unidades": 9}, {"id_producto": 922695, "cantidad_unidades": 16}, {"id_producto": 533991, "cantidad_unidades": 11}, {"id_producto": 650727, "cantidad_unidades": 6}, {"id_producto": 278407, "cantidad_unidades": 7}]', @id_orden);
-CALL sp__CrearOrden('Lazaro Saldivar', '2026-05-28', '[{"id_producto": 278407, "cantidad_unidades": 2}, {"id_producto": 777155, "cantidad_unidades": 6}, {"id_producto": 733497, "cantidad_unidades": 10}, {"id_producto": 571913, "cantidad_unidades": 9}, {"id_producto": 497296, "cantidad_unidades": 13}]', @id_orden);
-CALL sp__CrearOrden('Alyss Yami', '2026-10-13', '[{"id_producto": 617885, "cantidad_unidades": 8}, {"id_producto": 886036, "cantidad_unidades": 11}, {"id_producto": 610090, "cantidad_unidades": 7}, {"id_producto": 603739, "cantidad_unidades": 13}, {"id_producto": 609074, "cantidad_unidades": 10}]', @id_orden);
-CALL sp__CrearOrden('Frasco Puga', '2026-04-21', '[{"id_producto": 616123, "cantidad_unidades": 11}, {"id_producto": 162962, "cantidad_unidades": 2}, {"id_producto": 650727, "cantidad_unidades": 19}, {"id_producto": 697399, "cantidad_unidades": 5}, {"id_producto": 561036, "cantidad_unidades": 6}]', @id_orden);
-CALL sp__CrearOrden('Ramone Haro', '2026-01-24', '[{"id_producto": 184778, "cantidad_unidades": 14}, {"id_producto": 185673, "cantidad_unidades": 13}, {"id_producto": 697399, "cantidad_unidades": 7}, {"id_producto": 313886, "cantidad_unidades": 3}, {"id_producto": 616123, "cantidad_unidades": 2}]', @id_orden);
-CALL sp__CrearOrden('Danita Olmos', '2026-06-30', '[{"id_producto": 569432, "cantidad_unidades": 8}, {"id_producto": 617885, "cantidad_unidades": 5}, {"id_producto": 924564, "cantidad_unidades": 9}, {"id_producto": 697399, "cantidad_unidades": 2}, {"id_producto": 726072, "cantidad_unidades": 5}]', @id_orden);
-CALL sp__CrearOrden('Celestina Laureano', '2026-08-25', '[{"id_producto": 828965, "cantidad_unidades": 7}, {"id_producto": 181850, "cantidad_unidades": 9}, {"id_producto": 616123, "cantidad_unidades": 14}, {"id_producto": 924564, "cantidad_unidades": 19}, {"id_producto": 610090, "cantidad_unidades": 15}]', @id_orden);
-CALL sp__CrearOrden('Ismael Bétancourt', '2026-04-22', '[{"id_producto": 808211, "cantidad_unidades": 5}, {"id_producto": 922695, "cantidad_unidades": 4}, {"id_producto": 184778, "cantidad_unidades": 9}, {"id_producto": 328507, "cantidad_unidades": 16}, {"id_producto": 162962, "cantidad_unidades": 4}]', @id_orden);
-CALL sp__CrearOrden('Raimundo Bustos', '2026-08-21', '[{"id_producto": 149345, "cantidad_unidades": 2}, {"id_producto": 808211, "cantidad_unidades": 13}, {"id_producto": 184778, "cantidad_unidades": 4}, {"id_producto": 184100, "cantidad_unidades": 3}, {"id_producto": 278407, "cantidad_unidades": 17}]', @id_orden);
-CALL sp__CrearOrden('Bryssa Lovato', '2026-10-08', '[{"id_producto": 697399, "cantidad_unidades": 14}, {"id_producto": 808211, "cantidad_unidades": 13}, {"id_producto": 241384, "cantidad_unidades": 17}, {"id_producto": 100754, "cantidad_unidades": 10}, {"id_producto": 313886, "cantidad_unidades": 3}]', @id_orden);
-CALL sp__CrearOrden('Alvarita Escobedo', '2026-03-28', '[{"id_producto": 100754, "cantidad_unidades": 16}, {"id_producto": 886036, "cantidad_unidades": 14}, {"id_producto": 617885, "cantidad_unidades": 5}, {"id_producto": 610090, "cantidad_unidades": 3}, {"id_producto": 278407, "cantidad_unidades": 15}]', @id_orden);
-CALL sp__CrearOrden('Gualterio Santiago', '2026-05-29', '[{"id_producto": 603739, "cantidad_unidades": 3}, {"id_producto": 179398, "cantidad_unidades": 17}, {"id_producto": 162962, "cantidad_unidades": 18}, {"id_producto": 561036, "cantidad_unidades": 9}, {"id_producto": 278407, "cantidad_unidades": 14}]', @id_orden);
-CALL sp__CrearOrden('Constanza Covarrubias', '2026-03-22', '[{"id_producto": 922695, "cantidad_unidades": 13}, {"id_producto": 617885, "cantidad_unidades": 19}, {"id_producto": 697399, "cantidad_unidades": 14}, {"id_producto": 513560, "cantidad_unidades": 18}, {"id_producto": 185673, "cantidad_unidades": 10}]', @id_orden);
-CALL sp__CrearOrden('Calida Estévez', '2026-06-30', '[{"id_producto": 916827, "cantidad_unidades": 16}, {"id_producto": 931434, "cantidad_unidades": 5}, {"id_producto": 185673, "cantidad_unidades": 2}, {"id_producto": 340702, "cantidad_unidades": 8}, {"id_producto": 531563, "cantidad_unidades": 11}]', @id_orden);
-CALL sp__CrearOrden('Felisa Vega', '2026-07-16', '[{"id_producto": 828965, "cantidad_unidades": 11}, {"id_producto": 278407, "cantidad_unidades": 18}, {"id_producto": 227623, "cantidad_unidades": 3}, {"id_producto": 531563, "cantidad_unidades": 14}, {"id_producto": 120276, "cantidad_unidades": 13}]', @id_orden);
-CALL sp__CrearOrden('Mani Parra', '2026-05-08', '[{"id_producto": 561036, "cantidad_unidades": 10}, {"id_producto": 497296, "cantidad_unidades": 2}, {"id_producto": 886036, "cantidad_unidades": 7}, {"id_producto": 808211, "cantidad_unidades": 10}, {"id_producto": 777155, "cantidad_unidades": 14}]', @id_orden);
-CALL sp__CrearOrden('Carlos Franco', '2026-02-04', '[{"id_producto": 162962, "cantidad_unidades": 6}, {"id_producto": 828965, "cantidad_unidades": 4}, {"id_producto": 922695, "cantidad_unidades": 9}, {"id_producto": 497296, "cantidad_unidades": 4}, {"id_producto": 531563, "cantidad_unidades": 9}]', @id_orden);
-CALL sp__CrearOrden('Concepcion Alejandro', '2026-05-10', '[{"id_producto": 924564, "cantidad_unidades": 14}, {"id_producto": 650727, "cantidad_unidades": 12}, {"id_producto": 533991, "cantidad_unidades": 8}, {"id_producto": 184778, "cantidad_unidades": 8}, {"id_producto": 149345, "cantidad_unidades": 14}]', @id_orden);
-CALL sp__CrearOrden('Miguel Aguayo', '2026-09-28', '[{"id_producto": 931434, "cantidad_unidades": 11}, {"id_producto": 743103, "cantidad_unidades": 7}, {"id_producto": 162962, "cantidad_unidades": 18}, {"id_producto": 722727, "cantidad_unidades": 19}, {"id_producto": 184778, "cantidad_unidades": 18}]', @id_orden);
-CALL sp__CrearOrden('Aureliana Jaramillo', '2026-03-29', '[{"id_producto": 241384, "cantidad_unidades": 8}, {"id_producto": 739969, "cantidad_unidades": 15}, {"id_producto": 828965, "cantidad_unidades": 15}, {"id_producto": 733497, "cantidad_unidades": 2}, {"id_producto": 722727, "cantidad_unidades": 17}]', @id_orden);
-CALL sp__CrearOrden('Roberto Quintero de la cruz', '2026-02-07', '[{"id_producto": 531563, "cantidad_unidades": 3}, {"id_producto": 569432, "cantidad_unidades": 13}, {"id_producto": 808211, "cantidad_unidades": 14}, {"id_producto": 179398, "cantidad_unidades": 5}, {"id_producto": 886036, "cantidad_unidades": 3}]', @id_orden);
-CALL sp__CrearOrden('Elvira Gracia', '2026-06-29', '[{"id_producto": 535407, "cantidad_unidades": 18}, {"id_producto": 227623, "cantidad_unidades": 19}, {"id_producto": 924564, "cantidad_unidades": 11}, {"id_producto": 739969, "cantidad_unidades": 19}, {"id_producto": 162962, "cantidad_unidades": 5}]', @id_orden);
-CALL sp__CrearOrden('Elvio Morales', '2026-07-06', '[{"id_producto": 100754, "cantidad_unidades": 4}, {"id_producto": 931434, "cantidad_unidades": 15}, {"id_producto": 569432, "cantidad_unidades": 10}, {"id_producto": 571913, "cantidad_unidades": 10}, {"id_producto": 149345, "cantidad_unidades": 3}]', @id_orden);
-
-
---------------------
--- ETAPA 07: Definición de vistas representativas de la Base de Datos.
---  Vistas empleadas para presentar los datos en una UI 
---  Configuración de los privilegios para que los roles representativos puedan SELECT sus respectivas vistas
---------------------
-
--- Ventas resumidas del último mes
-CREATE OR REPLACE 
-    DEFINER = role_view__resumen_ventas
-VIEW view__resumen_ventas AS
-    SELECT 
-        fecha_peticion, 
-        estado,
-        COUNT(total) AS `num_ventas`,
-        SUM(total) AS `total`,
-        AVG(total) AS `promedio`
-    FROM Ordenes
-    WHERE TIMESTAMPDIFF(MONTH, fecha_peticion, CURDATE()) < 1
-    GROUP BY fecha_peticion, estado
-    ORDER BY fecha_peticion;
-GRANT SELECT ON view__resumen_ventas TO role_ventas;
-
--- Materias primas disponibles
-CREATE OR REPLACE 
-    DEFINER = role_view__materias_disponibles
-VIEW view__materias_disponibles AS
-    SELECT
-        nombre,
-        cantidad
-    FROM MateriasPrimas
-    ORDER BY cantidad;
-GRANT SELECT ON view__materias_disponibles TO role_almacen;
-GRANT SELECT ON view__materias_disponibles TO role_produccion;
-
--- Lista de productos 
-CREATE OR REPLACE 
-    DEFINER = role_view__cantidad_producto
-VIEW view__cantidad_producto AS
-    SELECT 
-        id_producto,
-        nombre,
-        precio_unidad,
-        cantidad
-    FROM Productos
-    ORDER BY precio_unidad;
-GRANT SELECT ON view__cantidad_producto TO role_ventas;
-GRANT SELECT ON view__cantidad_producto TO role_almacen;
-GRANT SELECT ON view__cantidad_producto TO role_produccion;
-
--- Lista de todas las ordenes
-CREATE OR REPLACE 
-    DEFINER = role_view__ordenes_pendientes
-VIEW view__ordenes AS
-    SELECT 
-        id_orden,
-        comprador,
-        fecha_peticion,
-        estado
-    FROM Ordenes
-    ORDER BY fecha_peticion;
-GRANT SELECT ON view__ordenes TO role_ventas;
-GRANT SELECT ON view__ordenes TO role_produccion;
-
--- Condición de cada estación de trabajo
-CREATE OR REPLACE 
-    DEFINER = role_view__condicion_estacion_trabajo
-VIEW view__condicion_estacion_trabajo AS
-    SELECT
-        id_estacion_trabajo,
-        nombre,
-        condicion_funcionamiento 
-    FROM EstacionesTrabajo
-    ORDER BY condicion_funcionamiento DESC;
-GRANT SELECT ON view__condicion_estacion_trabajo TO role_produccion;
-GRANT SELECT ON view__condicion_estacion_trabajo TO role_mantenimiento;
-
--- Productos a ensamblar para completar ordenes pendientes o en proceso
-CREATE OR REPLACE 
-    DEFINER = role_view__productos_ensamblar_pendientes
-VIEW view__productos_ensamblar_pendientes AS
-    SELECT 
-        OrdenesProductos.id_producto,
-        Productos.nombre,
-        SUM(OrdenesProductos.cantidad_unidades)-Productos.cantidad AS `cantidad_pendiente`
-    FROM 
-        OrdenesProductos
-        LEFT JOIN Productos USING(id_producto)
-    WHERE OrdenesProductos.estado = 'PENDIENTE' OR OrdenesProductos.estado = 'PROCESANDO'
-    GROUP BY OrdenesProductos.id_producto
-    HAVING 0 < `cantidad_pendiente`;
-GRANT SELECT ON view__productos_ensamblar_pendientes TO role_almacen;
-GRANT SELECT ON view__productos_ensamblar_pendientes TO role_produccion;
-GRANT SELECT ON view__productos_ensamblar_pendientes TO role_view__carga_trabajo_estacion;
-
--- Productos por demanda
-CREATE OR REPLACE 
-    DEFINER = role_view__demanda_productos
-VIEW view__demanda_productos AS
-    SELECT 
-        OrdenesProductos.id_producto,
-        Productos.nombre,
-        SUM(OrdenesProductos.cantidad_unidades) AS `demanda`
-    FROM 
-        OrdenesProductos
-        LEFT JOIN Productos USING(id_producto)
-    GROUP BY OrdenesProductos.id_producto
-    ORDER BY demanda DESC;
-GRANT SELECT ON view__demanda_productos TO role_ventas;
-GRANT SELECT ON view__demanda_productos TO role_produccion;
-
--- Tiempo requerido para completar el ensamblaje de un producto
-CREATE OR REPLACE 
-    DEFINER = role_view__tiempo_ensamblaje
-VIEW view__tiempo_ensamblaje AS
-    SELECT
-        EtapasProduccion.id_producto,
-        Productos.nombre,
-        SUM(EtapasProduccion.tiempo_completar_operacion) AS `tiempo_ensamblaje`
-    FROM 
-        EtapasProduccion
-        LEFT JOIN Productos USING(id_producto)
-    GROUP BY EtapasProduccion.id_producto
-    ORDER BY `tiempo_ensamblaje`;
-GRANT SELECT ON view__tiempo_ensamblaje TO role_almacen;
-GRANT SELECT ON view__tiempo_ensamblaje TO role_produccion;
-
--- Productos que no se puede fabricar debido a que alguna de sus estaciones de trabajo no está funcionando
-CREATE OR REPLACE 
-    DEFINER = role_view__productos_sin_ensamblaje_posible
-VIEW view__productos_sin_ensamblaje_posible AS
-    SELECT 
-        p.id_producto AS id_producto,
-        e_t.id_estacion_trabajo AS id_estacion_trabajo,
-        e_t.condicion_funcionamiento AS condicion_funcionamiento
-    FROM 
-        Productos AS p
-        LEFT JOIN EtapasProduccion AS e_p USING(id_producto)
-        LEFT JOIN EstacionesTrabajo AS e_t USING(id_estacion_trabajo)
-    WHERE e_t.condicion_funcionamiento in ('FALLA', 'MANTENIMIENTO');
-GRANT SELECT ON view__productos_sin_ensamblaje_posible TO role_ventas;
-GRANT SELECT ON view__productos_sin_ensamblaje_posible TO role_produccion;
-GRANT SELECT ON view__productos_sin_ensamblaje_posible TO role_mantenimiento;
-GRANT SELECT ON view__productos_sin_ensamblaje_posible TO role_sp__producir_producto;
-
--- Carga de trabajo por estación
-CREATE OR REPLACE 
-    DEFINER = role_view__carga_trabajo_estacion
-VIEW view__carga_trabajo_estacion AS
-    SELECT 
-        EtapasProduccion.id_estacion_trabajo,
-        EstacionesTrabajo.nombre,
-        SUM(EtapasProduccion.tiempo_completar_operacion*productos_pendientes.cantidad_pendiente) AS `carga_trabajo`
-    FROM 
-        view__productos_ensamblar_pendientes AS productos_pendientes
-        LEFT JOIN EtapasProduccion USING(id_producto)
-        LEFT JOIN EstacionesTrabajo USING(id_estacion_trabajo)
-    GROUP BY EtapasProduccion.id_estacion_trabajo
-    ORDER BY `carga_trabajo` DESC;
-GRANT SELECT ON  view__carga_trabajo_estacion TO role_produccion;
-GRANT SELECT ON  view__carga_trabajo_estacion TO role_mantenimiento;
-
-
---------------------
 -- ETAPA 08: Definición de funciones de la Base de Datos.
 --  
 --------------------
@@ -2769,7 +2780,7 @@ GRANT SELECT ON  view__carga_trabajo_estacion TO role_mantenimiento;
 
 -- Trigger para actualizar el estado de una orden según las actualizaciones que se realicen a sus productos que la conforman
 DELIMITER //
-CREATE OR REPLACE TRIGGER trg_actualizar_estado_orden
+CREATE OR REPLACE TRIGGER trg__actualizar_estado_orden
 AFTER UPDATE ON OrdenesProductos FOR EACH ROW
 BEGIN 
     DECLARE _productos_orden_total INT;
@@ -2797,6 +2808,19 @@ BEGIN
             SET fecha_completada = CURDATE()
             WHERE id_orden = OLD.id_orden;
         END IF;
+    END IF;
+END //
+DELIMITER ;
+
+
+-- Trigger para generar un historial de los mantenimientos aplicados a las estaciones de trabajo
+DELIMITER //
+CREATE OR REPLACE TRIGGER trg__actualizar_historial_mantenimiento
+AFTER UPDATE ON EstacionesTrabajo FOR EACH ROW
+BEGIN 
+    IF OLD.condicion_funcionamiento = 'MANTENIMIENTO' AND NEW.condicion_funcionamiento = 'EXCELENTE' THEN
+        INSERT INTO HistorialMantenimientoEstacionesTrabajo (id_estacion_trabajo, fecha_mantenimiento) 
+        VALUES (NEW.id_estacion_trabajo, NEW.ultimo_mantenimiento);
     END IF;
 END //
 DELIMITER ;
