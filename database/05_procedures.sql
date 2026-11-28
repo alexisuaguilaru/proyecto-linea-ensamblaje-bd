@@ -18,8 +18,6 @@ PROCEDURE sp__CrearOrden (
 BEGIN 
     DECLARE _total DECIMAL(16,2);
 
-    SET _id_orden = UUID_v7();
-
     IF _fecha_peticion IS NULL THEN
         SET _fecha_peticion = CURDATE();
     END IF;
@@ -47,13 +45,18 @@ BEGIN
     LEFT JOIN Productos USING (id_producto);
 
     SELECT SUM(subtotal) INTO _total FROM temp_OrdenesProductos;
+    
+    IF _total IS NULL THEN
+        SET _id_orden = NULL;
+    ELSE 
+        SET _id_orden = UUID_v7();
 
-    INSERT INTO Ordenes (id_orden, fecha_peticion, comprador, total) 
-    VALUES (_id_orden, _fecha_peticion, _comprador, _total);
+        INSERT INTO Ordenes (id_orden, fecha_peticion, comprador, total) 
+        VALUES (_id_orden, _fecha_peticion, _comprador, _total);
 
-    INSERT INTO OrdenesProductos (id_orden, id_producto, cantidad_unidades, subtotal)
-    SELECT id_orden, id_producto, cantidad_unidades, subtotal FROM temp_OrdenesProductos;
-
+        INSERT INTO OrdenesProductos (id_orden, id_producto, cantidad_unidades, subtotal)
+        SELECT id_orden, id_producto, cantidad_unidades, subtotal FROM temp_OrdenesProductos;
+    END IF;
     DROP TEMPORARY TABLE IF EXISTS temp_OrdenesProductos;
 END //
 DELIMITER ;
@@ -65,7 +68,7 @@ GRANT EXECUTE ON PROCEDURE sp__CrearOrden TO role_ventas;
 -- Procedimiento para buscar una orden y obtener el precio total y los productos que la componen
 -- Devuelve el estado de la búsqueda donde:
 -- -- 0: Búsqueda correcta
--- -- 1: No existe orden con tal ID
+-- -- -1: No existe orden con tal ID
 DELIMITER //
 CREATE OR REPLACE
     DEFINER = role_sp__buscar_orden
@@ -107,7 +110,7 @@ GRANT EXECUTE ON PROCEDURE sp__BuscarOrden TO role_ventas;
 -- Procedimiento para eliminar una orden dada su ID
 -- Devuelve el estado de la eliminación donde:
 -- -- 0: Eliminación correcta
--- -- 1: No existe orden con tal ID
+-- -- -1: No existe orden con tal ID
 DELIMITER //
 CREATE OR REPLACE
     DEFINER = role_st__eliminar_orden
@@ -135,7 +138,9 @@ GRANT EXECUTE ON PROCEDURE st__EliminarOrden TO role_st__eliminar_orden;
 GRANT EXECUTE ON PROCEDURE st__EliminarOrden TO 'root'@'localhost';
 GRANT EXECUTE ON PROCEDURE st__EliminarOrden TO role_ventas;
 
-
+-- Procedimiento para actualizar el estado de una orden realizando la actualización lógica y consumo de los productos disponibles
+-- -- 0: Actualización correcta. Suficiente productos disponibles
+-- -- -1: La ID de la orden no existe. Productos en inventario insuficientes
 DELIMITER //
 CREATE OR REPLACE 
     DEFINER = role_st__actualizar_orden
@@ -203,8 +208,7 @@ GRANT EXECUTE ON PROCEDURE st__ActualizarOrden TO role_produccion;
 -- Procedimiento para actualizar el estado de los productos en una orden
 -- Devuelve el estado de la actualización realizada donde: 
 -- -- 0: Actualización correctamente
--- -- 1: Productos insuficientes para actualizar la orden
--- -- -1: ID de orden o producto no existentes. Actualización incorrecta
+-- -- -1: ID de orden o producto no existentes. Actualización incorrecta. Productos insuficientes y se muestran cuántos
 DELIMITER //
 CREATE OR REPLACE
     DEFINER = role_sp__actualizar_productos_orden
@@ -253,7 +257,8 @@ BEGIN
             
             SET _actualizacion = 0;
         ELSE 
-            SET _actualizacion = 1;
+            SELECT _unidades_orden-_unidades_disponibles AS unidades_faltantes;
+            SET _actualizacion = -1;
         END IF;
 
     ELSE
@@ -270,7 +275,7 @@ GRANT EXECUTE ON PROCEDURE sp__ActualizarProductosEnOrden TO role_produccion;
 -- Procedimiento para producir (añadir) más cantidad de un cierto producto
 -- Devuelve el estado de la actualización realizada donde: 
 -- -- 0: Se realizó la actualización correctamente. No materias primas faltantes 
--- -- -1: Por al menos una de las materias primas para producir la cantidad solicitada es insuficiente y se muestran cuáles materia
+-- -- -1: Por al menos una de las materias primas para producir la cantidad solicitada es insuficiente o una de las máquinas involucradas está en falla o mantenimiento
 DELIMITER //
 CREATE OR REPLACE
     DEFINER = role_sp__producir_producto
@@ -281,8 +286,10 @@ PROCEDURE sp__ProducirProducto(
 )
 BEGIN 
     DECLARE _materias_insuficientes INT;
+    DECLARE _es_producible INT;
 
     SET _materias_insuficientes = 0;
+    SET _es_producible = 0;
 
     CREATE TEMPORARY TABLE IF NOT EXISTS temp_MateriasPrimasDisReq (
         nombre_materia VARCHAR(256),
@@ -302,9 +309,11 @@ BEGIN
     WHERE r.id_producto = _id_producto;
 
     SELECT COUNT(*) INTO _materias_insuficientes FROM temp_MateriasPrimasDisReq WHERE materia_prima_disponibles < materia_prima_requerida;
+    SELECT COUNT(*) INTO _es_producible FROM view__productos_sin_ensamblaje_posible WHERE id_producto = _id_producto;
 
-    IF 0 < _materias_insuficientes THEN
+    IF (0 < _materias_insuficientes) OR (0 < _es_producible) THEN
         SELECT * FROM temp_MateriasPrimasDisReq WHERE materia_prima_disponibles < materia_prima_requerida;
+        SELECT id_estacion_trabajo, condicion_funcionamiento FROM view__productos_sin_ensamblaje_posible WHERE id_producto = _id_producto;
         SET _produccion = -1;
     ELSE 
         FOR _materia_prima IN (SELECT id_materia_prima, materia_prima_requerida FROM temp_MateriasPrimasDisReq)

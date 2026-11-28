@@ -129,16 +129,18 @@ CREATE OR REPLACE
     DEFINER = role_view__productos_sin_ensamblaje_posible
 VIEW view__productos_sin_ensamblaje_posible AS
     SELECT 
-        Productos.id_producto
+        p.id_producto AS id_producto,
+        e_t.id_estacion_trabajo AS id_estacion_trabajo,
+        e_t.condicion_funcionamiento AS condicion_funcionamiento
     FROM 
-        Productos
-        LEFT JOIN EtapasProduccion USING(id_producto)
-        LEFT JOIN EstacionesTrabajo USING(id_estacion_trabajo)
-    WHERE EstacionesTrabajo.condicion_funcionamiento in ('FALLA', 'MANTENIMIENTO') 
-    GROUP BY Productos.id_producto;
+        Productos AS p
+        LEFT JOIN EtapasProduccion AS e_p USING(id_producto)
+        LEFT JOIN EstacionesTrabajo AS e_t USING(id_estacion_trabajo)
+    WHERE e_t.condicion_funcionamiento in ('FALLA', 'MANTENIMIENTO');
 GRANT SELECT ON view__productos_sin_ensamblaje_posible TO role_ventas;
 GRANT SELECT ON view__productos_sin_ensamblaje_posible TO role_produccion;
 GRANT SELECT ON view__productos_sin_ensamblaje_posible TO role_mantenimiento;
+GRANT SELECT ON view__productos_sin_ensamblaje_posible TO role_sp__producir_producto;
 
 -- Carga de trabajo por estación
 CREATE OR REPLACE 

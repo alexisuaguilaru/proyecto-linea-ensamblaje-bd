@@ -1,11 +1,7 @@
 \section{Aspectos Técnicos e Implementación de la Base de Datos}
-    \subsection{Requerimientos, Instalación y Uso}
-        % Considerar dos vertientes: Docker y en metal
-        % Pasos exactos junto con versiones 
-
     \subsection{Creación y Definición de la Base de Datos}
         A nivel implementación, este proyecto estará contenido en la 
-        bases de datos \texttt{LineaEnsamblaje} creada en MariaDB. Donde 
+        bases de datos \texttt{LineaEnsamblaje} creada en MariaDB 11.8.8 como usuario root. Donde 
         primero se crean las tablas presentes en la \cref{fig:diagram_lr}, 
         este diagrama presenta los tipos de datos primitivos de los diferentes 
         campos que conforman a las tablas, la selección de estos tipos 
@@ -51,48 +47,65 @@
         Para administrar al personal que pueden ingresar y consultar la base de datos 
         se crean tanto roles como usuarios específicos asociados a cada departamento de forma 
         que los empleados puedan acceder a los datos e información necesaria para tomar 
-        decisiones importantes.  Se crearon los roles para los departamentos: ventas, 
+        decisiones importantes.  Se crearon los roles para los departamentos de: ventas, 
         almacenamiento, producción y mantenimiento. Adicional, se crearon dos usuarios, 
         gerente y empleado, en cada uno los cuales podrán consultar las vistas posteriormente 
-        definidas. \\
+        definidas así como emplear ciertos procedimientos almacenados. \\
 
         Con el fin de añadir una capa de seguridad sobre las vistas y procedimientos almacenados, 
         se definen roles específicos para ejecutar las instrucciones SQL en sus definiciones. Esto 
         permite reducir el área ataques si se ejecuta una vista o procedimiento con intenciones 
         maliciosa (SQL injection), principalmente porque estos roles tienen los privilegios 
-        mínimos para realizar su función.
+        mínimos para realizar su función.\\
+
+        Los roles creados comparten tanto vistas y procedimientos debido a que una misma 
+        información es importante para dos o más departamentos a la vez, por ello, se les 
+        proporciona los privilegios necesarios para seleccionarlas y ejecutarlos, alineándose 
+        con la futura integración de una interfaz (paneles y dashboards) para visualizar los 
+        datos de una forma más conveniente.
     
     \subsection{Procedimientos Almacenados}
-        Los procedimientos definidos tiene el propósito de insertar y actualizar datos 
-        de forma consistente y lógica en las diferentes tablas, principalmente se consideró 
-        definir las operaciones para crear ordenes de clientes, actualizar el estado de los 
-        productos que conforman una orden, producir una cantidad de un cierto productos, añadir 
-        más materias primas y actualizar la condición de funcionamiento de una estación de 
-        trabajo. Cada uno de estos procedimientos son ejecutados con roles con los privilegios 
-        mínimos para realizar las operaciones SQL, esto para reducir los datos que se pueden 
-        acceder y modificar de forma no autorizada.
+        Los procedimientos definidos tiene el propósito de insertar, actualizar y eliminar datos 
+        de forma consistente y lógica en las diferentes tablas respetando las reglas de negocio 
+        y fin de la base de datos, principalmente en las tablas de \texttt{Ordenes}, \texttt{OrdenesProductos}, 
+        \texttt{Productos}, \texttt{MateriasPrimas} y \texttt{EstacionesTrabajo}. Cada uno de 
+        estos procedimientos son ejecutados con roles con los privilegios mínimos para realizar 
+        las operaciones SQL necesarias, esto para reducir los datos que se pueden acceder y modificar 
+        de forma no autorizada.\\
+
+        Cada uno de los procedimientos devuelve un valor, normalmente una bandera, que indica 
+        el estado final de las operaciones SQL ejecutadas, donde $0$ representa que no se presentó 
+        ningún problema (ejecución exitosa) y $-1$ que no se pudo ejecutar debido a un error de 
+        validación, en algunos casos se muestra una consulta con el origen del error. Existe 
+        una excepción a este patrón, el procedimiento \texttt{CrearOrden} devuelve el ID de la 
+        orden cuando se crea de forma exitosa, en caso contrario es un valor nulo (NULL).\\
+
+        Los diferentes procedimientos se pueden implementar con base a los visto durante clases, 
+        salvo el de \texttt{CrearOrden}, el cual fue auxiliada de la IA para manejar de entrada un 
+        texto con formato de JSON y su conversión a una tabla temporal, se definió así para que 
+        en una misma invocación del procedimiento se cree la orden completa como si fuera una operación 
+        lógica además de que los archivos JSON es el estándar para intercambiar datos entre servicios. 
     
     % \subsection{Funciones}
         % -
     
     \subsection{Vistas}
-        Las vistas consideradas en la base de datos cumplen con el objetivo de visualizar 
-        de forma sencilla información relevante para los empleados, a modo que les 
+        Las vistas definidas en la base de datos cumplen con el objetivo de visualizar 
+        y leer de forma sencilla información relevante para el personal, a modo que les 
         permita accionar según el estado de sus respectivos departamentos o de la propia 
-        empresa. Como se mencionó, cada vista tiene asignado como definer un rol 
-        para limitar el tipo de datos que puede consultar. Algunas de estas vistas 
-        son compartidas por más de usuario, esto para que exista una mejor comunicación 
-        basada en datos entre departamentos. \\
+        empresa. Como se mencionó, algunas de estas vistas son compartidas por más de 
+        usuario o rol, esto para que exista una mejor comunicación basada en datos entre 
+        los departamentos.\\
 
-        Por medio de algunas de las vistas definidas, se puede consultar la siguiente 
-        información:
-        \begin{itemize}
-            \item Ventas realizadas en el último
-            \item Materias primas y productos en existencia
-            \item Listar ordenes pendientes
-            \item Productos pendientes para completar ordenes
-            \item Condición de cada estación de trabajo
-        \end{itemize}
+        Las vistas consideras permiten obtener la información relacionada a las ordenes 
+        completadas y pendientes, productos a producir y su disponibilidad, la condición y 
+        demanda de las estaciones de trabajo, y las materias primas disponibles. Parte 
+        de esta información es empleada también en los procedimientos almacenados para 
+        integrar las reglas de negocio en su definición sin tener que reescribir consultas.
     
     % \subsection{Indices}
-        -
+        % -
+
+    \subsection{Requerimientos, Instalación y Uso}
+        % Considerar dos vertientes: Docker y en metal
+        % Pasos exactos junto con versiones 
