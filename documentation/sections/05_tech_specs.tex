@@ -80,6 +80,9 @@
         de esta información es empleada también en los procedimientos almacenados para 
         integrar las reglas de negocio en su definición sin tener que reescribir consultas.
     
+    % \subsection{Funciones}
+        % -
+
     \subsection{Procedimientos Almacenados}
         Los procedimientos definidos tiene el propósito de insertar, actualizar y eliminar datos 
         de forma consistente y lógica en las diferentes tablas respetando las reglas de negocio 
@@ -101,12 +104,13 @@
         texto con formato de JSON y su conversión a una tabla temporal, se definió así para que 
         en una misma invocación del procedimiento se cree la orden completa como si fuera una operación 
         lógica además de que los archivos JSON es el estándar para intercambiar datos entre servicios. 
-    
-    % \subsection{Funciones}
-        % -
 
-    % \subsection{Transacciones}
-        % -
+    \subsection{Transacciones}
+        Las operaciones de inserción, actualización y eliminación que se ejecutan en los procedimientos 
+        almacenados son encapsuladas en transacciones para evitar que otros usuarios y operaciones 
+        realicen una escritura o lectura desactualizada. No se inicia la transacción desde el 
+        comienzo de un procedimiento para evitar un bloqueo de tablas o registros que solo cumplen 
+        con la función de lectura y no son modificados durante la ejecución de la transacción.
     
     \subsection{Indices}
         Aunque varias de las consultas y procedimientos principales emplean llaves primarias, 

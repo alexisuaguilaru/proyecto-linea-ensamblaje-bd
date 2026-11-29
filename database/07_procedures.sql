@@ -51,11 +51,13 @@ BEGIN
     IF _total IS NULL THEN
         SET _id_orden = NULL;
     ELSE 
+        START TRANSACTION;
         INSERT INTO Ordenes (id_orden, fecha_peticion, comprador, total) 
         VALUES (_id_orden, _fecha_peticion, _comprador, _total);
 
         INSERT INTO OrdenesProductos (id_orden, id_producto, cantidad_unidades, subtotal)
         SELECT id_orden, id_producto, cantidad_unidades, subtotal FROM temp_OrdenesProductos;
+        COMMIT;
     END IF;
     DROP TEMPORARY TABLE IF EXISTS temp_OrdenesProductos;
 END //
@@ -126,9 +128,11 @@ BEGIN
     WHERE id_orden = _id_orden;
 
     IF _existe_orden=1 THEN
+        START TRANSACTION;
         DELETE FROM Ordenes
         WHERE id_orden = _id_orden;
         SET _eliminacion = 0;
+        COMMIT;
     ELSE
         SET _eliminacion = -1;
     END IF;
@@ -164,6 +168,7 @@ BEGIN
     IF _estado_actual IS NULL THEN 
         SET _actualizacion = -1;
 
+    START TRANSACTION;
     ELSEIF _estado_actual = 'PENDIENTE' AND _nuevo_estado = 'PROCESANDO' THEN
         UPDATE OrdenesProductos
         SET estado = _nuevo_estado
@@ -198,10 +203,10 @@ BEGIN
             SELECT _unidades_orden-_unidades_disponibles AS unidades_faltantes;
             SET _actualizacion = -1;
         END IF;
-
     ELSE
         SET _actualizacion = -1;
     END IF;
+    COMMIT;
 END //
 DELIMITER ;
 GRANT EXECUTE ON PROCEDURE sp__ActualizarProductosEnOrden TO role_sp__actualizar_productos_orden;
@@ -254,6 +259,7 @@ BEGIN
         SELECT id_estacion_trabajo, condicion_funcionamiento FROM view__productos_sin_ensamblaje_posible WHERE id_producto = _id_producto;
         SET _produccion = -1;
     ELSE 
+        START TRANSACTION;
         FOR _materia_prima IN (SELECT id_materia_prima, materia_prima_requerida FROM temp_MateriasPrimasDisReq)
         DO 
             UPDATE MateriasPrimas
@@ -266,6 +272,7 @@ BEGIN
         WHERE id_producto = _id_producto;
 
         SET _produccion = 0;
+        COMMIT;
     END IF; 
 
     DROP TEMPORARY TABLE IF EXISTS temp_MateriasPrimasDisReq;
@@ -296,11 +303,13 @@ BEGIN
     WHERE id_materia_prima = _id_materia_prima;
 
     IF 0 < _existe_materia_prima THEN 
+        START TRANSACTION;
         UPDATE MateriasPrimas
         SET cantidad = cantidad+_cantidad_ordenar
         WHERE id_materia_prima = _id_materia_prima;
 
         SET _actualizacion = 0;
+        COMMIT;
     ELSE
         SET _actualizacion = -1;
     END IF;
@@ -331,6 +340,7 @@ BEGIN
     FROM EstacionesTrabajo
     WHERE id_estacion_trabajo = _id_estacion_trabajo;
 
+    START TRANSACTION;
     IF _condicion_actual IS NULL THEN
         SET _actualizacion = -1;
     
@@ -362,10 +372,11 @@ BEGIN
         WHERE id_estacion_trabajo = _id_estacion_trabajo;
 
         SET _actualizacion = 0;
-    
+
     ELSE
         SET _actualizacion = -1;
     END IF;
+    COMMIT;
 END //
 DELIMITER ;
 GRANT EXECUTE ON PROCEDURE sp__ActualizarCondicionEstacionTrabajo TO role_sp__actualizar_condicion_estacion_trabajo;
