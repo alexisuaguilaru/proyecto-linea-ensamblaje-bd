@@ -1,7 +1,8 @@
 \section{Aspectos Técnicos e Implementación de la Base de Datos}
     \subsection{Creación y Definición de la Base de Datos}
         A nivel implementación, este proyecto estará contenido en la 
-        bases de datos \texttt{LineaEnsamblaje} creada en MariaDB 11.8.8 como usuario root. Donde 
+        bases de datos \texttt{LineaEnsamblaje} creada en MariaDB 11.8.8 \parencite{mariadb} 
+        como usuario root. Donde 
         primero se crean las tablas presentes en la \cref{fig:diagram_lr}, 
         este diagrama presenta los tipos de datos primitivos de los diferentes 
         campos que conforman a las tablas, la selección de estos tipos 
@@ -28,9 +29,9 @@
 
     \subsection{Poblado de las Tablas}
         Los datos persistidos en la base de datos fueron generados de forma sintética 
-        empleando la librería ``mimesis'' en Python, salvo por algunos valores 
+        empleando la librería ``mimesis'' \parencite{mimesis} en Python, salvo por algunos valores 
         categóricos iniciales que fueron generados con inteligencia artificial 
-        generativa. Empleando esta metodología de datos sintéticos fue posible 
+        generativa \parencite{google_gemini_3_8_flash}. Empleando esta metodología de datos sintéticos fue posible 
         poblar directamente todas las tablas salvo las de \texttt{Ordenes} y \texttt{OrdenesProductos}, 
         que requieren cruzar y validar datos de diferentes tablas, por ello, se 
         optó por definir un procedimiento almacenado (\texttt{CrearOrden}) para 
@@ -48,11 +49,14 @@
         se crean tanto roles como usuarios específicos asociados a cada departamento de forma 
         que los empleados puedan acceder a los datos e información necesaria para tomar 
         decisiones importantes.  Se crearon los roles para los departamentos de: ventas, 
-        almacenamiento, producción y mantenimiento. Adicional, se crearon dos usuarios, 
-        gerente y empleado, en cada uno los cuales podrán consultar las vistas posteriormente 
+        almacenamiento, producción y mantenimiento. Adicional, se crearon dos usuarios 
+        con localhost como hostname, gerente y empleado, en cada uno de los departamentos 
+        los cuales podrán consultar las vistas posteriormente 
         definidas así como emplear ciertos procedimientos almacenados; los de tipo empleado 
         solamente puede hacer uso de las vistas y procedimientos mientras que los de tipo 
-        de gerentes tienen permisos de lectura a las tablas de forma directa.\\
+        de gerentes tienen permisos de lectura a las tablas de forma directa. Por último, 
+        se creó un usuario a modo de administrador (root-like) de la base de datos con todos 
+        los privilegios y roles por departamento.\\
 
         Con el fin de añadir una capa de seguridad sobre las vistas y procedimientos almacenados, 
         se definen roles específicos para ejecutar las instrucciones SQL en sus definiciones. Esto 
@@ -100,7 +104,7 @@
         orden cuando se crea de forma exitosa, en caso contrario es un valor nulo (NULL).\\
 
         Los diferentes procedimientos se pueden implementar con base a los visto durante clases, 
-        salvo el de \texttt{CrearOrden}, el cual fue auxiliada de la IA para manejar de entrada un 
+        salvo el de \texttt{CrearOrden}, el cual fue auxiliada de la IA \parencite{google_gemini_3_8_flash} para manejar de entrada un 
         texto con formato de JSON y su conversión a una tabla temporal, se definió así para que 
         en una misma invocación del procedimiento se cree la orden completa como si fuera una operación 
         lógica además de que los archivos JSON es el estándar para intercambiar datos entre servicios. 
@@ -144,7 +148,6 @@
             \textbf{Requisitos}
             \begin{itemize}
                 \item MariaDB +11.8 instalado en el sistema operativo o equipo host
-                \item Python uv +0.9.16 (Para usar la interfaz)
             \end{itemize}
 
             \textbf{Instalación}
@@ -167,7 +170,7 @@ mariadb -u <user> -p<password> LineaEnsamblaje
         \subsubsection{Mediante Docker}
             \textbf{Requisitos}
             \begin{itemize}
-                \item Docker +29.9.3
+                \item Docker +29.9.3 \parencite{docker}
             \end{itemize}
 
             \textbf{Instalación}

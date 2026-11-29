@@ -4,8 +4,14 @@
 --  Roles para los DEFINERs en vistas, procedimientos y funciones
 --------------------
 
+-- Usuario especial con privilegios root
+CREATE OR REPLACE USER 'admin_clo'@'localhost' IDENTIFIED BY 'admin_clo';
+GRANT ALL PRIVILEGES ON LineaEnsamblaje.* TO 'admin_clo'@'localhost' WITH GRANT OPTION;
+
 -- Role y usuarios asociados al área de ventas
 CREATE OR REPLACE ROLE role_ventas;
+    GRANT 'role_ventas' TO 'admin_clo'@'localhost';
+    
     CREATE USER 'gerente_ventas'@'localhost' IDENTIFIED BY 'ventas';
     GRANT 'role_ventas' TO 'gerente_ventas'@'localhost';
     GRANT SELECT ON Ordenes TO 'gerente_ventas'@'localhost';
@@ -18,6 +24,8 @@ CREATE OR REPLACE ROLE role_ventas;
 
 -- Role y usuarios asociados al área de almacén
 CREATE OR REPLACE ROLE role_almacen;
+    GRANT 'role_almacen' TO 'admin_clo'@'localhost';
+
     CREATE USER 'gerente_almacen'@'localhost' IDENTIFIED BY 'almacen';
     GRANT 'role_almacen' TO 'gerente_almacen'@'localhost';
     GRANT SELECT ON MateriasPrimas TO 'gerente_almacen'@'localhost';
@@ -32,6 +40,8 @@ CREATE OR REPLACE ROLE role_almacen;
 
 -- Role y usuarios asociados al área de producción 
 CREATE OR REPLACE ROLE role_produccion;
+    GRANT 'role_produccion' TO 'admin_clo'@'localhost';
+
     CREATE USER 'gerente_produccion'@'localhost' IDENTIFIED BY 'produccion';
     GRANT 'role_produccion' TO 'gerente_produccion'@'localhost';
     GRANT SELECT ON Productos TO 'gerente_produccion'@'localhost';
@@ -46,6 +56,8 @@ CREATE OR REPLACE ROLE role_produccion;
 
 -- Role y usuarios asociados al área de mantenimiento 
 CREATE OR REPLACE ROLE role_mantenimiento;
+    GRANT 'role_mantenimiento' TO 'admin_clo'@'localhost';
+
     CREATE USER 'gerente_mantenimiento'@'localhost' IDENTIFIED BY 'mantenimiento';
     GRANT 'role_mantenimiento' TO 'gerente_mantenimiento'@'localhost';
     GRANT SELECT ON EstacionesTrabajo TO 'gerente_produccion'@'localhost';
