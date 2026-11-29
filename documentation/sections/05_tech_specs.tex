@@ -135,6 +135,54 @@
         estadísticas sobre la frecuencias de las fallas en una estación 
         y tomar decisiones con base en esta información. 
 
-    \subsection{Requerimientos, Instalación y Uso}
-        % Considerar dos vertientes: Docker y en metal
-        % Pasos exactos junto con versiones 
+    \subsection{Requisitos Técnicos, Pasos de Instalación y Uso}
+        En ambos métodos de instalación suponen que se cuenta con un clon 
+        mínimo del proyecto, es decir, los archivos SQL, Python y Docker-Compose 
+        requeridos según el método seleccionado.
+
+        \subsubsection{Instalación Directa en el Sistema}
+            \textbf{Requisitos}
+            \begin{itemize}
+                \item MariaDB +11.8 instalado en el sistema operativo o equipo host
+                \item Python uv +0.9.16 (Para usar la interfaz)
+            \end{itemize}
+
+            \textbf{Instalación}
+            \begin{enumerate}
+                \item Iniciar el servicio de MariaDB en el host.
+                \item Importar la base de datos del proyecto a  MariaDB como usuario root:
+                    \begin{lstlisting}[language=bash]
+mariadb -u root -p < PF_AguilarUribeAlexisUriel_LineaEnsamblaje.sql
+                    \end{lstlisting}
+                \item Verificar que la importación fue ejecutada correctamente (Sin errores de ejecución en el shell).
+            \end{enumerate}
+
+            \textbf{Uso}\\
+            Para explorar y consultar a la base de datos , acceda con uno de los usuarios 
+            definidos en ``ETAPA 04'' del archivo SQL:
+            \begin{lstlisting}[language=bash]
+mariadb -u <user> -p<password> LineaEnsamblaje
+            \end{lstlisting}
+
+        \subsubsection{Mediante Docker}
+            \textbf{Requisitos}
+            \begin{itemize}
+                \item Docker +29.9.3
+            \end{itemize}
+
+            \textbf{Instalación}
+            \begin{enumerate}
+                \item Iniciar el servicio de Docker en el host.
+                \item Levantar los contenedores (servicios) del proyecto:
+                \begin{lstlisting}[language=bash]
+docker compose up -d
+                \end{lstlisting}
+                \item Esperar a que se terminen de levantar y sea marcados como ``Started''.
+            \end{enumerate}
+
+            \textbf{Uso}\\
+            El uso es similar al definido en la instalación directa, salvo que para 
+            acceder a la bases de datos se le antepone el comando \verb|exec| de Docker:
+            \begin{lstlisting}[language=bash]
+docker exec -it mariadb mariadb -u <user> -p<password> LineaEnsamblaje
+            \end{lstlisting}

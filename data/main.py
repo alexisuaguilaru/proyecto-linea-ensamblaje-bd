@@ -14,7 +14,7 @@ if __name__ == "__main__":
             last_table = (index==len(dml_data))
             dump_data_to_dml_file(dml_sql, table, last_table)
 
-    path_orders = base_path/"06_orders.sql"
+    path_orders = base_path/"08_orders.sql"
     with open(path_orders, "w", encoding="utf8") as orders_sql:
         insert_orders_comments_header(orders_sql)
         dump_orders_to_orders_file(orders_sql, orders_data)
