@@ -1,3 +1,4 @@
+import streamlit as st
 import mariadb
 
 from src.config import settings
@@ -15,3 +16,6 @@ def create_connection(user: str, password: str) -> None|mariadb.Connection:
     except mariadb.Error as e:
         print(f"Error de conexión con MariaDB: {e}")
         return None
+
+def get_connection() -> mariadb.Connection:
+    return st.session_state.connection

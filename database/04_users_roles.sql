@@ -78,7 +78,7 @@ CREATE OR REPLACE ROLE role_sp__crear_ordenes;
 
 CREATE OR REPLACE ROLE role_sp__buscar_orden;
     GRANT SELECT(id_orden, total) ON Ordenes TO role_sp__buscar_orden;
-    GRANT SELECT(id_orden, id_producto, cantidad_unidades, subtotal) ON OrdenesProductos TO role_sp__buscar_orden;
+    GRANT SELECT(id_orden, id_producto, cantidad_unidades, subtotal, estado) ON OrdenesProductos TO role_sp__buscar_orden;
     GRANT SELECT(id_producto, nombre) ON Productos TO role_sp__buscar_orden;
 
 CREATE OR REPLACE ROLE role_st__eliminar_orden;

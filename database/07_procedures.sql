@@ -97,7 +97,8 @@ BEGIN
         SELECT 
             p.nombre AS nombre_producto,
             o_p.cantidad_unidades AS unidades_producto,
-            o_p.subtotal AS subtotal_product
+            o_p.subtotal AS subtotal_product,
+            o_p.estado AS estado
         FROM OrdenesProductos AS o_p
             LEFT JOIN Productos AS p USING (id_producto)
         WHERE o_p.id_orden = _id_orden;
