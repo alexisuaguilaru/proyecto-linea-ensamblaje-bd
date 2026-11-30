@@ -6,7 +6,7 @@
 
 -- Usuario especial con privilegios root
 CREATE OR REPLACE USER 'admin_clo'@'localhost' IDENTIFIED BY 'admin_clo';
-GRANT ALL PRIVILEGES ON LineaEnsamblaje.* TO 'admin_clo'@'localhost' WITH GRANT OPTION;
+    GRANT ALL PRIVILEGES ON LineaEnsamblaje.* TO 'admin_clo'@'localhost' WITH GRANT OPTION;
 
 -- Role y usuarios asociados al área de ventas
 CREATE OR REPLACE ROLE role_ventas;

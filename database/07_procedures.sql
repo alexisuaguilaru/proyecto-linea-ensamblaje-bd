@@ -5,7 +5,7 @@
 --------------------
 
 -- Procedimiento para crear una nueva orden dada una lista de productos. 
--- Devuelve el ID de la orden creada
+-- Devuelve el ID de la orden creada (en caso de que no sea proporcionado)
 DELIMITER //
 CREATE OR REPLACE 
     DEFINER = role_sp__crear_ordenes 
@@ -13,12 +13,14 @@ PROCEDURE sp__CrearOrden (
     IN _comprador VARCHAR(256),
     IN _fecha_peticion DATE,
     IN _productos JSON,
-    OUT _id_orden UUID
+    INOUT _id_orden UUID
 )
 BEGIN 
     DECLARE _total DECIMAL(16,2);
 
-    SET _id_orden = UUID_v7();
+    IF _id_orden IS NULL THEN 
+        SET _id_orden = UUID_v7();
+    END IF;
 
     IF _fecha_peticion IS NULL THEN
         SET _fecha_peticion = CURDATE();

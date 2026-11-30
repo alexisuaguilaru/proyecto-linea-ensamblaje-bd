@@ -1,5 +1,5 @@
 --------------------
--- ETAPA 09: Definición de triggers de la Base de Datos.
+-- ETAPA 08: Definición de triggers de la Base de Datos.
 --  Triggers para realizar operaciones y registros secundarios según eventos en la base de datos
 --------------------
 

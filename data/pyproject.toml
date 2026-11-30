@@ -6,4 +6,5 @@ requires-python = ">=3.13"
 dependencies = [
     "mimesis>=22.2.0",
     "pandas>=3.1.0",
+    "uuid7-standard>=1.1.2",
 ]

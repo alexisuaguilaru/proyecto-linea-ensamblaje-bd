@@ -21,7 +21,7 @@ services:
       MARIADB_USER_HOST: "localhost"
 
     healthcheck:
-      test: [ "CMD-SHELL", "mariadb -h localhost -u ${MARIADB_USER} -p${MARIADB_PASSWORD}" ]
+      test: [ "CMD-SHELL", "mariadb -h localhost -u root -p${MARIADB_ROOT_PASSWORD}" ]
       interval: 2s
       timeout: 3s
       retries: 10

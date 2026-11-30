@@ -36,7 +36,9 @@
         que requieren cruzar y validar datos de diferentes tablas, por ello, se 
         optó por definir un procedimiento almacenado (\texttt{CrearOrden}) para 
         insertar los datos de una orden de forma que se realice estas validaciones  
-        de integridad como consultas en MariaDB. \\ 
+        de integridad como consultas en MariaDB, adicional se modificaron el 
+        estado de algunos productos de en ciertas ordenes para simular un funcionamiento 
+        del proyecto y se marcó una orden como completada. \\ 
         
         De forma general, el código en Python para generar los datos sintéticos 
         empieza con las tablas fuertes empleando algunos valores generados por 
@@ -101,7 +103,8 @@
         ningún problema (ejecución exitosa) y $-1$ que no se pudo ejecutar debido a un error de 
         validación, en algunos casos se muestra una consulta con el origen del error. Existe 
         una excepción a este patrón, el procedimiento \texttt{CrearOrden} devuelve el ID de la 
-        orden cuando se crea de forma exitosa, en caso contrario es un valor nulo (NULL).\\
+        orden cuando se crea de forma exitosa o no modifica el proporcionado como parámetros, 
+        en caso contrario es un valor nulo (NULL).\\
 
         Los diferentes procedimientos se pueden implementar con base a los visto durante clases, 
         salvo el de \texttt{CrearOrden}, el cual fue auxiliada de la IA \parencite{google_gemini_3_8_flash} para manejar de entrada un 

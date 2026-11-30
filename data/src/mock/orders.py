@@ -3,6 +3,7 @@ import datetime
 
 from mimesis import Schema
 import pandas as pd
+import uuid7
 
 from src.utils import get_default_field
 
@@ -30,4 +31,5 @@ def get_data_orders(
     df_orders = pd.DataFrame(data=orders)
     current_date = datetime.date.today()
     df_orders.query("fecha_peticion <= @current_date", inplace=True)
+    df_orders["id_orden"] = [uuid7.create() for _ in range(len(df_orders))]
     return df_orders

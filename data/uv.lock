@@ -17,12 +17,14 @@ source = { virtual = "." }
 dependencies = [
     { name = "mimesis" },
     { name = "pandas" },
+    { name = "uuid7-standard" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "mimesis", specifier = ">=22.2.0" },
     { name = "pandas", specifier = ">=3.1.0" },
+    { name = "uuid7-standard", specifier = ">=1.1.2" },
 ]
 
 [[package]]
@@ -178,4 +180,13 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d9/68/f1b440335057bfce71b6e50a9d09445aa2ecbd08359a337976627b8409e7/tzdata-2026.5.tar.gz", hash = "sha256:8cc73c0a0bfca7dbfa59235d60b2eff82231dee33f53d206db1acd9173cfc0a7", size = 200404, upload-time = "2026-10-03T09:23:14.143Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/94/21/1e5995a1c920cce14e4bffae20c665ec10e7ed03ab25e006cd741092b718/tzdata-2026.5-py2.py3-none-any.whl", hash = "sha256:b683bd1b6659ddcd810ff02ad09ba821d4bf1065072805063eb35c49617905ac", size = 347996, upload-time = "2026-10-03T09:23:12.535Z" },
+]
+
+[[package]]
+name = "uuid7-standard"
+version = "1.1.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/59/d4/434537cb478e2b8e5aa47c93ca6a8cb744fa05331fa1c3979e5d08666743/uuid7_standard-1.1.2.tar.gz", hash = "sha256:14cf739a37a1e6e85cff4c7460bd3f6bf4c48c1e44ce19a0857b08e172352c26", size = 2428, upload-time = "2026-09-06T18:03:25.837Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e1/41/4495f1228e298d656340c39d3aa4ceac54edb923d728210e79f4c329fa5c/uuid7_standard-1.1.2-py3-none-any.whl", hash = "sha256:aa1520e9d2fb51cba45073e20d7ca56812c46e0f38848eaa2f6cd530368522d3", size = 2816, upload-time = "2026-09-06T18:03:26.531Z" },
 ]
