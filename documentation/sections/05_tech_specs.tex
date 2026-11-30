@@ -126,18 +126,25 @@
         de ganancias y ventas en periodos definidos de forma más eficiente.  
 
     \subsection{Triggers}
-        Se definieron dos triggers principales en la base de datos con el fin de 
-        realizar inserciones y actualizaciones según ciertos eventos DML. El 
+        Se definieron tres triggers principales en la base de datos con el fin de 
+        realizar inserciones, actualizaciones y eliminaciones seguras según ciertos eventos DML. El 
         primer permite actualizar el estado de una orden conforme el estado de 
         sus productos que la conforman cambian, esto para crear un tipo tablero 
         Kanban de las ordenes que se actualice de forma automática conforme 
         los productos se van produciendo o enviando a los clientes.\\
 
-        El otro trigger cumple la función de poblar el historial de los mantenimientos 
+        El segundo trigger cumple la función de poblar el historial de los mantenimientos 
         aplicados a las estaciones de trabajo donde se preserva la fecha 
         en la que se realizó el mantenimiento con el fin de realizar 
         estadísticas sobre la frecuencias de las fallas en una estación 
-        y tomar decisiones con base en esta información. 
+        y tomar decisiones con base en esta información. \\
+
+        El último trigger realiza la función de devolución de productos cuando 
+        los de una orden son eliminados, es decir, deshace el descuento 
+        de las unidades solicitadas de un cierto producto en una orden cuando 
+        se elimina el registro o la solicitud de ese producto, de forma 
+        que se puede restablecer el inventario perdido por completar un 
+        producto de una orden.
 
     \subsection{Requisitos Técnicos, Pasos de Instalación y Uso}
         En ambos métodos de instalación suponen que se cuenta con un clon 

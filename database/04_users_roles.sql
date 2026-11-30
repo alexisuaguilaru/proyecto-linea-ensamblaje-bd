@@ -95,7 +95,7 @@ CREATE OR REPLACE ROLE role_st__actualizar_orden;
 CREATE OR REPLACE ROLE role_sp__actualizar_productos_orden;
     GRANT SELECT(id_orden, id_producto, estado, cantidad_unidades) ON OrdenesProductos TO role_sp__actualizar_productos_orden;
     GRANT SELECT(id_producto, cantidad) ON Productos TO role_sp__actualizar_productos_orden;
-    GRANT UPDATE(estado) ON OrdenesProductos TO role_sp__actualizar_productos_orden;
+    GRANT UPDATE(estado, fecha_completada) ON OrdenesProductos TO role_sp__actualizar_productos_orden;
     GRANT UPDATE(cantidad) ON Productos TO role_sp__actualizar_productos_orden;
 
 CREATE OR REPLACE ROLE role_sp__producir_producto;

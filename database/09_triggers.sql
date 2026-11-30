@@ -33,6 +33,28 @@ BEGIN
             SET fecha_completada = CURDATE()
             WHERE id_orden = OLD.id_orden;
         END IF;
+    ELSEIF OLD.estado = 'COMPLETADA' AND NEW.estado IN ('PENDIENTE', 'PROCESANDO') THEN
+        UPDATE Ordenes
+        SET estado = 'PROCESANDO'
+        WHERE id_orden = OLD.id_orden;
+
+        UPDATE Ordenes
+        SET fecha_completada = NULL
+        WHERE id_orden = OLD.id_orden;
+    END IF;
+END //
+DELIMITER ;
+
+
+-- Trigger para hacer devolución o deshacer descuento de un producto marcado como completado en caso de ser eliminado
+DELIMITER //
+CREATE OR REPLACE TRIGGER trg__eliminar_orden_con_devolucion_productos_completados
+AFTER DELETE ON OrdenesProductos FOR EACH ROW
+BEGIN 
+    IF OLD.estado = 'COMPLETADA' THEN
+        UPDATE Productos
+        SET cantidad = cantidad+OLD.cantidad_unidades
+        WHERE id_producto = OLD.id_producto; 
     END IF;
 END //
 DELIMITER ;

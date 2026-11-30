@@ -203,6 +203,25 @@ BEGIN
             SELECT _unidades_orden-_unidades_disponibles AS unidades_faltantes;
             SET _actualizacion = -1;
         END IF;
+    
+    ELSEIF _estado_actual = 'COMPLETADA' AND _nuevo_estado IN ('PENDIENTE', 'PROCESANDO') THEN
+        SELECT cantidad_unidades INTO _unidades_orden
+        FROM OrdenesProductos 
+        WHERE id_orden = _id_orden AND id_producto = _id_producto;
+
+        UPDATE Productos
+        SET cantidad = cantidad+_unidades_orden
+        WHERE id_producto = _id_producto;
+
+        UPDATE OrdenesProductos
+        SET estado = _nuevo_estado
+        WHERE id_orden = _id_orden AND id_producto = _id_producto;
+
+        UPDATE OrdenesProductos
+        SET fecha_completada = NULL
+        WHERE id_orden = _id_orden AND id_producto = _id_producto;
+        SET _actualizacion = 0;
+
     ELSE
         SET _actualizacion = -1;
     END IF;
