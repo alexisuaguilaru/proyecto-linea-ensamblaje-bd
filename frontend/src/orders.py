@@ -1,3 +1,4 @@
+import json
 from decimal import Decimal
 
 import streamlit as st
@@ -49,6 +50,17 @@ def search_order(id_order: str) -> tuple[Decimal|None, pd.DataFrame]:
     products_order["Subtotal (MXN)"] = products_order["Subtotal (MXN)"].apply(lambda subtotal: f"{subtotal:,}")
     return total_price, products_order
 
+def create_order(client_name: str, order: dict) -> str:
+    connection = get_connection()
+    with connection.cursor() as cursor:
+        products = _format_order(order)
+        cursor.execute("SET @_temp_id_orden = NULL")
+        cursor.execute("CALL sp__CrearOrden(?, NULL, ?, @_temp_id_orden)", (client_name, products))
+        cursor.execute("SELECT @_temp_id_orden")
+        id_order = cursor.fetchone()[0]
+    print(f"ORDER CREATED: {id_order}")
+    return id_order
+
 def _format_status_text(status_text: str) -> str:
     if status_text == "PENDIENTE":
         status_text = f":gray[{status_text}]"
@@ -56,3 +68,9 @@ def _format_status_text(status_text: str) -> str:
         status_text = f":green[{status_text}]"
     
     return status_text
+
+def _format_order(order: dict) -> str:
+    formatted_order = []
+    for id_product, units in order.items():
+        formatted_order.append({"id_producto": int(id_product), "cantidad_unidades": units})
+    return json.dumps(formatted_order)
