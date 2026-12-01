@@ -1,6 +1,23 @@
 name: db-project
 
 services:
+  streamlit-app:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: streamlit-app
+
+    depends_on:
+      - mariadb
+
+    environment:
+      MARIADB_HOST: "mariadb"
+      MARIADB_PORT: "3306"
+      MARIADB_DATABASE: "LineaEnsamblaje"
+
+    ports:
+        - "8501:8501"
+
   mariadb:
     image: mariadb:11.8.8-noble
     container_name: mariadb

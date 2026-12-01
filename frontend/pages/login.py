@@ -13,6 +13,7 @@ with st.form("login_form"):
 
     if submitted:
         if login(user, password):
+            print(f"LOGIN USER: {user}")
             st.rerun()
         else:
             st.error("Usuario inexistente o contraseña incorrecta.")

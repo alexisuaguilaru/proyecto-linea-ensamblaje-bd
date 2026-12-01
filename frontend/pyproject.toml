@@ -9,5 +9,6 @@ requires-python = ">=3.13"
 dependencies = [
     "mariadb>=1.1.15",
     "pydantic-settings>=2.16.3",
+    "setuptools>=84.2.1",
     "streamlit>=1.67.0",
 ]

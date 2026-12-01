@@ -2,8 +2,8 @@ from pydantic import SecretStr
 from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
-    host: SecretStr = "127.0.0.1"
-    port: SecretStr = "3306"
-    database: SecretStr = "LineaEnsamblaje"
+    MARIADB_HOST: SecretStr = "127.0.0.1"
+    MARIADB_PORT: SecretStr = "3306"
+    MARIADB_DATABASE: SecretStr = "LineaEnsamblaje"
 
 settings = Settings()
