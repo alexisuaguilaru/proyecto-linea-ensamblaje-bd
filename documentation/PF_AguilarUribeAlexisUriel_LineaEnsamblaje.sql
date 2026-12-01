@@ -2019,7 +2019,7 @@ CREATE OR REPLACE ROLE role_sp__crear_ordenes;
 
 CREATE OR REPLACE ROLE role_sp__buscar_orden;
     GRANT SELECT(id_orden, total) ON Ordenes TO role_sp__buscar_orden;
-    GRANT SELECT(id_orden, id_producto, cantidad_unidades, subtotal) ON OrdenesProductos TO role_sp__buscar_orden;
+    GRANT SELECT(id_orden, id_producto, cantidad_unidades, subtotal, estado) ON OrdenesProductos TO role_sp__buscar_orden;
     GRANT SELECT(id_producto, nombre) ON Productos TO role_sp__buscar_orden;
 
 CREATE OR REPLACE ROLE role_st__eliminar_orden;
@@ -2360,7 +2360,8 @@ BEGIN
         SELECT 
             p.nombre AS nombre_producto,
             o_p.cantidad_unidades AS unidades_producto,
-            o_p.subtotal AS subtotal_product
+            o_p.subtotal AS subtotal_product,
+            o_p.estado AS estado
         FROM OrdenesProductos AS o_p
             LEFT JOIN Productos AS p USING (id_producto)
         WHERE o_p.id_orden = _id_orden;
@@ -2394,6 +2395,9 @@ BEGIN
 
     IF _existe_orden=1 THEN
         START TRANSACTION;
+        DELETE FROM OrdenesProductos
+        WHERE id_orden = _id_orden;
+        
         DELETE FROM Ordenes
         WHERE id_orden = _id_orden;
         SET _eliminacion = 0;

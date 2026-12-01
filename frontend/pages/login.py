@@ -3,7 +3,7 @@ import streamlit as st
 from components.base_layout import header, footer
 from src.login import login
 
-header() 
+header("centered") 
 
 with st.form("login_form"):
     st.subheader("Inicio de Sesión")

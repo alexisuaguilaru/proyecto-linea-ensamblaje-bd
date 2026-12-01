@@ -1,12 +1,12 @@
 import streamlit as st
 
-st.set_page_config(
-    "Proyecto de Línea de Ensamble",
-    page_icon = "🏭",
-    layout = "wide",
-)
+def header(layout: str = "wide"):
+    st.set_page_config(
+        "Proyecto de Línea de Ensamble",
+        page_icon = "🏭",
+        layout = layout,
+    )
 
-def header():
     st.title("Línea de Ensamble")
 
 def footer():
