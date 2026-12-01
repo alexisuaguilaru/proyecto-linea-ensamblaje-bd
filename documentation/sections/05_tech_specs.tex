@@ -160,7 +160,7 @@
 
     \subsection{Requisitos Técnicos, Pasos de Instalación y Uso}
         En ambos métodos de instalación suponen que se cuenta con un clon 
-        mínimo del proyecto, es decir, los archivos SQL, Python y Docker-Compose 
+        mínimo del proyecto, es decir, los archivos SQL y Docker-Compose 
         requeridos según el método seleccionado.
 
         \subsubsection{Instalación Directa en el Sistema}
@@ -180,7 +180,7 @@ mariadb -u root -p < PF_AguilarUribeAlexisUriel_LineaEnsamblaje.sql
             \end{enumerate}
 
             \textbf{Uso}\\
-            Para explorar y consultar a la base de datos , acceda con uno de los usuarios 
+            Para explorar y consultar a la base de datos, acceda con uno de los usuarios 
             definidos en ``ETAPA 04'' del archivo SQL:
             \begin{lstlisting}[language=bash]
 mariadb -u <user> -p<password> LineaEnsamblaje
@@ -199,7 +199,7 @@ mariadb -u <user> -p<password> LineaEnsamblaje
                 \begin{lstlisting}[language=bash]
 docker compose up -d
                 \end{lstlisting}
-                \item Esperar a que se terminen de levantar y sea marcados como ``Started''.
+                \item Esperar a que se terminen de levantar y sea marcados como ``Started'' o ``Healthy''.
             \end{enumerate}
 
             \textbf{Uso}\\

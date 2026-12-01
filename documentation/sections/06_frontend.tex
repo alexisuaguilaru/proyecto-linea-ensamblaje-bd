@@ -68,9 +68,51 @@
         \end{figure}
 
     \subsection{Requisitos Técnicos, Pasos de Instalación y Uso}
-%         \item Para iniciar el frontend, ejecutar los siguientes comandos:
-%         \begin{lstlisting}[language=bash]
-% cd frontend/
-% uv run streamlit run app.py
-%         \end{lstlisting}
-%         \item Esperar a que se instalen las librerías de Python y se inicialice la aplicación en Streamlit.
+        En ambos de instalación suponen que se cuenta con un clon mínimo 
+        del proyecto, es decir, los archivos SQL, Python y Docker-Compose 
+        requeridos según el método seleccionado: 
+
+        \subsubsection{Instalación Directa en el Sistema}
+            \textbf{Requisitos}
+            \begin{itemize}
+                \item Python +3.13.10 instalado en el sistema operativo o equipo host
+            \end{itemize}
+
+            \textbf{Instalación}
+            \begin{enumerate}
+                \item Iniciar la base de datos siguiendo los pasos de instalación de ``Aspectos Técnicos e Implementación de la Base de Datos''.
+                \item Instalar \href{https://docs.astral.sh/uv/}{uv}:
+                    \begin{lstlisting}[language=bash]
+pip install uv
+                    \end{lstlisting}
+                \item Iniciar frontend (este comando realiza la descarga de las librearías para ejecutarlo):
+                    \begin{lstlisting}[language=bash]
+cd frontend
+uv run streamlit run app.py
+                    \end{lstlisting}
+            \end{enumerate}
+
+            \textbf{Uso}\\
+            Para interactuar con el frontend, acceda a \href{http://localhost:8502}{http://localhost:8502} 
+            e inicie sesión con uno de los usuarios definidos en ``ETAPA 04'' del archivo SQL. 
+
+        \subsubsection{Mediante Docker}
+            \textbf{Requisitos}
+            \begin{itemize}
+                \item Docker +29.9.3 \parencite{docker}
+            \end{itemize}
+
+            \textbf{Instalación}
+            \begin{enumerate}
+                \item Iniciar el servicio de Docker en el host.
+                \item Levantar los contenedores (servicios) del proyecto:
+                \begin{lstlisting}[language=bash]
+docker compose up -d
+                \end{lstlisting}
+                \item Esperar a que se terminen de levantar y sea marcados como ``Started'' o ``Healthy''.
+            \end{enumerate}
+
+            \textbf{Uso}\\
+            El uso es similar al definido en la instalación directa, acceda a 
+            \href{http://localhost:8502}{http://localhost:8502} e inicie sesión 
+            con uno de los usuarios definidos en el archivo SQL.
