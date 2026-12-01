@@ -61,6 +61,11 @@ def create_order(client_name: str, order: dict) -> str:
     print(f"ORDER CREATED: {id_order}")
     return id_order
 
+def delete_order(id_order: str) -> None:
+    connection = get_connection()
+    with connection.cursor() as cursor:
+        cursor.callproc("st__EliminarOrden", (id_order, None))
+
 def _format_status_text(status_text: str) -> str:
     if status_text == "PENDIENTE":
         status_text = f":gray[{status_text}]"

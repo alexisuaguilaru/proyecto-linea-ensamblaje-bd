@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
 
-from src.orders import search_order, create_order
+from src.orders import search_order, create_order, delete_order
 from src.products import get_products
 
 def list_orders_component(group_orders: pd.DataFrame):
@@ -15,11 +15,16 @@ def show_order(id_order: str):
     total_price, products_order = search_order(id_order)
 
     if not total_price:
-        st.markdown("Información no encontrada de orden con ID: {id_order}")
+        print(f"ORDER NOT FOUND: {id_order}")
+        st.rerun()
     else:
         st.markdown(f"**Orden**: {id_order}")
         st.markdown(f"**Total** (MXN): {total_price:,}")
         st.table(products_order)
+        if st.button("Eliminar orden"):
+            delete_order(id_order)
+            st.session_state["deleted_order"] = True
+            st.rerun()
 
 def add_order_button():
     return st.button("Añadir nueva orden", "add_order", on_click=add_new_order)
@@ -72,8 +77,13 @@ def add_product_buttons(new_order: dict) -> None:
 
 def show_created_order() -> None:
     if st.session_state.get("new_id_order"):
-        st.toast("Se creó exitosamente su orden")
+        st.toast("Se creó exitosamente la orden")
         del st.session_state["new_id_order"]
+
+def show_deleted_order() -> None:
+    if st.session_state.get("deleted_order"):
+        st.toast("Se eliminó exitosamente la orden")
+        del st.session_state["deleted_order"]
 
 def update_new_order(id_product: int) -> None:
     new_order = st.session_state.get("new_order", {})

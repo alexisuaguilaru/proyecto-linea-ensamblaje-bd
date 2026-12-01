@@ -11,4 +11,7 @@ def header():
 
 def footer():
     with st.bottom:
-        st.caption('Proyectado elaborado por [Alexis Aguilar](https://github.com/alexisuaguilaru/) para la materia de Base de Datos Avanzadas', text_alignment="center")
+        st.caption(
+            'Proyectado elaborado por [Alexis Aguilar](https://github.com/alexisuaguilaru/) para la materia de Base de Datos Avanzadas impartida en la [ENES Unidad Morelia](https://enesmorelia.unam.mx/)', 
+            text_alignment = "center",
+        )

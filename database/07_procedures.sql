@@ -132,6 +132,9 @@ BEGIN
 
     IF _existe_orden=1 THEN
         START TRANSACTION;
+        DELETE FROM OrdenesProductos
+        WHERE id_orden = _id_orden;
+        
         DELETE FROM Ordenes
         WHERE id_orden = _id_orden;
         SET _eliminacion = 0;
