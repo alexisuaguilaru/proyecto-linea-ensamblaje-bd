@@ -17,15 +17,15 @@ Usuarios con acceso a la base de datos:
 \toprule
 \textbf{Nombre} & \textbf{Hostname} & \textbf{Privilegios} \\
 \midrule
-admin\_clo & localhost & ALL PRIVILEGES. GRANT role\_ventas, role\_almacen, role\_produccion, role\_mantenimiento \\ \hline
-gerente\_ventas & localhost & GRANT role\_ventas. SELECT Ordenes, OrdenesProductos \\ \hline
-empleado\_ventas & localhost & GRANT role\_ventas \\ \hline
-gerente\_almacen & localhost & GRANT role\_almacen. SELECT MateriasPrimas, Productos, Proveedores, Requerimientos \\ \hline
-empleado\_almacen & localhost & GRANT role\_almacen \\ \hline
-gerente\_produccion & localhost & GRANT role\_produccion. SELECT Productos, OrdenesProductos, EtapasProduccion, EstacionesTrabajo \\ \hline
-empleado\_produccion & localhost & GRANT role\_produccion \\ \hline
-gerente\_mantenimiento & localhost & GRANT role\_mantenimiento. SELECT EstacionesTrabajo, EtapasProduccion, HistorialMantenimientoEstacionesTrabajo \\ \hline
-empleado\_mantenimiento & localhost & GRANT role\_mantenimiento.  \\
+admin\_clo & '\%' & ALL PRIVILEGES. GRANT role\_ventas, role\_almacen, role\_produccion, role\_mantenimiento \\ \hline
+gerente\_ventas & '\%' & GRANT role\_ventas. SELECT Ordenes, OrdenesProductos \\ \hline
+empleado\_ventas & '\%' & GRANT role\_ventas \\ \hline
+gerente\_almacen & '\%' & GRANT role\_almacen. SELECT MateriasPrimas, Productos, Proveedores, Requerimientos \\ \hline
+empleado\_almacen & '\%' & GRANT role\_almacen \\ \hline
+gerente\_produccion & '\%' & GRANT role\_produccion. SELECT Productos, OrdenesProductos, EtapasProduccion, EstacionesTrabajo \\ \hline
+empleado\_produccion & '\%' & GRANT role\_produccion \\ \hline
+gerente\_mantenimiento & '\%' & GRANT role\_mantenimiento. SELECT EstacionesTrabajo, EtapasProduccion, HistorialMantenimientoEstacionesTrabajo \\ \hline
+empleado\_mantenimiento & '\%' & GRANT role\_mantenimiento.  \\
 \bottomrule
 \end{longtable}
 

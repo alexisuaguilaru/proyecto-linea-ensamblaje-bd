@@ -15,6 +15,9 @@ services:
       MARIADB_PORT: "3306"
       MARIADB_DATABASE: "LineaEnsamblaje"
 
+    networks:
+      - database
+      - public
     ports:
         - "8501:8501"
 
@@ -22,8 +25,8 @@ services:
     image: mariadb:11.8.8-noble
     container_name: mariadb
 
-    ports:
-      - "3306:3306"
+    networks:
+      - database
 
     volumes:
       - mariadb_data:/var/lib/mysql
@@ -50,3 +53,8 @@ services:
 
 volumes:
   mariadb_data:
+
+networks:
+  database:
+    internal: true
+  public:

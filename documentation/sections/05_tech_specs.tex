@@ -61,13 +61,22 @@
         que los empleados puedan acceder a los datos e información necesaria para tomar 
         decisiones importantes.  Se crearon los roles para los departamentos de: ventas, 
         almacenamiento, producción y mantenimiento. Adicional, se crearon dos usuarios 
-        con localhost como hostname, gerente y empleado, en cada uno de los departamentos 
+        con el comodín \texttt{'\%'} como hostname, gerente y empleado, en cada uno de los departamentos 
         los cuales podrán consultar las vistas posteriormente 
         definidas así como emplear ciertos procedimientos almacenados; los de tipo empleado 
         solamente puede hacer uso de las vistas y procedimientos mientras que los de tipo 
         de gerentes tienen permisos de lectura a las tablas de forma directa. Por último, 
         se creó un usuario a modo de administrador (root-like) de la base de datos con todos 
         los privilegios y roles por departamento.\\
+
+        Usar el comodín \texttt{'\%'} como hostname al momento de crear usuarios puede 
+        verse como un riesgo a la seguridad de la base de datos pero es la forma más 
+        práctica para añadir nuevos usuarios en una instancia de MariaDB que se ejecutará de 
+        forma aislada en un ambiente de contenedores de Docker. Con aislada nos referimos 
+        a que pertenece a una red privada de Docker que no admite tráfico externo desde otras 
+        redes o de internet, es decir, únicamente se comunica con los demás servicios 
+        o contenedores que pertenecen a la misma red, esto permite que exista una comunicación 
+        más segura y difícil de ser comprometida. \\ 
 
         Con el fin de añadir una capa de seguridad sobre las vistas y procedimientos almacenados, 
         se definen roles específicos para ejecutar las instrucciones SQL en sus definiciones. Esto 

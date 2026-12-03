@@ -5,69 +5,69 @@
 --------------------
 
 -- Usuario especial con privilegios root
-CREATE OR REPLACE USER 'admin_clo'@'localhost' IDENTIFIED BY 'admin_clo';
-    GRANT ALL PRIVILEGES ON LineaEnsamblaje.* TO 'admin_clo'@'localhost' WITH GRANT OPTION;
+CREATE OR REPLACE USER 'admin_clo'@'%' IDENTIFIED BY 'admin_clo';
+    GRANT ALL PRIVILEGES ON LineaEnsamblaje.* TO 'admin_clo'@'%' WITH GRANT OPTION;
 
 -- Role y usuarios asociados al área de ventas
 CREATE OR REPLACE ROLE role_ventas;
-    GRANT 'role_ventas' TO 'admin_clo'@'localhost';
+    GRANT 'role_ventas' TO 'admin_clo'@'%';
     
-    CREATE USER 'gerente_ventas'@'localhost' IDENTIFIED BY 'ventas';
-    GRANT 'role_ventas' TO 'gerente_ventas'@'localhost';
-    GRANT SELECT ON Ordenes TO 'gerente_ventas'@'localhost';
-    GRANT SELECT ON OrdenesProductos TO 'gerente_ventas'@'localhost';
-    SET DEFAULT ROLE 'role_ventas' FOR 'gerente_ventas'@'localhost';
+    CREATE USER 'gerente_ventas'@'%' IDENTIFIED BY 'ventas';
+    GRANT 'role_ventas' TO 'gerente_ventas'@'%';
+    GRANT SELECT ON Ordenes TO 'gerente_ventas'@'%';
+    GRANT SELECT ON OrdenesProductos TO 'gerente_ventas'@'%';
+    SET DEFAULT ROLE 'role_ventas' FOR 'gerente_ventas'@'%';
 
-    CREATE USER 'empleado_ventas'@'localhost' IDENTIFIED BY 'ventas';
-    GRANT 'role_ventas' TO 'empleado_ventas'@'localhost';
-    SET DEFAULT ROLE 'role_ventas' FOR 'empleado_ventas'@'localhost';
+    CREATE USER 'empleado_ventas'@'%' IDENTIFIED BY 'ventas';
+    GRANT 'role_ventas' TO 'empleado_ventas'@'%';
+    SET DEFAULT ROLE 'role_ventas' FOR 'empleado_ventas'@'%';
 
 -- Role y usuarios asociados al área de almacén
 CREATE OR REPLACE ROLE role_almacen;
-    GRANT 'role_almacen' TO 'admin_clo'@'localhost';
+    GRANT 'role_almacen' TO 'admin_clo'@'%';
 
-    CREATE USER 'gerente_almacen'@'localhost' IDENTIFIED BY 'almacen';
-    GRANT 'role_almacen' TO 'gerente_almacen'@'localhost';
-    GRANT SELECT ON MateriasPrimas TO 'gerente_almacen'@'localhost';
-    GRANT SELECT ON Productos TO 'gerente_almacen'@'localhost';
-    GRANT SELECT ON Proveedores TO 'gerente_almacen'@'localhost';
-    GRANT SELECT ON Requerimientos TO 'gerente_almacen'@'localhost';
-    SET DEFAULT ROLE 'role_almacen' FOR 'gerente_almacen'@'localhost';
+    CREATE USER 'gerente_almacen'@'%' IDENTIFIED BY 'almacen';
+    GRANT 'role_almacen' TO 'gerente_almacen'@'%';
+    GRANT SELECT ON MateriasPrimas TO 'gerente_almacen'@'%';
+    GRANT SELECT ON Productos TO 'gerente_almacen'@'%';
+    GRANT SELECT ON Proveedores TO 'gerente_almacen'@'%';
+    GRANT SELECT ON Requerimientos TO 'gerente_almacen'@'%';
+    SET DEFAULT ROLE 'role_almacen' FOR 'gerente_almacen'@'%';
 
-    CREATE USER 'empleado_almacen'@'localhost' IDENTIFIED BY 'almacen';
-    GRANT 'role_almacen' TO 'empleado_almacen'@'localhost';
-    SET DEFAULT ROLE 'role_almacen' FOR 'empleado_almacen'@'localhost';
+    CREATE USER 'empleado_almacen'@'%' IDENTIFIED BY 'almacen';
+    GRANT 'role_almacen' TO 'empleado_almacen'@'%';
+    SET DEFAULT ROLE 'role_almacen' FOR 'empleado_almacen'@'%';
 
 -- Role y usuarios asociados al área de producción 
 CREATE OR REPLACE ROLE role_produccion;
-    GRANT 'role_produccion' TO 'admin_clo'@'localhost';
+    GRANT 'role_produccion' TO 'admin_clo'@'%';
 
-    CREATE USER 'gerente_produccion'@'localhost' IDENTIFIED BY 'produccion';
-    GRANT 'role_produccion' TO 'gerente_produccion'@'localhost';
-    GRANT SELECT ON Productos TO 'gerente_produccion'@'localhost';
-    GRANT SELECT ON OrdenesProductos TO 'gerente_produccion'@'localhost';
-    GRANT SELECT ON EtapasProduccion TO 'gerente_produccion'@'localhost';
-    GRANT SELECT ON EstacionesTrabajo TO 'gerente_produccion'@'localhost';
-    SET DEFAULT ROLE 'role_produccion' FOR 'gerente_produccion'@'localhost';
+    CREATE USER 'gerente_produccion'@'%' IDENTIFIED BY 'produccion';
+    GRANT 'role_produccion' TO 'gerente_produccion'@'%';
+    GRANT SELECT ON Productos TO 'gerente_produccion'@'%';
+    GRANT SELECT ON OrdenesProductos TO 'gerente_produccion'@'%';
+    GRANT SELECT ON EtapasProduccion TO 'gerente_produccion'@'%';
+    GRANT SELECT ON EstacionesTrabajo TO 'gerente_produccion'@'%';
+    SET DEFAULT ROLE 'role_produccion' FOR 'gerente_produccion'@'%';
 
-    CREATE USER 'empleado_produccion'@'localhost' IDENTIFIED BY 'produccion';
-    GRANT 'role_produccion' TO 'empleado_produccion'@'localhost';
-    SET DEFAULT ROLE 'role_produccion' FOR 'empleado_produccion'@'localhost';
+    CREATE USER 'empleado_produccion'@'%' IDENTIFIED BY 'produccion';
+    GRANT 'role_produccion' TO 'empleado_produccion'@'%';
+    SET DEFAULT ROLE 'role_produccion' FOR 'empleado_produccion'@'%';
 
 -- Role y usuarios asociados al área de mantenimiento 
 CREATE OR REPLACE ROLE role_mantenimiento;
-    GRANT 'role_mantenimiento' TO 'admin_clo'@'localhost';
+    GRANT 'role_mantenimiento' TO 'admin_clo'@'%';
 
-    CREATE USER 'gerente_mantenimiento'@'localhost' IDENTIFIED BY 'mantenimiento';
-    GRANT 'role_mantenimiento' TO 'gerente_mantenimiento'@'localhost';
-    GRANT SELECT ON EstacionesTrabajo TO 'gerente_produccion'@'localhost';
-    GRANT SELECT ON EtapasProduccion TO 'gerente_produccion'@'localhost';
-    GRANT SELECT ON HistorialMantenimientoEstacionesTrabajo TO 'gerente_produccion'@'localhost';
-    SET DEFAULT ROLE 'role_mantenimiento' FOR 'gerente_mantenimiento'@'localhost';
+    CREATE USER 'gerente_mantenimiento'@'%' IDENTIFIED BY 'mantenimiento';
+    GRANT 'role_mantenimiento' TO 'gerente_mantenimiento'@'%';
+    GRANT SELECT ON EstacionesTrabajo TO 'gerente_produccion'@'%';
+    GRANT SELECT ON EtapasProduccion TO 'gerente_produccion'@'%';
+    GRANT SELECT ON HistorialMantenimientoEstacionesTrabajo TO 'gerente_produccion'@'%';
+    SET DEFAULT ROLE 'role_mantenimiento' FOR 'gerente_mantenimiento'@'%';
 
-    CREATE USER 'empleado_mantenimiento'@'localhost' IDENTIFIED BY 'mantenimiento';
-    GRANT 'role_mantenimiento' TO 'empleado_mantenimiento'@'localhost';
-    SET DEFAULT ROLE 'role_mantenimiento' FOR 'empleado_mantenimiento'@'localhost';
+    CREATE USER 'empleado_mantenimiento'@'%' IDENTIFIED BY 'mantenimiento';
+    GRANT 'role_mantenimiento' TO 'empleado_mantenimiento'@'%';
+    SET DEFAULT ROLE 'role_mantenimiento' FOR 'empleado_mantenimiento'@'%';
 
 
 -- Roles asociados a procedimientos almacenados y funciones
