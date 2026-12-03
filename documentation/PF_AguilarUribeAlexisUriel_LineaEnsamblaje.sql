@@ -106,106 +106,106 @@ CREATE TABLE IF NOT EXISTS OrdenesProductos (
 --------------------
 
 INSERT INTO Proveedores (id_proveedor, nombre, categorias) VALUES 
-	(185673, 'Pueblo Mercado', 'electrónica,hardware,textiles,aislante'),
-	(780227, 'Garbina Abeyta', 'electrónica,textiles,plástico,hardware'),
-	(923974, 'Allyce Gracia', 'metal,plástico,textiles,aislante'),
-	(924564, 'Ruben Rascón', 'textiles,hardware,electrónica,plástico'),
-	(483150, 'Dina Kanzaki', 'aislante,metal,textiles,plástico'),
-	(612718, 'Severo Botello', 'hardware,plástico,textiles,aislante'),
-	(869462, 'Mannie Limón', 'textiles,hardware,aislante,plástico'),
-	(100754, 'Carmita Ureña', 'aislante,textiles,hardware,plástico'),
-	(618599, 'Elvira Montaño', 'metal,textiles,plástico,hardware'),
-	(198626, 'Benigna Sánchez', 'textiles,aislante,plástico,hardware'),
-	(943302, 'Bibiana Echevarría', 'metal,textiles,aislante,electrónica'),
-	(886036, 'Amalure Robles', 'plástico,metal,hardware,textiles'),
-	(354194, 'Dolce Muñoz', 'textiles,electrónica,aislante,plástico'),
-	(340702, 'Julian Ocampo', 'textiles,plástico,electrónica,aislante'),
-	(867162, 'Rufo Esquivel', 'textiles,aislante,electrónica,plástico'),
-	(615984, 'Engracia Paz', 'plástico,electrónica,metal,textiles'),
-	(525628, 'Quique Barraza', 'aislante,textiles,hardware,plástico'),
-	(616123, 'Juan Quinta', 'textiles,aislante,electrónica,hardware'),
-	(403978, 'Estevon Raya', 'plástico,aislante,electrónica,metal'),
-	(948905, 'Eneas Carrero', 'plástico,aislante,textiles,electrónica'),
-	(799144, 'Victoro Ponce', 'aislante,electrónica,metal,hardware'),
-	(733497, 'Belle Vélez', 'metal,aislante,textiles,hardware'),
-	(193364, 'Hermosa Tórrez', 'hardware,metal,textiles,aislante'),
-	(914420, 'Teo Valentín', 'hardware,aislante,textiles,metal'),
-	(192178, 'Xalvador Kanzaki', 'aislante,electrónica,hardware,plástico'),
-	(740846, 'Aldonza Rivas', 'electrónica,aislante,textiles,metal'),
-	(261206, 'Damario Tamez', 'hardware,electrónica,textiles,plástico'),
-	(617885, 'Roldan Toledo', 'electrónica,plástico,hardware,metal'),
-	(434763, 'Estephanie Ibarra', 'aislante,textiles,electrónica,hardware'),
-	(474658, 'Mano Macías', 'electrónica,textiles,hardware,metal'),
-	(450799, 'Dreena Puga', 'electrónica,textiles,aislante,metal'),
-	(722727, 'Ema Yami', 'aislante,plástico,textiles,metal'),
-	(542996, 'Teyo Hernández', 'hardware,textiles,electrónica,aislante'),
-	(714623, 'Abund Tamayo', 'metal,hardware,textiles,plástico'),
-	(497296, 'Clementina Lemus', 'textiles,metal,electrónica,plástico'),
-	(393791, 'Silverio Navarrete', 'hardware,textiles,aislante,electrónica'),
-	(367594, 'Cesaro Leyva', 'plástico,hardware,metal,aislante'),
-	(698997, 'Eli Quiñones', 'electrónica,metal,textiles,plástico'),
-	(739969, 'Ramirez Adame', 'electrónica,metal,textiles,plástico'),
-	(599411, 'Celesta Pérez', 'hardware,metal,aislante,textiles'),
-	(376356, 'Tauro Paredes', 'plástico,textiles,aislante,metal'),
-	(811436, 'Dalila Sisneros', 'hardware,metal,electrónica,plástico'),
-	(300610, 'Bryssa Jimínez', 'electrónica,hardware,plástico,aislante'),
-	(763380, 'Alegria Centeno', 'textiles,electrónica,plástico,hardware'),
-	(549861, 'Hernandez Montemayor', 'electrónica,hardware,aislante,metal'),
-	(971469, 'Coleta Escamilla', 'hardware,metal,electrónica,textiles'),
-	(241384, 'Criston Holguín', 'textiles,aislante,metal,hardware'),
-	(633413, 'Chrisanne Banda', 'metal,electrónica,aislante,plástico'),
-	(514527, 'Armanda Arce', 'hardware,metal,aislante,plástico'),
-	(627197, 'Pirro Rael', 'metal,plástico,textiles,hardware'),
-	(513560, 'Teyo Archuleta', 'hardware,metal,plástico,electrónica'),
-	(773792, 'Renaldo Pacheco', 'hardware,aislante,electrónica,plástico'),
-	(311271, 'Sebastiano Krauel natera', 'metal,plástico,electrónica,textiles'),
-	(556544, 'Xalbador Dueñas', 'textiles,metal,hardware,electrónica'),
-	(531563, 'Evita Montez', 'aislante,hardware,electrónica,plástico'),
-	(168861, 'Cesara Karan', 'textiles,electrónica,metal,hardware'),
-	(870968, 'Pirro Rosario', 'metal,hardware,textiles,electrónica'),
-	(992201, 'Mauricio Barragán', 'electrónica,aislante,plástico,metal'),
-	(313886, 'Adella Nevárez', 'hardware,electrónica,textiles,metal'),
-	(697298, 'Teyo Prado', 'aislante,metal,plástico,textiles'),
-	(771840, 'Gustavo Vergara', 'plástico,electrónica,aislante,hardware'),
-	(828965, 'Ginebra Lucero', 'electrónica,aislante,hardware,metal'),
-	(468069, 'Anunciacion Anguiano', 'electrónica,textiles,hardware,aislante'),
-	(738587, 'Jovian Salas', 'plástico,metal,hardware,textiles'),
-	(569432, 'Romano Dávila', 'plástico,metal,electrónica,hardware'),
-	(109739, 'Mauro Alva', 'metal,plástico,aislante,hardware'),
-	(785615, 'Camila Villegas', 'metal,aislante,hardware,electrónica'),
-	(174536, 'Evarado Xana', 'metal,textiles,aislante,electrónica'),
-	(214274, 'Placido Guajardo', 'textiles,electrónica,aislante,plástico'),
-	(551951, 'Filipa Mateo', 'metal,textiles,aislante,hardware'),
-	(599217, 'Victor Jiménez', 'hardware,electrónica,aislante,textiles'),
-	(162962, 'Galeno Rolón', 'aislante,textiles,metal,plástico'),
-	(331392, 'Montae Granados', 'hardware,aislante,metal,plástico'),
-	(918133, 'Abel Gastélum', 'aislante,hardware,electrónica,textiles'),
-	(616821, 'Aurkena Heredia', 'electrónica,hardware,textiles,metal'),
-	(743103, 'Miguel Marrero', 'metal,hardware,electrónica,aislante'),
-	(755299, 'Reynardo Otero', 'aislante,electrónica,metal,plástico'),
-	(723141, 'Everardo Zamudio', 'aislante,metal,plástico,hardware'),
-	(967015, 'Fonda Otero', 'plástico,hardware,electrónica,metal'),
-	(218411, 'Cirilo Tórrez', 'metal,hardware,electrónica,plástico'),
-	(307159, 'Franco Jaimes', 'aislante,textiles,electrónica,hardware'),
-	(828178, 'Palben Paredes', 'textiles,plástico,aislante,electrónica'),
-	(227623, 'Heloise Vigil', 'aislante,metal,textiles,electrónica'),
-	(629473, 'Marcos Flores', 'electrónica,metal,aislante,textiles'),
-	(313332, 'Garbina Armijo', 'metal,aislante,textiles,plástico'),
-	(986404, 'Tohias Benavides', 'metal,hardware,electrónica,aislante'),
-	(583731, 'Brissa Alcaraz', 'hardware,plástico,metal,textiles'),
-	(750147, 'Chavelle Zarate', 'metal,plástico,aislante,textiles'),
-	(887748, 'Xavier Kranz sans', 'plástico,metal,aislante,textiles'),
-	(812180, 'Orland Rivera', 'plástico,aislante,hardware,electrónica'),
-	(808211, 'Teodoro Gaona', 'plástico,electrónica,hardware,metal'),
-	(949760, 'Nicanor Fajardo', 'metal,hardware,aislante,plástico'),
-	(561036, 'Marcos Suárez', 'textiles,plástico,hardware,metal'),
-	(362660, 'Alfreda Flórez', 'metal,textiles,electrónica,aislante'),
-	(766886, 'Dina Escamilla', 'plástico,electrónica,hardware,metal'),
-	(590140, 'Alfredo Véliz', 'hardware,aislante,textiles,electrónica'),
-	(922695, 'Toli Ayala', 'hardware,aislante,textiles,electrónica'),
-	(718904, 'Rico Zayas', 'metal,electrónica,hardware,textiles'),
-	(630451, 'Diega Rocha', 'plástico,textiles,aislante,electrónica'),
-	(983826, 'Adoracion Araña', 'plástico,textiles,hardware,aislante');
+	(185673, 'Pueblo Mercado', 'textiles,metal,aislante,hardware'),
+	(780227, 'Garbina Abeyta', 'textiles,aislante,electrónica,metal'),
+	(923974, 'Allyce Gracia', 'plástico,electrónica,aislante,hardware'),
+	(924564, 'Ruben Rascón', 'aislante,metal,textiles,electrónica'),
+	(483150, 'Dina Kanzaki', 'hardware,plástico,aislante,electrónica'),
+	(612718, 'Severo Botello', 'metal,electrónica,aislante,hardware'),
+	(869462, 'Mannie Limón', 'aislante,metal,hardware,electrónica'),
+	(100754, 'Carmita Ureña', 'hardware,aislante,metal,electrónica'),
+	(618599, 'Elvira Montaño', 'plástico,aislante,electrónica,metal'),
+	(198626, 'Benigna Sánchez', 'aislante,hardware,electrónica,metal'),
+	(943302, 'Bibiana Echevarría', 'plástico,aislante,hardware,textiles'),
+	(886036, 'Amalure Robles', 'electrónica,plástico,metal,aislante'),
+	(354194, 'Dolce Muñoz', 'aislante,textiles,hardware,electrónica'),
+	(340702, 'Julian Ocampo', 'aislante,electrónica,textiles,hardware'),
+	(867162, 'Rufo Esquivel', 'aislante,hardware,textiles,electrónica'),
+	(615984, 'Engracia Paz', 'electrónica,textiles,plástico,aislante'),
+	(525628, 'Quique Barraza', 'hardware,aislante,metal,electrónica'),
+	(616123, 'Juan Quinta', 'aislante,hardware,textiles,metal'),
+	(403978, 'Estevon Raya', 'electrónica,hardware,textiles,plástico'),
+	(948905, 'Eneas Carrero', 'electrónica,hardware,aislante,textiles'),
+	(799144, 'Victoro Ponce', 'hardware,textiles,plástico,metal'),
+	(733497, 'Belle Vélez', 'plástico,hardware,aislante,metal'),
+	(193364, 'Hermosa Tórrez', 'metal,plástico,aislante,hardware'),
+	(914420, 'Teo Valentín', 'metal,hardware,aislante,plástico'),
+	(192178, 'Xalvador Kanzaki', 'hardware,textiles,metal,electrónica'),
+	(740846, 'Aldonza Rivas', 'textiles,hardware,aislante,plástico'),
+	(261206, 'Damario Tamez', 'metal,textiles,aislante,electrónica'),
+	(617885, 'Roldan Toledo', 'textiles,electrónica,metal,plástico'),
+	(434763, 'Estephanie Ibarra', 'hardware,aislante,textiles,metal'),
+	(474658, 'Mano Macías', 'textiles,aislante,metal,plástico'),
+	(450799, 'Dreena Puga', 'textiles,aislante,hardware,plástico'),
+	(722727, 'Ema Yami', 'hardware,electrónica,aislante,plástico'),
+	(542996, 'Teyo Hernández', 'metal,aislante,textiles,hardware'),
+	(714623, 'Abund Tamayo', 'plástico,metal,aislante,electrónica'),
+	(497296, 'Clementina Lemus', 'aislante,plástico,textiles,electrónica'),
+	(393791, 'Silverio Navarrete', 'metal,aislante,hardware,textiles'),
+	(367594, 'Cesaro Leyva', 'electrónica,metal,plástico,hardware'),
+	(698997, 'Eli Quiñones', 'textiles,plástico,aislante,electrónica'),
+	(739969, 'Ramirez Adame', 'textiles,plástico,aislante,electrónica'),
+	(599411, 'Celesta Pérez', 'metal,plástico,hardware,aislante'),
+	(376356, 'Tauro Paredes', 'electrónica,aislante,hardware,plástico'),
+	(811436, 'Dalila Sisneros', 'metal,plástico,textiles,electrónica'),
+	(300610, 'Bryssa Jimínez', 'textiles,metal,electrónica,hardware'),
+	(763380, 'Alegria Centeno', 'aislante,textiles,electrónica,metal'),
+	(549861, 'Hernandez Montemayor', 'textiles,metal,hardware,plástico'),
+	(971469, 'Coleta Escamilla', 'metal,plástico,textiles,aislante'),
+	(241384, 'Criston Holguín', 'aislante,hardware,plástico,metal'),
+	(633413, 'Chrisanne Banda', 'plástico,textiles,hardware,electrónica'),
+	(514527, 'Armanda Arce', 'metal,plástico,hardware,electrónica'),
+	(627197, 'Pirro Rael', 'plástico,electrónica,aislante,metal'),
+	(513560, 'Teyo Archuleta', 'metal,plástico,electrónica,textiles'),
+	(773792, 'Renaldo Pacheco', 'metal,hardware,textiles,electrónica'),
+	(311271, 'Sebastiano Krauel natera', 'plástico,electrónica,textiles,aislante'),
+	(556544, 'Xalbador Dueñas', 'aislante,plástico,metal,textiles'),
+	(531563, 'Evita Montez', 'hardware,metal,textiles,electrónica'),
+	(168861, 'Cesara Karan', 'aislante,textiles,plástico,metal'),
+	(870968, 'Pirro Rosario', 'plástico,metal,aislante,textiles'),
+	(992201, 'Mauricio Barragán', 'textiles,hardware,electrónica,plástico'),
+	(313886, 'Adella Nevárez', 'metal,textiles,aislante,plástico'),
+	(697298, 'Teyo Prado', 'hardware,plástico,electrónica,aislante'),
+	(771840, 'Gustavo Vergara', 'electrónica,textiles,hardware,metal'),
+	(828965, 'Ginebra Lucero', 'textiles,hardware,metal,plástico'),
+	(468069, 'Anunciacion Anguiano', 'textiles,aislante,metal,hardware'),
+	(738587, 'Jovian Salas', 'electrónica,plástico,metal,aislante'),
+	(569432, 'Romano Dávila', 'electrónica,plástico,textiles,metal'),
+	(109739, 'Mauro Alva', 'plástico,electrónica,hardware,metal'),
+	(785615, 'Camila Villegas', 'plástico,hardware,metal,textiles'),
+	(174536, 'Evarado Xana', 'plástico,aislante,hardware,textiles'),
+	(214274, 'Placido Guajardo', 'aislante,textiles,hardware,electrónica'),
+	(551951, 'Filipa Mateo', 'plástico,aislante,hardware,metal'),
+	(599217, 'Victor Jiménez', 'metal,textiles,hardware,aislante'),
+	(162962, 'Galeno Rolón', 'hardware,aislante,plástico,electrónica'),
+	(331392, 'Montae Granados', 'metal,hardware,plástico,electrónica'),
+	(918133, 'Abel Gastélum', 'hardware,metal,textiles,aislante'),
+	(616821, 'Aurkena Heredia', 'textiles,metal,aislante,plástico'),
+	(743103, 'Miguel Marrero', 'plástico,metal,textiles,hardware'),
+	(755299, 'Reynardo Otero', 'hardware,textiles,plástico,electrónica'),
+	(723141, 'Everardo Zamudio', 'hardware,plástico,electrónica,metal'),
+	(967015, 'Fonda Otero', 'electrónica,metal,textiles,plástico'),
+	(218411, 'Cirilo Tórrez', 'plástico,metal,textiles,electrónica'),
+	(307159, 'Franco Jaimes', 'hardware,aislante,textiles,metal'),
+	(828178, 'Palben Paredes', 'aislante,electrónica,hardware,textiles'),
+	(227623, 'Heloise Vigil', 'hardware,plástico,aislante,textiles'),
+	(629473, 'Marcos Flores', 'textiles,plástico,hardware,aislante'),
+	(313332, 'Garbina Armijo', 'plástico,hardware,aislante,electrónica'),
+	(986404, 'Tohias Benavides', 'plástico,metal,textiles,hardware'),
+	(583731, 'Brissa Alcaraz', 'metal,electrónica,plástico,aislante'),
+	(750147, 'Chavelle Zarate', 'plástico,electrónica,hardware,aislante'),
+	(887748, 'Xavier Kranz sans', 'electrónica,plástico,hardware,aislante'),
+	(812180, 'Orland Rivera', 'electrónica,hardware,metal,textiles'),
+	(808211, 'Teodoro Gaona', 'electrónica,textiles,metal,plástico'),
+	(949760, 'Nicanor Fajardo', 'plástico,metal,hardware,electrónica'),
+	(561036, 'Marcos Suárez', 'aislante,electrónica,metal,plástico'),
+	(362660, 'Alfreda Flórez', 'plástico,aislante,textiles,hardware'),
+	(766886, 'Dina Escamilla', 'electrónica,textiles,metal,plástico'),
+	(590140, 'Alfredo Véliz', 'metal,hardware,aislante,textiles'),
+	(922695, 'Toli Ayala', 'metal,hardware,aislante,textiles'),
+	(718904, 'Rico Zayas', 'plástico,textiles,metal,aislante'),
+	(630451, 'Diega Rocha', 'electrónica,aislante,hardware,textiles'),
+	(983826, 'Adoracion Araña', 'electrónica,aislante,metal,hardware');
 
 INSERT INTO MateriasPrimas (id_materia_prima, id_proveedor, nombre, cantidad) VALUES 
 	(185673, 943302, 'Policarbonato', 665),
@@ -1946,71 +1946,72 @@ CREATE OR REPLACE INDEX idx_ordenes_estado ON Ordenes (estado);
 --------------------
 
 -- Usuario especial con privilegios root
-CREATE OR REPLACE USER 'admin_clo'@'localhost' IDENTIFIED BY 'admin_clo';
-    GRANT ALL PRIVILEGES ON LineaEnsamblaje.* TO 'admin_clo'@'localhost' WITH GRANT OPTION;
+CREATE OR REPLACE USER 'admin_clo'@'%' IDENTIFIED BY 'admin_clo';
+    GRANT ALL PRIVILEGES ON LineaEnsamblaje.* TO 'admin_clo'@'%' WITH GRANT OPTION;
 
 -- Role y usuarios asociados al área de ventas
 CREATE OR REPLACE ROLE role_ventas;
-    GRANT 'role_ventas' TO 'admin_clo'@'localhost';
+    GRANT 'role_ventas' TO 'admin_clo'@'%';
     
-    CREATE USER 'gerente_ventas'@'localhost' IDENTIFIED BY 'ventas';
-    GRANT 'role_ventas' TO 'gerente_ventas'@'localhost';
-    GRANT SELECT ON Ordenes TO 'gerente_ventas'@'localhost';
-    GRANT SELECT ON OrdenesProductos TO 'gerente_ventas'@'localhost';
-    SET DEFAULT ROLE 'role_ventas' FOR 'gerente_ventas'@'localhost';
+    CREATE USER 'gerente_ventas'@'%' IDENTIFIED BY 'ventas';
+    GRANT 'role_ventas' TO 'gerente_ventas'@'%';
+    GRANT SELECT ON Ordenes TO 'gerente_ventas'@'%';
+    GRANT SELECT ON OrdenesProductos TO 'gerente_ventas'@'%';
+    SET DEFAULT ROLE 'role_ventas' FOR 'gerente_ventas'@'%';
 
-    CREATE USER 'empleado_ventas'@'localhost' IDENTIFIED BY 'ventas';
-    GRANT 'role_ventas' TO 'empleado_ventas'@'localhost';
-    SET DEFAULT ROLE 'role_ventas' FOR 'empleado_ventas'@'localhost';
+    CREATE USER 'empleado_ventas'@'%' IDENTIFIED BY 'ventas';
+    GRANT 'role_ventas' TO 'empleado_ventas'@'%';
+    SET DEFAULT ROLE 'role_ventas' FOR 'empleado_ventas'@'%';
 
 -- Role y usuarios asociados al área de almacén
 CREATE OR REPLACE ROLE role_almacen;
-    GRANT 'role_almacen' TO 'admin_clo'@'localhost';
+    GRANT 'role_almacen' TO 'admin_clo'@'%';
 
-    CREATE USER 'gerente_almacen'@'localhost' IDENTIFIED BY 'almacen';
-    GRANT 'role_almacen' TO 'gerente_almacen'@'localhost';
-    GRANT SELECT ON MateriasPrimas TO 'gerente_almacen'@'localhost';
-    GRANT SELECT ON Productos TO 'gerente_almacen'@'localhost';
-    GRANT SELECT ON Proveedores TO 'gerente_almacen'@'localhost';
-    GRANT SELECT ON Requerimientos TO 'gerente_almacen'@'localhost';
-    SET DEFAULT ROLE 'role_almacen' FOR 'gerente_almacen'@'localhost';
+    CREATE USER 'gerente_almacen'@'%' IDENTIFIED BY 'almacen';
+    GRANT 'role_almacen' TO 'gerente_almacen'@'%';
+    GRANT SELECT ON MateriasPrimas TO 'gerente_almacen'@'%';
+    GRANT SELECT ON Productos TO 'gerente_almacen'@'%';
+    GRANT SELECT ON Proveedores TO 'gerente_almacen'@'%';
+    GRANT SELECT ON Requerimientos TO 'gerente_almacen'@'%';
+    SET DEFAULT ROLE 'role_almacen' FOR 'gerente_almacen'@'%';
 
-    CREATE USER 'empleado_almacen'@'localhost' IDENTIFIED BY 'almacen';
-    GRANT 'role_almacen' TO 'empleado_almacen'@'localhost';
-    SET DEFAULT ROLE 'role_almacen' FOR 'empleado_almacen'@'localhost';
+    CREATE USER 'empleado_almacen'@'%' IDENTIFIED BY 'almacen';
+    GRANT 'role_almacen' TO 'empleado_almacen'@'%';
+    SET DEFAULT ROLE 'role_almacen' FOR 'empleado_almacen'@'%';
 
 -- Role y usuarios asociados al área de producción 
 CREATE OR REPLACE ROLE role_produccion;
-    GRANT 'role_produccion' TO 'admin_clo'@'localhost';
+    GRANT 'role_produccion' TO 'admin_clo'@'%';
 
-    CREATE USER 'gerente_produccion'@'localhost' IDENTIFIED BY 'produccion';
-    GRANT 'role_produccion' TO 'gerente_produccion'@'localhost';
-    GRANT SELECT ON Productos TO 'gerente_produccion'@'localhost';
-    GRANT SELECT ON OrdenesProductos TO 'gerente_produccion'@'localhost';
-    GRANT SELECT ON EtapasProduccion TO 'gerente_produccion'@'localhost';
-    GRANT SELECT ON EstacionesTrabajo TO 'gerente_produccion'@'localhost';
-    SET DEFAULT ROLE 'role_produccion' FOR 'gerente_produccion'@'localhost';
+    CREATE USER 'gerente_produccion'@'%' IDENTIFIED BY 'produccion';
+    GRANT 'role_produccion' TO 'gerente_produccion'@'%';
+    GRANT SELECT ON Productos TO 'gerente_produccion'@'%';
+    GRANT SELECT ON OrdenesProductos TO 'gerente_produccion'@'%';
+    GRANT SELECT ON EtapasProduccion TO 'gerente_produccion'@'%';
+    GRANT SELECT ON EstacionesTrabajo TO 'gerente_produccion'@'%';
+    SET DEFAULT ROLE 'role_produccion' FOR 'gerente_produccion'@'%';
 
-    CREATE USER 'empleado_produccion'@'localhost' IDENTIFIED BY 'produccion';
-    GRANT 'role_produccion' TO 'empleado_produccion'@'localhost';
-    SET DEFAULT ROLE 'role_produccion' FOR 'empleado_produccion'@'localhost';
+    CREATE USER 'empleado_produccion'@'%' IDENTIFIED BY 'produccion';
+    GRANT 'role_produccion' TO 'empleado_produccion'@'%';
+    SET DEFAULT ROLE 'role_produccion' FOR 'empleado_produccion'@'%';
 
 -- Role y usuarios asociados al área de mantenimiento 
 CREATE OR REPLACE ROLE role_mantenimiento;
-    GRANT 'role_mantenimiento' TO 'admin_clo'@'localhost';
+    GRANT 'role_mantenimiento' TO 'admin_clo'@'%';
 
-    CREATE USER 'gerente_mantenimiento'@'localhost' IDENTIFIED BY 'mantenimiento';
-    GRANT 'role_mantenimiento' TO 'gerente_mantenimiento'@'localhost';
-    GRANT SELECT ON EstacionesTrabajo TO 'gerente_produccion'@'localhost';
-    GRANT SELECT ON EtapasProduccion TO 'gerente_produccion'@'localhost';
-    SET DEFAULT ROLE 'role_mantenimiento' FOR 'gerente_mantenimiento'@'localhost';
+    CREATE USER 'gerente_mantenimiento'@'%' IDENTIFIED BY 'mantenimiento';
+    GRANT 'role_mantenimiento' TO 'gerente_mantenimiento'@'%';
+    GRANT SELECT ON EstacionesTrabajo TO 'gerente_produccion'@'%';
+    GRANT SELECT ON EtapasProduccion TO 'gerente_produccion'@'%';
+    GRANT SELECT ON HistorialMantenimientoEstacionesTrabajo TO 'gerente_produccion'@'%';
+    SET DEFAULT ROLE 'role_mantenimiento' FOR 'gerente_mantenimiento'@'%';
 
-    CREATE USER 'empleado_mantenimiento'@'localhost' IDENTIFIED BY 'mantenimiento';
-    GRANT 'role_mantenimiento' TO 'empleado_mantenimiento'@'localhost';
-    SET DEFAULT ROLE 'role_mantenimiento' FOR 'empleado_mantenimiento'@'localhost';
+    CREATE USER 'empleado_mantenimiento'@'%' IDENTIFIED BY 'mantenimiento';
+    GRANT 'role_mantenimiento' TO 'empleado_mantenimiento'@'%';
+    SET DEFAULT ROLE 'role_mantenimiento' FOR 'empleado_mantenimiento'@'%';
 
 
--- Roles asociados a procedimientos y funciones almacenados
+-- Roles asociados a procedimientos almacenados y funciones
 CREATE OR REPLACE ROLE role_sp__crear_ordenes;
     GRANT INSERT ON Ordenes TO role_sp__crear_ordenes;
     GRANT INSERT ON OrdenesProductos TO role_sp__crear_ordenes;
@@ -2027,11 +2028,6 @@ CREATE OR REPLACE ROLE role_st__eliminar_orden;
     GRANT SELECT(id_orden) ON OrdenesProductos TO role_st__eliminar_orden;
     GRANT DELETE ON Ordenes TO role_st__eliminar_orden;
     GRANT DELETE ON OrdenesProductos TO role_st__eliminar_orden;
-
-CREATE OR REPLACE ROLE role_st__actualizar_orden;
-    GRANT SELECT(id_orden, estado) ON Ordenes TO role_st__actualizar_orden;
-    GRANT SELECT(id_orden, estado) ON OrdenesProductos TO role_st__actualizar_orden;
-    GRANT UPDATE(estado) ON Ordenes TO role_st__actualizar_orden;
 
 CREATE OR REPLACE ROLE role_sp__actualizar_productos_orden;
     GRANT SELECT(id_orden, id_producto, estado, cantidad_unidades) ON OrdenesProductos TO role_sp__actualizar_productos_orden;
@@ -2180,7 +2176,7 @@ VIEW view__productos_ensamblar_pendientes AS
     FROM 
         OrdenesProductos
         LEFT JOIN Productos USING(id_producto)
-    WHERE OrdenesProductos.estado = 'PENDIENTE' OR OrdenesProductos.estado = 'PROCESANDO'
+    WHERE OrdenesProductos.estado IN ('PENDIENTE', 'PROCESANDO')
     GROUP BY OrdenesProductos.id_producto
     HAVING 0 < `cantidad_pendiente`;
 GRANT SELECT ON view__productos_ensamblar_pendientes TO role_almacen;
@@ -2256,13 +2252,7 @@ GRANT SELECT ON  view__carga_trabajo_estacion TO role_mantenimiento;
 
 
 --------------------
--- ETAPA 06: Definición de funciones de la Base de Datos.
---  
---------------------
-
-
---------------------
--- ETAPA 07: Procedimiento almacenados de la Base de Datos.
+-- ETAPA 06: Procedimiento almacenados de la Base de Datos.
 --  Los procedimientos tienen el propósito de insertar datos de forma integra
 --  Adicional, se le proporciona los privilegios de ejecución a roles y usuarios específicos
 --------------------
@@ -2673,7 +2663,7 @@ GRANT EXECUTE ON PROCEDURE sp__ActualizarCondicionEstacionTrabajo TO role_manten
 
 
 --------------------
--- ETAPA 08: Definición de triggers de la Base de Datos.
+-- ETAPA 07: Definición de triggers de la Base de Datos.
 --  Triggers para realizar operaciones y registros secundarios según eventos en la base de datos
 --------------------
 
@@ -2748,370 +2738,395 @@ DELIMITER ;
 
 
 --------------------
--- ETAPA 09: Población de tablas de `Ordenes` y `OrdenesProductos`.
+-- ETAPA 08: Población de tablas de `Ordenes` y `OrdenesProductos`.
 --  Poblado de las tablas empleando el procedimiento almacenado `sp__CrearOrden`
 --  Los datos fueron escogidos de forma aleatoria usando `mimesis` y los datos previamente generados
 --  Se modifica el estado de algunas de las entradas en `OrdenesProductos` para ilustrar el funcionamiento de la base de datos
 --  El proceso completo en código se encuentra en la carpeta `./data` del proyecto
 --------------------
 
-SET @id_orden='01a22b10-2b60-7ceb-b86d-ab0b29a903f2'; CALL sp__CrearOrden('Pueblo Mercado', '2026-11-26', '[{"id_producto": 100754, "cantidad_unidades": 3}, {"id_producto": 340702, "cantidad_unidades": 16}, {"id_producto": 726072, "cantidad_unidades": 16}, {"id_producto": 922695, "cantidad_unidades": 10}, {"id_producto": 533991, "cantidad_unidades": 2}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7799-8395-8737d78ece40'; CALL sp__CrearOrden('Garbina Abeyta', '2026-08-24', '[{"id_producto": 739969, "cantidad_unidades": 3}, {"id_producto": 922695, "cantidad_unidades": 15}, {"id_producto": 162962, "cantidad_unidades": 17}, {"id_producto": 531563, "cantidad_unidades": 6}, {"id_producto": 828965, "cantidad_unidades": 10}]', @id_orden);
-SET @id_orden='01a22b10-2b60-770c-8909-ff16ffed0773'; CALL sp__CrearOrden('Allyce Gracia', '2026-08-04', '[{"id_producto": 184100, "cantidad_unidades": 17}, {"id_producto": 533991, "cantidad_unidades": 7}, {"id_producto": 922695, "cantidad_unidades": 14}, {"id_producto": 616123, "cantidad_unidades": 17}, {"id_producto": 610090, "cantidad_unidades": 15}]', @id_orden);
-SET @id_orden='01a22b10-2b60-777c-90d9-606f5add77a3'; CALL sp__CrearOrden('Ruben Rascón', '2026-04-24', '[{"id_producto": 149345, "cantidad_unidades": 3}, {"id_producto": 181850, "cantidad_unidades": 13}, {"id_producto": 100754, "cantidad_unidades": 10}, {"id_producto": 535407, "cantidad_unidades": 8}, {"id_producto": 603739, "cantidad_unidades": 18}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7753-8ac4-4f3fb0452283'; CALL sp__CrearOrden('Dina Kanzaki', '2026-07-29', '[{"id_producto": 808211, "cantidad_unidades": 19}, {"id_producto": 922695, "cantidad_unidades": 19}, {"id_producto": 583731, "cantidad_unidades": 8}, {"id_producto": 697399, "cantidad_unidades": 6}, {"id_producto": 609074, "cantidad_unidades": 12}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7f05-9109-1acdf47f03ac'; CALL sp__CrearOrden('Severo Botello', '2026-05-26', '[{"id_producto": 181850, "cantidad_unidades": 6}, {"id_producto": 743103, "cantidad_unidades": 19}, {"id_producto": 569432, "cantidad_unidades": 13}, {"id_producto": 733497, "cantidad_unidades": 16}, {"id_producto": 227623, "cantidad_unidades": 11}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7ccc-91a0-829a93c57747'; CALL sp__CrearOrden('Mannie Limón', '2026-02-20', '[{"id_producto": 722727, "cantidad_unidades": 11}, {"id_producto": 120276, "cantidad_unidades": 13}, {"id_producto": 603739, "cantidad_unidades": 9}, {"id_producto": 179398, "cantidad_unidades": 3}, {"id_producto": 967015, "cantidad_unidades": 17}]', @id_orden);
-SET @id_orden='01a22b10-2b60-706c-8e3d-5a12d843e11b'; CALL sp__CrearOrden('Carmita Ureña', '2026-08-11', '[{"id_producto": 617885, "cantidad_unidades": 18}, {"id_producto": 916827, "cantidad_unidades": 13}, {"id_producto": 743103, "cantidad_unidades": 8}, {"id_producto": 886036, "cantidad_unidades": 18}, {"id_producto": 174536, "cantidad_unidades": 10}]', @id_orden);
-SET @id_orden='01a22b10-2b60-765d-a39d-6b6bfa5d36c2'; CALL sp__CrearOrden('Elvira Montaño', '2026-06-29', '[{"id_producto": 616123, "cantidad_unidades": 19}, {"id_producto": 174536, "cantidad_unidades": 3}, {"id_producto": 340702, "cantidad_unidades": 9}, {"id_producto": 617885, "cantidad_unidades": 3}, {"id_producto": 743103, "cantidad_unidades": 16}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7cbc-8d04-c4e847f90e88'; CALL sp__CrearOrden('Benigna Sánchez', '2026-10-13', '[{"id_producto": 328507, "cantidad_unidades": 13}, {"id_producto": 497296, "cantidad_unidades": 17}, {"id_producto": 531563, "cantidad_unidades": 16}, {"id_producto": 313886, "cantidad_unidades": 5}, {"id_producto": 120276, "cantidad_unidades": 4}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7fb7-9a82-e5e5465ed975'; CALL sp__CrearOrden('Bibiana Echevarría', '2026-05-19', '[{"id_producto": 340702, "cantidad_unidades": 5}, {"id_producto": 241384, "cantidad_unidades": 10}, {"id_producto": 697399, "cantidad_unidades": 15}, {"id_producto": 181850, "cantidad_unidades": 14}, {"id_producto": 300610, "cantidad_unidades": 19}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7cba-9d4f-bc8f770bae8b'; CALL sp__CrearOrden('Amalure Robles', '2026-05-22', '[{"id_producto": 739969, "cantidad_unidades": 16}, {"id_producto": 340702, "cantidad_unidades": 6}, {"id_producto": 497296, "cantidad_unidades": 10}, {"id_producto": 162962, "cantidad_unidades": 12}, {"id_producto": 743103, "cantidad_unidades": 17}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7598-9e16-835e1ba236d6'; CALL sp__CrearOrden('Dolce Muñoz', '2026-11-14', '[{"id_producto": 179398, "cantidad_unidades": 16}, {"id_producto": 561036, "cantidad_unidades": 13}, {"id_producto": 184100, "cantidad_unidades": 3}, {"id_producto": 535407, "cantidad_unidades": 7}, {"id_producto": 922695, "cantidad_unidades": 13}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7226-ac93-0f4f8653f698'; CALL sp__CrearOrden('Julian Ocampo', '2026-09-13', '[{"id_producto": 603739, "cantidad_unidades": 15}, {"id_producto": 181850, "cantidad_unidades": 10}, {"id_producto": 924564, "cantidad_unidades": 19}, {"id_producto": 617885, "cantidad_unidades": 2}, {"id_producto": 241384, "cantidad_unidades": 18}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7220-b5c8-af6ebc28aaa5'; CALL sp__CrearOrden('Rufo Esquivel', '2026-11-07', '[{"id_producto": 924564, "cantidad_unidades": 5}, {"id_producto": 174536, "cantidad_unidades": 12}, {"id_producto": 313886, "cantidad_unidades": 10}, {"id_producto": 777155, "cantidad_unidades": 6}, {"id_producto": 603739, "cantidad_unidades": 5}]', @id_orden);
-SET @id_orden='01a22b10-2b60-772c-ae86-aa3f5b94cd03'; CALL sp__CrearOrden('Engracia Paz', '2026-07-03', '[{"id_producto": 931434, "cantidad_unidades": 8}, {"id_producto": 967015, "cantidad_unidades": 11}, {"id_producto": 300610, "cantidad_unidades": 16}, {"id_producto": 722727, "cantidad_unidades": 17}, {"id_producto": 916827, "cantidad_unidades": 17}]', @id_orden);
-SET @id_orden='01a22b10-2b60-70f0-8b4b-befdba3be561'; CALL sp__CrearOrden('Quique Barraza', '2026-10-21', '[{"id_producto": 777155, "cantidad_unidades": 13}, {"id_producto": 569432, "cantidad_unidades": 16}, {"id_producto": 174536, "cantidad_unidades": 6}, {"id_producto": 100754, "cantidad_unidades": 17}, {"id_producto": 181850, "cantidad_unidades": 12}]', @id_orden);
-SET @id_orden='01a22b10-2b60-77e2-b3ec-112758724478'; CALL sp__CrearOrden('Juan Quinta', '2026-10-31', '[{"id_producto": 149345, "cantidad_unidades": 9}, {"id_producto": 184778, "cantidad_unidades": 2}, {"id_producto": 561036, "cantidad_unidades": 9}, {"id_producto": 610090, "cantidad_unidades": 3}, {"id_producto": 340702, "cantidad_unidades": 7}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7ea6-bb75-70d498564da6'; CALL sp__CrearOrden('Estevon Raya', '2026-01-21', '[{"id_producto": 181850, "cantidad_unidades": 9}, {"id_producto": 533991, "cantidad_unidades": 10}, {"id_producto": 179398, "cantidad_unidades": 16}, {"id_producto": 561036, "cantidad_unidades": 3}, {"id_producto": 174536, "cantidad_unidades": 2}]', @id_orden);
-SET @id_orden='01a22b10-2b60-73a3-9405-5e6f21470b08'; CALL sp__CrearOrden('Eneas Carrero', '2026-02-14', '[{"id_producto": 278407, "cantidad_unidades": 19}, {"id_producto": 722070, "cantidad_unidades": 8}, {"id_producto": 120276, "cantidad_unidades": 3}, {"id_producto": 313886, "cantidad_unidades": 9}, {"id_producto": 650727, "cantidad_unidades": 19}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7824-95b5-da3a877be44f'; CALL sp__CrearOrden('Victoro Ponce', '2026-01-08', '[{"id_producto": 569432, "cantidad_unidades": 10}, {"id_producto": 922695, "cantidad_unidades": 17}, {"id_producto": 149345, "cantidad_unidades": 12}, {"id_producto": 227623, "cantidad_unidades": 7}, {"id_producto": 722070, "cantidad_unidades": 10}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7f48-9a55-107415b3f12e'; CALL sp__CrearOrden('Belle Vélez', '2026-10-20', '[{"id_producto": 922695, "cantidad_unidades": 18}, {"id_producto": 609074, "cantidad_unidades": 3}, {"id_producto": 192178, "cantidad_unidades": 4}, {"id_producto": 185673, "cantidad_unidades": 16}, {"id_producto": 179398, "cantidad_unidades": 8}]', @id_orden);
-SET @id_orden='01a22b10-2b60-767d-806c-4a04a391c962'; CALL sp__CrearOrden('Hermosa Tórrez', '2026-04-23', '[{"id_producto": 227623, "cantidad_unidades": 16}, {"id_producto": 181850, "cantidad_unidades": 2}, {"id_producto": 650727, "cantidad_unidades": 6}, {"id_producto": 340702, "cantidad_unidades": 16}, {"id_producto": 497296, "cantidad_unidades": 18}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7783-9276-db86e074f7f9'; CALL sp__CrearOrden('Teo Valentín', '2026-09-07', '[{"id_producto": 931434, "cantidad_unidades": 13}, {"id_producto": 722727, "cantidad_unidades": 17}, {"id_producto": 561036, "cantidad_unidades": 5}, {"id_producto": 739969, "cantidad_unidades": 15}, {"id_producto": 120276, "cantidad_unidades": 2}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7e6f-99d3-de95fb6547dd'; CALL sp__CrearOrden('Xalvador Kanzaki', '2026-10-25', '[{"id_producto": 328507, "cantidad_unidades": 18}, {"id_producto": 616123, "cantidad_unidades": 13}, {"id_producto": 583731, "cantidad_unidades": 15}, {"id_producto": 571913, "cantidad_unidades": 10}, {"id_producto": 535407, "cantidad_unidades": 16}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7ba2-9d21-ec5541f4993d'; CALL sp__CrearOrden('Aldonza Rivas', '2026-05-21', '[{"id_producto": 616123, "cantidad_unidades": 5}, {"id_producto": 967015, "cantidad_unidades": 14}, {"id_producto": 497296, "cantidad_unidades": 18}, {"id_producto": 100754, "cantidad_unidades": 19}, {"id_producto": 583731, "cantidad_unidades": 7}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7a82-a167-eac94998a8b7'; CALL sp__CrearOrden('Damario Tamez', '2026-10-17', '[{"id_producto": 328507, "cantidad_unidades": 18}, {"id_producto": 120276, "cantidad_unidades": 17}, {"id_producto": 922695, "cantidad_unidades": 18}, {"id_producto": 931434, "cantidad_unidades": 7}, {"id_producto": 497296, "cantidad_unidades": 8}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7609-a3a7-da847f3e37bf'; CALL sp__CrearOrden('Roldan Toledo', '2026-10-22', '[{"id_producto": 149345, "cantidad_unidades": 14}, {"id_producto": 739969, "cantidad_unidades": 10}, {"id_producto": 328507, "cantidad_unidades": 8}, {"id_producto": 697399, "cantidad_unidades": 7}, {"id_producto": 179398, "cantidad_unidades": 5}]', @id_orden);
-SET @id_orden='01a22b10-2b60-779f-ade4-503ea3c46caf'; CALL sp__CrearOrden('Estephanie Ibarra', '2026-05-30', '[{"id_producto": 162962, "cantidad_unidades": 11}, {"id_producto": 300610, "cantidad_unidades": 2}, {"id_producto": 328507, "cantidad_unidades": 3}, {"id_producto": 662099, "cantidad_unidades": 8}, {"id_producto": 569432, "cantidad_unidades": 14}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7cf0-ae9a-904c14d39fbb'; CALL sp__CrearOrden('Mano Macías', '2026-01-17', '[{"id_producto": 616123, "cantidad_unidades": 2}, {"id_producto": 610090, "cantidad_unidades": 16}, {"id_producto": 227623, "cantidad_unidades": 13}, {"id_producto": 922695, "cantidad_unidades": 7}, {"id_producto": 497296, "cantidad_unidades": 13}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7404-8e88-dd34e6666742'; CALL sp__CrearOrden('Dreena Puga', '2026-03-30', '[{"id_producto": 886036, "cantidad_unidades": 6}, {"id_producto": 609074, "cantidad_unidades": 15}, {"id_producto": 733497, "cantidad_unidades": 17}, {"id_producto": 328507, "cantidad_unidades": 17}, {"id_producto": 617885, "cantidad_unidades": 5}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7509-abb1-f9cf32e9a51d'; CALL sp__CrearOrden('Teyo Hernández', '2026-11-09', '[{"id_producto": 497296, "cantidad_unidades": 3}, {"id_producto": 340702, "cantidad_unidades": 2}, {"id_producto": 227623, "cantidad_unidades": 18}, {"id_producto": 313886, "cantidad_unidades": 7}, {"id_producto": 531563, "cantidad_unidades": 15}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7dc2-b8d5-eb015d81b157'; CALL sp__CrearOrden('Abund Tamayo', '2026-08-11', '[{"id_producto": 571913, "cantidad_unidades": 6}, {"id_producto": 650727, "cantidad_unidades": 5}, {"id_producto": 513560, "cantidad_unidades": 17}, {"id_producto": 916827, "cantidad_unidades": 10}, {"id_producto": 535407, "cantidad_unidades": 8}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7e48-a6f4-3f7b4c64866d'; CALL sp__CrearOrden('Clementina Lemus', '2026-09-16', '[{"id_producto": 922695, "cantidad_unidades": 4}, {"id_producto": 886036, "cantidad_unidades": 6}, {"id_producto": 571913, "cantidad_unidades": 7}, {"id_producto": 617885, "cantidad_unidades": 12}, {"id_producto": 967015, "cantidad_unidades": 11}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7800-8866-8ebf6fa7c5d5'; CALL sp__CrearOrden('Silverio Navarrete', '2026-10-29', '[{"id_producto": 743103, "cantidad_unidades": 6}, {"id_producto": 722070, "cantidad_unidades": 6}, {"id_producto": 535407, "cantidad_unidades": 6}, {"id_producto": 192178, "cantidad_unidades": 2}, {"id_producto": 533991, "cantidad_unidades": 14}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7374-ad8a-c2cdabeb4f85'; CALL sp__CrearOrden('Cesaro Leyva', '2026-05-02', '[{"id_producto": 313886, "cantidad_unidades": 8}, {"id_producto": 513560, "cantidad_unidades": 2}, {"id_producto": 610090, "cantidad_unidades": 9}, {"id_producto": 967015, "cantidad_unidades": 4}, {"id_producto": 733497, "cantidad_unidades": 13}]', @id_orden);
-SET @id_orden='01a22b10-2b60-71d8-9395-140b1fb77b14'; CALL sp__CrearOrden('Eli Quiñones', '2026-10-14', '[{"id_producto": 340702, "cantidad_unidades": 6}, {"id_producto": 241384, "cantidad_unidades": 16}, {"id_producto": 922695, "cantidad_unidades": 18}, {"id_producto": 726072, "cantidad_unidades": 16}, {"id_producto": 610090, "cantidad_unidades": 17}]', @id_orden);
-SET @id_orden='01a22b10-2b60-77a4-929a-3654d629327c'; CALL sp__CrearOrden('Ramirez Adame', '2026-06-02', '[{"id_producto": 184100, "cantidad_unidades": 16}, {"id_producto": 916827, "cantidad_unidades": 4}, {"id_producto": 185673, "cantidad_unidades": 6}, {"id_producto": 535407, "cantidad_unidades": 13}, {"id_producto": 278407, "cantidad_unidades": 7}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7d3d-8f5b-971582b1a401'; CALL sp__CrearOrden('Celesta Pérez', '2026-11-03', '[{"id_producto": 184778, "cantidad_unidades": 13}, {"id_producto": 497296, "cantidad_unidades": 4}, {"id_producto": 726072, "cantidad_unidades": 19}, {"id_producto": 739969, "cantidad_unidades": 19}, {"id_producto": 241384, "cantidad_unidades": 15}]', @id_orden);
-SET @id_orden='01a22b10-2b60-78c4-becb-26da9d52c799'; CALL sp__CrearOrden('Tauro Paredes', '2026-06-29', '[{"id_producto": 616123, "cantidad_unidades": 2}, {"id_producto": 571913, "cantidad_unidades": 17}, {"id_producto": 777155, "cantidad_unidades": 18}, {"id_producto": 916827, "cantidad_unidades": 17}, {"id_producto": 278407, "cantidad_unidades": 14}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7c19-8273-c83fe4e6fb17'; CALL sp__CrearOrden('Dalila Sisneros', '2026-10-16', '[{"id_producto": 609074, "cantidad_unidades": 15}, {"id_producto": 603739, "cantidad_unidades": 15}, {"id_producto": 184778, "cantidad_unidades": 19}, {"id_producto": 227623, "cantidad_unidades": 18}, {"id_producto": 931434, "cantidad_unidades": 16}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7b35-8fcb-00650307bbfb'; CALL sp__CrearOrden('Bryssa Jimínez', '2026-11-01', '[{"id_producto": 609074, "cantidad_unidades": 10}, {"id_producto": 227623, "cantidad_unidades": 13}, {"id_producto": 617885, "cantidad_unidades": 4}, {"id_producto": 571913, "cantidad_unidades": 16}, {"id_producto": 924564, "cantidad_unidades": 12}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7975-bf63-339c79c1d5e6'; CALL sp__CrearOrden('Alegria Centeno', '2026-06-16', '[{"id_producto": 743103, "cantidad_unidades": 4}, {"id_producto": 184778, "cantidad_unidades": 11}, {"id_producto": 149345, "cantidad_unidades": 4}, {"id_producto": 808211, "cantidad_unidades": 19}, {"id_producto": 533991, "cantidad_unidades": 6}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7f97-b52e-26d831159ae2'; CALL sp__CrearOrden('Hernandez Montemayor', '2026-08-14', '[{"id_producto": 617885, "cantidad_unidades": 12}, {"id_producto": 497296, "cantidad_unidades": 11}, {"id_producto": 184778, "cantidad_unidades": 11}, {"id_producto": 278407, "cantidad_unidades": 11}, {"id_producto": 610090, "cantidad_unidades": 7}]', @id_orden);
-SET @id_orden='01a22b10-2b60-70b0-b373-24265a8251b6'; CALL sp__CrearOrden('Coleta Escamilla', '2026-09-19', '[{"id_producto": 192178, "cantidad_unidades": 18}, {"id_producto": 916827, "cantidad_unidades": 10}, {"id_producto": 531563, "cantidad_unidades": 5}, {"id_producto": 886036, "cantidad_unidades": 3}, {"id_producto": 184100, "cantidad_unidades": 2}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7c0e-8e30-34fd041227ff'; CALL sp__CrearOrden('Criston Holguín', '2026-05-09', '[{"id_producto": 916827, "cantidad_unidades": 3}, {"id_producto": 513560, "cantidad_unidades": 19}, {"id_producto": 828965, "cantidad_unidades": 14}, {"id_producto": 300610, "cantidad_unidades": 9}, {"id_producto": 241384, "cantidad_unidades": 11}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7d55-af08-785ed675527a'; CALL sp__CrearOrden('Chrisanne Banda', '2026-02-05', '[{"id_producto": 697399, "cantidad_unidades": 19}, {"id_producto": 886036, "cantidad_unidades": 2}, {"id_producto": 227623, "cantidad_unidades": 3}, {"id_producto": 617885, "cantidad_unidades": 10}, {"id_producto": 610090, "cantidad_unidades": 7}]', @id_orden);
-SET @id_orden='01a22b10-2b60-77c0-aef6-353fd7cd7b55'; CALL sp__CrearOrden('Armanda Arce', '2026-06-26', '[{"id_producto": 185673, "cantidad_unidades": 16}, {"id_producto": 662099, "cantidad_unidades": 11}, {"id_producto": 162962, "cantidad_unidades": 6}, {"id_producto": 184778, "cantidad_unidades": 13}, {"id_producto": 828965, "cantidad_unidades": 2}]', @id_orden);
-SET @id_orden='01a22b10-2b60-77b6-8145-733e8494b7c5'; CALL sp__CrearOrden('Pirro Rael', '2026-06-14', '[{"id_producto": 184100, "cantidad_unidades": 3}, {"id_producto": 739969, "cantidad_unidades": 7}, {"id_producto": 922695, "cantidad_unidades": 13}, {"id_producto": 722727, "cantidad_unidades": 7}, {"id_producto": 278407, "cantidad_unidades": 18}]', @id_orden);
-SET @id_orden='01a22b10-2b60-780c-b4a0-1cfdfa6adab2'; CALL sp__CrearOrden('Teyo Archuleta', '2026-01-05', '[{"id_producto": 184778, "cantidad_unidades": 18}, {"id_producto": 241384, "cantidad_unidades": 12}, {"id_producto": 697399, "cantidad_unidades": 2}, {"id_producto": 278407, "cantidad_unidades": 17}, {"id_producto": 743103, "cantidad_unidades": 2}]', @id_orden);
-SET @id_orden='01a22b10-2b60-78f8-bf49-e47d059a72a0'; CALL sp__CrearOrden('Renaldo Pacheco', '2026-08-26', '[{"id_producto": 924564, "cantidad_unidades": 4}, {"id_producto": 184100, "cantidad_unidades": 18}, {"id_producto": 149345, "cantidad_unidades": 17}, {"id_producto": 313886, "cantidad_unidades": 17}, {"id_producto": 227623, "cantidad_unidades": 16}]', @id_orden);
-SET @id_orden='01a22b10-2b60-731f-9b43-70e0bfeb13bc'; CALL sp__CrearOrden('Sebastiano Krauel natera', '2026-02-21', '[{"id_producto": 743103, "cantidad_unidades": 17}, {"id_producto": 571913, "cantidad_unidades": 17}, {"id_producto": 162962, "cantidad_unidades": 15}, {"id_producto": 569432, "cantidad_unidades": 16}, {"id_producto": 924564, "cantidad_unidades": 8}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7d61-a944-7e5f6771a1c4'; CALL sp__CrearOrden('Xalbador Dueñas', '2026-04-27', '[{"id_producto": 227623, "cantidad_unidades": 7}, {"id_producto": 162962, "cantidad_unidades": 9}, {"id_producto": 603739, "cantidad_unidades": 8}, {"id_producto": 300610, "cantidad_unidades": 13}, {"id_producto": 583731, "cantidad_unidades": 19}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7ef5-9fe5-01a1959d1164'; CALL sp__CrearOrden('Cesara Karan', '2026-11-30', '[{"id_producto": 922695, "cantidad_unidades": 15}, {"id_producto": 533991, "cantidad_unidades": 2}, {"id_producto": 561036, "cantidad_unidades": 19}, {"id_producto": 278407, "cantidad_unidades": 16}, {"id_producto": 967015, "cantidad_unidades": 16}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7bd6-b41b-1f673d27534a'; CALL sp__CrearOrden('Pirro Rosario', '2026-03-26', '[{"id_producto": 100754, "cantidad_unidades": 17}, {"id_producto": 181850, "cantidad_unidades": 18}, {"id_producto": 241384, "cantidad_unidades": 12}, {"id_producto": 184778, "cantidad_unidades": 8}, {"id_producto": 533991, "cantidad_unidades": 6}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7406-8a8c-cc6bea12e94a'; CALL sp__CrearOrden('Mauricio Barragán', '2026-04-22', '[{"id_producto": 916827, "cantidad_unidades": 18}, {"id_producto": 535407, "cantidad_unidades": 3}, {"id_producto": 722727, "cantidad_unidades": 8}, {"id_producto": 610090, "cantidad_unidades": 7}, {"id_producto": 278407, "cantidad_unidades": 14}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7d31-98be-72d439146a1b'; CALL sp__CrearOrden('Adella Nevárez', '2026-03-31', '[{"id_producto": 179398, "cantidad_unidades": 19}, {"id_producto": 726072, "cantidad_unidades": 15}, {"id_producto": 149345, "cantidad_unidades": 5}, {"id_producto": 916827, "cantidad_unidades": 6}, {"id_producto": 886036, "cantidad_unidades": 13}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7754-9569-e3f91d532129'; CALL sp__CrearOrden('Gustavo Vergara', '2026-03-10', '[{"id_producto": 603739, "cantidad_unidades": 17}, {"id_producto": 924564, "cantidad_unidades": 17}, {"id_producto": 650727, "cantidad_unidades": 2}, {"id_producto": 184100, "cantidad_unidades": 17}, {"id_producto": 828965, "cantidad_unidades": 4}]', @id_orden);
-SET @id_orden='01a22b10-2b60-78fa-ad41-b0f10781e2b4'; CALL sp__CrearOrden('Ginebra Lucero', '2026-11-23', '[{"id_producto": 120276, "cantidad_unidades": 18}, {"id_producto": 313886, "cantidad_unidades": 15}, {"id_producto": 662099, "cantidad_unidades": 19}, {"id_producto": 184100, "cantidad_unidades": 10}, {"id_producto": 174536, "cantidad_unidades": 10}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7cce-8d83-1cd5552511a3'; CALL sp__CrearOrden('Anunciacion Anguiano', '2026-06-30', '[{"id_producto": 120276, "cantidad_unidades": 19}, {"id_producto": 662099, "cantidad_unidades": 6}, {"id_producto": 583731, "cantidad_unidades": 17}, {"id_producto": 100754, "cantidad_unidades": 3}, {"id_producto": 313886, "cantidad_unidades": 3}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7eb8-b9d2-36cd307fd5d9'; CALL sp__CrearOrden('Jovian Salas', '2026-04-21', '[{"id_producto": 179398, "cantidad_unidades": 7}, {"id_producto": 922695, "cantidad_unidades": 11}, {"id_producto": 617885, "cantidad_unidades": 16}, {"id_producto": 328507, "cantidad_unidades": 4}, {"id_producto": 100754, "cantidad_unidades": 19}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7898-a71c-0c9655c5c59d'; CALL sp__CrearOrden('Romano Dávila', '2026-09-03', '[{"id_producto": 916827, "cantidad_unidades": 14}, {"id_producto": 571913, "cantidad_unidades": 16}, {"id_producto": 561036, "cantidad_unidades": 14}, {"id_producto": 808211, "cantidad_unidades": 14}, {"id_producto": 241384, "cantidad_unidades": 17}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7a27-8f4d-cc5ce82d600b'; CALL sp__CrearOrden('Mauro Alva', '2026-01-23', '[{"id_producto": 149345, "cantidad_unidades": 18}, {"id_producto": 616123, "cantidad_unidades": 2}, {"id_producto": 922695, "cantidad_unidades": 18}, {"id_producto": 174536, "cantidad_unidades": 18}, {"id_producto": 609074, "cantidad_unidades": 16}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7641-9399-eca69b9fa89c'; CALL sp__CrearOrden('Camila Villegas', '2026-01-26', '[{"id_producto": 278407, "cantidad_unidades": 18}, {"id_producto": 571913, "cantidad_unidades": 9}, {"id_producto": 561036, "cantidad_unidades": 14}, {"id_producto": 184778, "cantidad_unidades": 19}, {"id_producto": 179398, "cantidad_unidades": 15}]', @id_orden);
-SET @id_orden='01a22b10-2b60-740f-86c3-9a580a8e99a2'; CALL sp__CrearOrden('Evarado Xana', '2026-11-01', '[{"id_producto": 617885, "cantidad_unidades": 6}, {"id_producto": 610090, "cantidad_unidades": 13}, {"id_producto": 192178, "cantidad_unidades": 6}, {"id_producto": 185673, "cantidad_unidades": 19}, {"id_producto": 184100, "cantidad_unidades": 5}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7498-940b-ea8a87a52f80'; CALL sp__CrearOrden('Placido Guajardo', '2026-10-20', '[{"id_producto": 531563, "cantidad_unidades": 5}, {"id_producto": 603739, "cantidad_unidades": 9}, {"id_producto": 726072, "cantidad_unidades": 2}, {"id_producto": 571913, "cantidad_unidades": 3}, {"id_producto": 617885, "cantidad_unidades": 14}]', @id_orden);
-SET @id_orden='01a22b10-2b60-74f3-af0f-7b64cb291e12'; CALL sp__CrearOrden('Filipa Mateo', '2026-06-28', '[{"id_producto": 561036, "cantidad_unidades": 13}, {"id_producto": 583731, "cantidad_unidades": 16}, {"id_producto": 931434, "cantidad_unidades": 6}, {"id_producto": 603739, "cantidad_unidades": 6}, {"id_producto": 743103, "cantidad_unidades": 12}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7846-a89f-cc21306e292e'; CALL sp__CrearOrden('Victor Jiménez', '2026-04-29', '[{"id_producto": 583731, "cantidad_unidades": 6}, {"id_producto": 313886, "cantidad_unidades": 19}, {"id_producto": 120276, "cantidad_unidades": 19}, {"id_producto": 571913, "cantidad_unidades": 18}, {"id_producto": 967015, "cantidad_unidades": 12}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7ff5-86c3-e2a696b006ee'; CALL sp__CrearOrden('Galeno Rolón', '2026-02-14', '[{"id_producto": 185673, "cantidad_unidades": 5}, {"id_producto": 278407, "cantidad_unidades": 8}, {"id_producto": 828965, "cantidad_unidades": 3}, {"id_producto": 886036, "cantidad_unidades": 5}, {"id_producto": 120276, "cantidad_unidades": 13}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7fcd-8605-dfaeb6b37989'; CALL sp__CrearOrden('Abel Gastélum', '2026-09-01', '[{"id_producto": 531563, "cantidad_unidades": 7}, {"id_producto": 227623, "cantidad_unidades": 13}, {"id_producto": 561036, "cantidad_unidades": 14}, {"id_producto": 697399, "cantidad_unidades": 14}, {"id_producto": 828965, "cantidad_unidades": 10}]', @id_orden);
-SET @id_orden='01a22b10-2b60-76fc-960e-c48316d53331'; CALL sp__CrearOrden('Aurkena Heredia', '2026-05-21', '[{"id_producto": 610090, "cantidad_unidades": 14}, {"id_producto": 497296, "cantidad_unidades": 7}, {"id_producto": 616123, "cantidad_unidades": 13}, {"id_producto": 603739, "cantidad_unidades": 16}, {"id_producto": 733497, "cantidad_unidades": 11}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7efa-a010-1547c5d0c7a1'; CALL sp__CrearOrden('Miguel Marrero', '2026-04-21', '[{"id_producto": 278407, "cantidad_unidades": 2}, {"id_producto": 916827, "cantidad_unidades": 16}, {"id_producto": 328507, "cantidad_unidades": 14}, {"id_producto": 300610, "cantidad_unidades": 15}, {"id_producto": 617885, "cantidad_unidades": 19}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7964-bf1f-63107f0a240b'; CALL sp__CrearOrden('Reynardo Otero', '2026-11-29', '[{"id_producto": 662099, "cantidad_unidades": 5}, {"id_producto": 340702, "cantidad_unidades": 16}, {"id_producto": 513560, "cantidad_unidades": 18}, {"id_producto": 603739, "cantidad_unidades": 17}, {"id_producto": 922695, "cantidad_unidades": 8}]', @id_orden);
-SET @id_orden='01a22b10-2b60-790f-9977-afd7cb390d41'; CALL sp__CrearOrden('Everardo Zamudio', '2026-08-23', '[{"id_producto": 931434, "cantidad_unidades": 9}, {"id_producto": 561036, "cantidad_unidades": 14}, {"id_producto": 571913, "cantidad_unidades": 11}, {"id_producto": 617885, "cantidad_unidades": 17}, {"id_producto": 192178, "cantidad_unidades": 7}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7b4f-ae3e-ca90cb99a160'; CALL sp__CrearOrden('Fonda Otero', '2026-03-27', '[{"id_producto": 184100, "cantidad_unidades": 18}, {"id_producto": 181850, "cantidad_unidades": 5}, {"id_producto": 733497, "cantidad_unidades": 4}, {"id_producto": 916827, "cantidad_unidades": 14}, {"id_producto": 609074, "cantidad_unidades": 17}]', @id_orden);
-SET @id_orden='01a22b10-2b60-70da-98e8-d5ef9d40c3a7'; CALL sp__CrearOrden('Cirilo Tórrez', '2026-04-10', '[{"id_producto": 561036, "cantidad_unidades": 4}, {"id_producto": 533991, "cantidad_unidades": 6}, {"id_producto": 609074, "cantidad_unidades": 11}, {"id_producto": 931434, "cantidad_unidades": 6}, {"id_producto": 583731, "cantidad_unidades": 13}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7dbf-9c46-fa5ba0d3e3a0'; CALL sp__CrearOrden('Franco Jaimes', '2026-09-08', '[{"id_producto": 241384, "cantidad_unidades": 10}, {"id_producto": 886036, "cantidad_unidades": 2}, {"id_producto": 777155, "cantidad_unidades": 12}, {"id_producto": 931434, "cantidad_unidades": 4}, {"id_producto": 617885, "cantidad_unidades": 4}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7f70-9433-a32018abe7fa'; CALL sp__CrearOrden('Palben Paredes', '2026-01-08', '[{"id_producto": 313886, "cantidad_unidades": 18}, {"id_producto": 149345, "cantidad_unidades": 9}, {"id_producto": 828965, "cantidad_unidades": 4}, {"id_producto": 179398, "cantidad_unidades": 9}, {"id_producto": 916827, "cantidad_unidades": 8}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7f20-999c-4b8cf2190eff'; CALL sp__CrearOrden('Heloise Vigil', '2026-04-09', '[{"id_producto": 828965, "cantidad_unidades": 4}, {"id_producto": 569432, "cantidad_unidades": 10}, {"id_producto": 184100, "cantidad_unidades": 10}, {"id_producto": 300610, "cantidad_unidades": 11}, {"id_producto": 650727, "cantidad_unidades": 16}]', @id_orden);
-SET @id_orden='01a22b10-2b60-72ef-9362-b0d6c8fe0d85'; CALL sp__CrearOrden('Marcos Flores', '2026-09-23', '[{"id_producto": 184778, "cantidad_unidades": 12}, {"id_producto": 610090, "cantidad_unidades": 16}, {"id_producto": 886036, "cantidad_unidades": 10}, {"id_producto": 340702, "cantidad_unidades": 18}, {"id_producto": 739969, "cantidad_unidades": 9}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7f61-b347-20c588da91fd'; CALL sp__CrearOrden('Garbina Armijo', '2026-01-23', '[{"id_producto": 227623, "cantidad_unidades": 14}, {"id_producto": 179398, "cantidad_unidades": 18}, {"id_producto": 722070, "cantidad_unidades": 11}, {"id_producto": 149345, "cantidad_unidades": 5}, {"id_producto": 722727, "cantidad_unidades": 14}]', @id_orden);
-SET @id_orden='01a22b10-2b60-74f2-9319-3218e3820880'; CALL sp__CrearOrden('Tohias Benavides', '2026-02-08', '[{"id_producto": 535407, "cantidad_unidades": 4}, {"id_producto": 609074, "cantidad_unidades": 19}, {"id_producto": 777155, "cantidad_unidades": 14}, {"id_producto": 328507, "cantidad_unidades": 7}, {"id_producto": 179398, "cantidad_unidades": 11}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7cac-b594-988749c2a586'; CALL sp__CrearOrden('Brissa Alcaraz', '2026-05-14', '[{"id_producto": 697399, "cantidad_unidades": 19}, {"id_producto": 192178, "cantidad_unidades": 11}, {"id_producto": 828965, "cantidad_unidades": 18}, {"id_producto": 733497, "cantidad_unidades": 8}, {"id_producto": 162962, "cantidad_unidades": 10}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7cf6-bbbb-e70396074afd'; CALL sp__CrearOrden('Chavelle Zarate', '2026-02-26', '[{"id_producto": 162962, "cantidad_unidades": 17}, {"id_producto": 149345, "cantidad_unidades": 14}, {"id_producto": 227623, "cantidad_unidades": 12}, {"id_producto": 610090, "cantidad_unidades": 2}, {"id_producto": 583731, "cantidad_unidades": 2}]', @id_orden);
-SET @id_orden='01a22b10-2b60-78e4-9e46-cdc470bbf7d6'; CALL sp__CrearOrden('Xavier Kranz sans', '2026-05-09', '[{"id_producto": 184778, "cantidad_unidades": 4}, {"id_producto": 179398, "cantidad_unidades": 14}, {"id_producto": 808211, "cantidad_unidades": 2}, {"id_producto": 583731, "cantidad_unidades": 10}, {"id_producto": 241384, "cantidad_unidades": 8}]', @id_orden);
-SET @id_orden='01a22b10-2b60-765b-b604-418232389e69'; CALL sp__CrearOrden('Orland Rivera', '2026-10-15', '[{"id_producto": 531563, "cantidad_unidades": 3}, {"id_producto": 149345, "cantidad_unidades": 4}, {"id_producto": 120276, "cantidad_unidades": 17}, {"id_producto": 650727, "cantidad_unidades": 8}, {"id_producto": 616123, "cantidad_unidades": 3}]', @id_orden);
-SET @id_orden='01a22b10-2b60-773d-866b-22bfad52c1f4'; CALL sp__CrearOrden('Teodoro Gaona', '2026-10-29', '[{"id_producto": 924564, "cantidad_unidades": 8}, {"id_producto": 617885, "cantidad_unidades": 11}, {"id_producto": 571913, "cantidad_unidades": 11}, {"id_producto": 583731, "cantidad_unidades": 19}, {"id_producto": 184778, "cantidad_unidades": 5}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7193-8c15-815b7b165a17'; CALL sp__CrearOrden('Nicanor Fajardo', '2026-09-07', '[{"id_producto": 531563, "cantidad_unidades": 12}, {"id_producto": 616123, "cantidad_unidades": 5}, {"id_producto": 743103, "cantidad_unidades": 4}, {"id_producto": 722070, "cantidad_unidades": 8}, {"id_producto": 650727, "cantidad_unidades": 17}]', @id_orden);
-SET @id_orden='01a22b10-2b60-70b3-b219-478e3e37362c'; CALL sp__CrearOrden('Alfreda Flórez', '2026-11-03', '[{"id_producto": 241384, "cantidad_unidades": 11}, {"id_producto": 603739, "cantidad_unidades": 6}, {"id_producto": 184100, "cantidad_unidades": 8}, {"id_producto": 922695, "cantidad_unidades": 14}, {"id_producto": 300610, "cantidad_unidades": 3}]', @id_orden);
-SET @id_orden='01a22b10-2b60-79ed-9ecc-92b46e2f0c95'; CALL sp__CrearOrden('Dina Escamilla', '2026-05-26', '[{"id_producto": 617885, "cantidad_unidades": 17}, {"id_producto": 497296, "cantidad_unidades": 7}, {"id_producto": 313886, "cantidad_unidades": 6}, {"id_producto": 179398, "cantidad_unidades": 3}, {"id_producto": 328507, "cantidad_unidades": 16}]', @id_orden);
-SET @id_orden='01a22b10-2b60-74e6-b58e-8325a268e694'; CALL sp__CrearOrden('Alfredo Véliz', '2026-08-12', '[{"id_producto": 278407, "cantidad_unidades": 7}, {"id_producto": 916827, "cantidad_unidades": 13}, {"id_producto": 162962, "cantidad_unidades": 16}, {"id_producto": 184778, "cantidad_unidades": 2}, {"id_producto": 967015, "cantidad_unidades": 10}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7aa9-b3d1-76130d858187'; CALL sp__CrearOrden('Toli Ayala', '2026-05-20', '[{"id_producto": 739969, "cantidad_unidades": 8}, {"id_producto": 916827, "cantidad_unidades": 5}, {"id_producto": 328507, "cantidad_unidades": 13}, {"id_producto": 184100, "cantidad_unidades": 15}, {"id_producto": 227623, "cantidad_unidades": 19}]', @id_orden);
-SET @id_orden='01a22b10-2b60-79e3-b34b-89c406b1e8e7'; CALL sp__CrearOrden('Rico Zayas', '2026-10-17', '[{"id_producto": 313886, "cantidad_unidades": 17}, {"id_producto": 227623, "cantidad_unidades": 6}, {"id_producto": 569432, "cantidad_unidades": 2}, {"id_producto": 828965, "cantidad_unidades": 15}, {"id_producto": 650727, "cantidad_unidades": 2}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7814-aa08-e510388f677f'; CALL sp__CrearOrden('Adoracion Araña', '2026-10-07', '[{"id_producto": 617885, "cantidad_unidades": 4}, {"id_producto": 733497, "cantidad_unidades": 19}, {"id_producto": 497296, "cantidad_unidades": 11}, {"id_producto": 185673, "cantidad_unidades": 17}, {"id_producto": 149345, "cantidad_unidades": 15}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7ba6-a8fc-44e8ef590cfd'; CALL sp__CrearOrden('Miguel Quezada', '2026-09-19', '[{"id_producto": 569432, "cantidad_unidades": 3}, {"id_producto": 181850, "cantidad_unidades": 11}, {"id_producto": 743103, "cantidad_unidades": 2}, {"id_producto": 184778, "cantidad_unidades": 8}, {"id_producto": 583731, "cantidad_unidades": 6}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7df2-8715-d51bb509d905'; CALL sp__CrearOrden('Galtero Krauel natera', '2026-02-07', '[{"id_producto": 726072, "cantidad_unidades": 14}, {"id_producto": 583731, "cantidad_unidades": 14}, {"id_producto": 603739, "cantidad_unidades": 15}, {"id_producto": 609074, "cantidad_unidades": 16}, {"id_producto": 610090, "cantidad_unidades": 10}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7431-b144-93fd68b165b4'; CALL sp__CrearOrden('Salbatore Verdugo', '2026-08-07', '[{"id_producto": 181850, "cantidad_unidades": 15}, {"id_producto": 916827, "cantidad_unidades": 4}, {"id_producto": 120276, "cantidad_unidades": 3}, {"id_producto": 650727, "cantidad_unidades": 15}, {"id_producto": 886036, "cantidad_unidades": 12}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7707-a58e-a8313e34d388'; CALL sp__CrearOrden('Alameda Esparza', '2026-02-21', '[{"id_producto": 241384, "cantidad_unidades": 2}, {"id_producto": 777155, "cantidad_unidades": 9}, {"id_producto": 924564, "cantidad_unidades": 7}, {"id_producto": 650727, "cantidad_unidades": 8}, {"id_producto": 571913, "cantidad_unidades": 6}]', @id_orden);
-SET @id_orden='01a22b10-2b60-74a8-b3dd-e480194139f0'; CALL sp__CrearOrden('Victorino Lomeli', '2026-01-05', '[{"id_producto": 192178, "cantidad_unidades": 18}, {"id_producto": 610090, "cantidad_unidades": 10}, {"id_producto": 340702, "cantidad_unidades": 19}, {"id_producto": 569432, "cantidad_unidades": 3}, {"id_producto": 662099, "cantidad_unidades": 10}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7cf4-8d58-678df53c8492'; CALL sp__CrearOrden('Carlita Estrada', '2026-08-17', '[{"id_producto": 184778, "cantidad_unidades": 19}, {"id_producto": 571913, "cantidad_unidades": 6}, {"id_producto": 922695, "cantidad_unidades": 5}, {"id_producto": 583731, "cantidad_unidades": 5}, {"id_producto": 241384, "cantidad_unidades": 11}]', @id_orden);
-SET @id_orden='01a22b10-2b60-751a-950a-24db3f7e03e4'; CALL sp__CrearOrden('Eleanora Suárez', '2026-01-02', '[{"id_producto": 610090, "cantidad_unidades": 13}, {"id_producto": 535407, "cantidad_unidades": 9}, {"id_producto": 916827, "cantidad_unidades": 15}, {"id_producto": 184100, "cantidad_unidades": 2}, {"id_producto": 603739, "cantidad_unidades": 8}]', @id_orden);
-SET @id_orden='01a22b10-2b60-79b3-9928-883b0255c211'; CALL sp__CrearOrden('Reyes Rosas', '2026-09-16', '[{"id_producto": 533991, "cantidad_unidades": 17}, {"id_producto": 616123, "cantidad_unidades": 6}, {"id_producto": 583731, "cantidad_unidades": 19}, {"id_producto": 726072, "cantidad_unidades": 4}, {"id_producto": 179398, "cantidad_unidades": 18}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7616-8974-5ac9a3a5c488'; CALL sp__CrearOrden('Felippe Castellanos', '2026-05-27', '[{"id_producto": 300610, "cantidad_unidades": 7}, {"id_producto": 313886, "cantidad_unidades": 7}, {"id_producto": 241384, "cantidad_unidades": 7}, {"id_producto": 662099, "cantidad_unidades": 5}, {"id_producto": 924564, "cantidad_unidades": 16}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7d3f-a67e-0d113aef3834'; CALL sp__CrearOrden('Victorio Yáñez', '2026-09-08', '[{"id_producto": 227623, "cantidad_unidades": 16}, {"id_producto": 497296, "cantidad_unidades": 7}, {"id_producto": 149345, "cantidad_unidades": 8}, {"id_producto": 617885, "cantidad_unidades": 6}, {"id_producto": 533991, "cantidad_unidades": 17}]', @id_orden);
-SET @id_orden='01a22b10-2b60-75fc-ba90-91e4285d7154'; CALL sp__CrearOrden('Platon Jaramillo', '2026-01-07', '[{"id_producto": 722070, "cantidad_unidades": 2}, {"id_producto": 328507, "cantidad_unidades": 8}, {"id_producto": 241384, "cantidad_unidades": 7}, {"id_producto": 722727, "cantidad_unidades": 9}, {"id_producto": 278407, "cantidad_unidades": 12}]', @id_orden);
-SET @id_orden='01a22b10-2b60-720b-ad7c-70c12660dfec'; CALL sp__CrearOrden('Iliana Guajardo', '2026-06-25', '[{"id_producto": 808211, "cantidad_unidades": 12}, {"id_producto": 886036, "cantidad_unidades": 17}, {"id_producto": 828965, "cantidad_unidades": 10}, {"id_producto": 922695, "cantidad_unidades": 4}, {"id_producto": 184778, "cantidad_unidades": 7}]', @id_orden);
-SET @id_orden='01a22b10-2b60-737d-aa70-5c0314e725d9'; CALL sp__CrearOrden('Alfonsa Nava', '2026-06-07', '[{"id_producto": 184100, "cantidad_unidades": 11}, {"id_producto": 497296, "cantidad_unidades": 3}, {"id_producto": 603739, "cantidad_unidades": 9}, {"id_producto": 181850, "cantidad_unidades": 2}, {"id_producto": 777155, "cantidad_unidades": 19}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7075-9d1e-ed129d05f8d2'; CALL sp__CrearOrden('Agnes Villaseñor', '2026-10-19', '[{"id_producto": 571913, "cantidad_unidades": 6}, {"id_producto": 739969, "cantidad_unidades": 10}, {"id_producto": 569432, "cantidad_unidades": 3}, {"id_producto": 662099, "cantidad_unidades": 4}, {"id_producto": 924564, "cantidad_unidades": 3}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7bce-b03e-7e781ec74e4c'; CALL sp__CrearOrden('Damita Pagan', '2026-11-28', '[{"id_producto": 184778, "cantidad_unidades": 4}, {"id_producto": 886036, "cantidad_unidades": 7}, {"id_producto": 828965, "cantidad_unidades": 4}, {"id_producto": 149345, "cantidad_unidades": 14}, {"id_producto": 328507, "cantidad_unidades": 9}]', @id_orden);
-SET @id_orden='01a22b10-2b60-713e-bf5d-45a59b91fe44'; CALL sp__CrearOrden('Nemesio Yanes', '2026-04-05', '[{"id_producto": 967015, "cantidad_unidades": 17}, {"id_producto": 886036, "cantidad_unidades": 14}, {"id_producto": 184778, "cantidad_unidades": 15}, {"id_producto": 733497, "cantidad_unidades": 15}, {"id_producto": 569432, "cantidad_unidades": 19}]', @id_orden);
-SET @id_orden='01a22b10-2b60-784f-a662-f1bae77bf229'; CALL sp__CrearOrden('Patrido Rentería', '2026-11-26', '[{"id_producto": 726072, "cantidad_unidades": 16}, {"id_producto": 192178, "cantidad_unidades": 16}, {"id_producto": 924564, "cantidad_unidades": 17}, {"id_producto": 179398, "cantidad_unidades": 17}, {"id_producto": 617885, "cantidad_unidades": 4}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7553-989b-6c2bc7ae812a'; CALL sp__CrearOrden('Beinvenido Elizondo', '2026-11-24', '[{"id_producto": 179398, "cantidad_unidades": 14}, {"id_producto": 100754, "cantidad_unidades": 17}, {"id_producto": 184778, "cantidad_unidades": 18}, {"id_producto": 120276, "cantidad_unidades": 13}, {"id_producto": 777155, "cantidad_unidades": 14}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7daf-840c-df470ea126c7'; CALL sp__CrearOrden('Turi Leal', '2026-01-12', '[{"id_producto": 922695, "cantidad_unidades": 19}, {"id_producto": 583731, "cantidad_unidades": 12}, {"id_producto": 697399, "cantidad_unidades": 15}, {"id_producto": 328507, "cantidad_unidades": 7}, {"id_producto": 722727, "cantidad_unidades": 17}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7551-9205-698caa21db6e'; CALL sp__CrearOrden('Timoteo Valenzuela', '2026-05-03', '[{"id_producto": 650727, "cantidad_unidades": 13}, {"id_producto": 192178, "cantidad_unidades": 11}, {"id_producto": 722070, "cantidad_unidades": 12}, {"id_producto": 662099, "cantidad_unidades": 19}, {"id_producto": 179398, "cantidad_unidades": 19}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7e19-99a2-718aa93ae6b2'; CALL sp__CrearOrden('Cipriana Gamez', '2026-10-13', '[{"id_producto": 617885, "cantidad_unidades": 17}, {"id_producto": 733497, "cantidad_unidades": 12}, {"id_producto": 241384, "cantidad_unidades": 6}, {"id_producto": 886036, "cantidad_unidades": 4}, {"id_producto": 181850, "cantidad_unidades": 18}]', @id_orden);
-SET @id_orden='01a22b10-2b60-79a8-8878-c0a9506f135d'; CALL sp__CrearOrden('Aldona Madrid', '2026-11-26', '[{"id_producto": 184778, "cantidad_unidades": 4}, {"id_producto": 967015, "cantidad_unidades": 13}, {"id_producto": 192178, "cantidad_unidades": 7}, {"id_producto": 149345, "cantidad_unidades": 18}, {"id_producto": 185673, "cantidad_unidades": 19}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7840-a64e-ce69c6a9b941'; CALL sp__CrearOrden('Felisa Castro', '2026-08-15', '[{"id_producto": 181850, "cantidad_unidades": 19}, {"id_producto": 184778, "cantidad_unidades": 11}, {"id_producto": 561036, "cantidad_unidades": 3}, {"id_producto": 149345, "cantidad_unidades": 19}, {"id_producto": 609074, "cantidad_unidades": 4}]', @id_orden);
-SET @id_orden='01a22b10-2b60-77e2-8b7d-f018bec9e959'; CALL sp__CrearOrden('Ginebra Espinosa', '2026-09-21', '[{"id_producto": 278407, "cantidad_unidades": 3}, {"id_producto": 777155, "cantidad_unidades": 19}, {"id_producto": 149345, "cantidad_unidades": 8}, {"id_producto": 967015, "cantidad_unidades": 2}, {"id_producto": 733497, "cantidad_unidades": 8}]', @id_orden);
-SET @id_orden='01a22b10-2b60-787d-af12-9e2fd4d93187'; CALL sp__CrearOrden('Raimundo Griego', '2026-10-16', '[{"id_producto": 181850, "cantidad_unidades": 19}, {"id_producto": 278407, "cantidad_unidades": 18}, {"id_producto": 120276, "cantidad_unidades": 18}, {"id_producto": 739969, "cantidad_unidades": 14}, {"id_producto": 513560, "cantidad_unidades": 19}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7673-adb9-749c7ab840cd'; CALL sp__CrearOrden('Esme Godoy', '2026-01-07', '[{"id_producto": 722070, "cantidad_unidades": 9}, {"id_producto": 922695, "cantidad_unidades": 16}, {"id_producto": 533991, "cantidad_unidades": 11}, {"id_producto": 650727, "cantidad_unidades": 6}, {"id_producto": 278407, "cantidad_unidades": 7}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7084-b93e-f48b24c6861f'; CALL sp__CrearOrden('Lazaro Saldivar', '2026-05-28', '[{"id_producto": 278407, "cantidad_unidades": 2}, {"id_producto": 777155, "cantidad_unidades": 6}, {"id_producto": 733497, "cantidad_unidades": 10}, {"id_producto": 571913, "cantidad_unidades": 9}, {"id_producto": 497296, "cantidad_unidades": 13}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7a89-9f13-35d4339f66a9'; CALL sp__CrearOrden('Alyss Yami', '2026-10-13', '[{"id_producto": 617885, "cantidad_unidades": 8}, {"id_producto": 886036, "cantidad_unidades": 11}, {"id_producto": 610090, "cantidad_unidades": 7}, {"id_producto": 603739, "cantidad_unidades": 13}, {"id_producto": 609074, "cantidad_unidades": 10}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7c9a-acd7-da77f648c078'; CALL sp__CrearOrden('Frasco Puga', '2026-04-21', '[{"id_producto": 616123, "cantidad_unidades": 11}, {"id_producto": 162962, "cantidad_unidades": 2}, {"id_producto": 650727, "cantidad_unidades": 19}, {"id_producto": 697399, "cantidad_unidades": 5}, {"id_producto": 561036, "cantidad_unidades": 6}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7beb-91d3-01f04d5b7070'; CALL sp__CrearOrden('Ramone Haro', '2026-01-24', '[{"id_producto": 184778, "cantidad_unidades": 14}, {"id_producto": 185673, "cantidad_unidades": 13}, {"id_producto": 697399, "cantidad_unidades": 7}, {"id_producto": 313886, "cantidad_unidades": 3}, {"id_producto": 616123, "cantidad_unidades": 2}]', @id_orden);
-SET @id_orden='01a22b10-2b60-709a-86f6-848f9fe34c39'; CALL sp__CrearOrden('Danita Olmos', '2026-06-30', '[{"id_producto": 569432, "cantidad_unidades": 8}, {"id_producto": 617885, "cantidad_unidades": 5}, {"id_producto": 924564, "cantidad_unidades": 9}, {"id_producto": 697399, "cantidad_unidades": 2}, {"id_producto": 726072, "cantidad_unidades": 5}]', @id_orden);
-SET @id_orden='01a22b10-2b60-778c-b716-d302bbc7c170'; CALL sp__CrearOrden('Celestina Laureano', '2026-08-25', '[{"id_producto": 828965, "cantidad_unidades": 7}, {"id_producto": 181850, "cantidad_unidades": 9}, {"id_producto": 616123, "cantidad_unidades": 14}, {"id_producto": 924564, "cantidad_unidades": 19}, {"id_producto": 610090, "cantidad_unidades": 15}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7768-a855-eeca2e3a2081'; CALL sp__CrearOrden('Ismael Bétancourt', '2026-04-22', '[{"id_producto": 808211, "cantidad_unidades": 5}, {"id_producto": 922695, "cantidad_unidades": 4}, {"id_producto": 184778, "cantidad_unidades": 9}, {"id_producto": 328507, "cantidad_unidades": 16}, {"id_producto": 162962, "cantidad_unidades": 4}]', @id_orden);
-SET @id_orden='01a22b10-2b60-710b-8a87-b8402f84ced0'; CALL sp__CrearOrden('Raimundo Bustos', '2026-08-21', '[{"id_producto": 149345, "cantidad_unidades": 2}, {"id_producto": 808211, "cantidad_unidades": 13}, {"id_producto": 184778, "cantidad_unidades": 4}, {"id_producto": 184100, "cantidad_unidades": 3}, {"id_producto": 278407, "cantidad_unidades": 17}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7f41-89c5-49b4c3d9a78a'; CALL sp__CrearOrden('Bryssa Lovato', '2026-10-08', '[{"id_producto": 697399, "cantidad_unidades": 14}, {"id_producto": 808211, "cantidad_unidades": 13}, {"id_producto": 241384, "cantidad_unidades": 17}, {"id_producto": 100754, "cantidad_unidades": 10}, {"id_producto": 313886, "cantidad_unidades": 3}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7e6b-beca-a1796b3cda63'; CALL sp__CrearOrden('Alvarita Escobedo', '2026-03-28', '[{"id_producto": 100754, "cantidad_unidades": 16}, {"id_producto": 886036, "cantidad_unidades": 14}, {"id_producto": 617885, "cantidad_unidades": 5}, {"id_producto": 610090, "cantidad_unidades": 3}, {"id_producto": 278407, "cantidad_unidades": 15}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7246-a824-9ff3b2366b65'; CALL sp__CrearOrden('Gualterio Santiago', '2026-05-29', '[{"id_producto": 603739, "cantidad_unidades": 3}, {"id_producto": 179398, "cantidad_unidades": 17}, {"id_producto": 162962, "cantidad_unidades": 18}, {"id_producto": 561036, "cantidad_unidades": 9}, {"id_producto": 278407, "cantidad_unidades": 14}]', @id_orden);
-SET @id_orden='01a22b10-2b60-771f-a0df-7c3af7aa1385'; CALL sp__CrearOrden('Constanza Covarrubias', '2026-03-22', '[{"id_producto": 922695, "cantidad_unidades": 13}, {"id_producto": 617885, "cantidad_unidades": 19}, {"id_producto": 697399, "cantidad_unidades": 14}, {"id_producto": 513560, "cantidad_unidades": 18}, {"id_producto": 185673, "cantidad_unidades": 10}]', @id_orden);
-SET @id_orden='01a22b10-2b60-777a-bbee-635f0907a6fb'; CALL sp__CrearOrden('Calida Estévez', '2026-06-30', '[{"id_producto": 916827, "cantidad_unidades": 16}, {"id_producto": 931434, "cantidad_unidades": 5}, {"id_producto": 185673, "cantidad_unidades": 2}, {"id_producto": 340702, "cantidad_unidades": 8}, {"id_producto": 531563, "cantidad_unidades": 11}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7e10-ac1b-eba37ce69704'; CALL sp__CrearOrden('Felisa Vega', '2026-07-16', '[{"id_producto": 828965, "cantidad_unidades": 11}, {"id_producto": 278407, "cantidad_unidades": 18}, {"id_producto": 227623, "cantidad_unidades": 3}, {"id_producto": 531563, "cantidad_unidades": 14}, {"id_producto": 120276, "cantidad_unidades": 13}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7fa2-bb14-566e59e6bbb1'; CALL sp__CrearOrden('Mani Parra', '2026-05-08', '[{"id_producto": 561036, "cantidad_unidades": 10}, {"id_producto": 497296, "cantidad_unidades": 2}, {"id_producto": 886036, "cantidad_unidades": 7}, {"id_producto": 808211, "cantidad_unidades": 10}, {"id_producto": 777155, "cantidad_unidades": 14}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7f8f-bc98-3819a841a699'; CALL sp__CrearOrden('Carlos Franco', '2026-02-04', '[{"id_producto": 162962, "cantidad_unidades": 6}, {"id_producto": 828965, "cantidad_unidades": 4}, {"id_producto": 922695, "cantidad_unidades": 9}, {"id_producto": 497296, "cantidad_unidades": 4}, {"id_producto": 531563, "cantidad_unidades": 9}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7b3f-b1ef-0795e17f058f'; CALL sp__CrearOrden('Concepcion Alejandro', '2026-05-10', '[{"id_producto": 924564, "cantidad_unidades": 14}, {"id_producto": 650727, "cantidad_unidades": 12}, {"id_producto": 533991, "cantidad_unidades": 8}, {"id_producto": 184778, "cantidad_unidades": 8}, {"id_producto": 149345, "cantidad_unidades": 14}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7650-85c3-eec429bdfc75'; CALL sp__CrearOrden('Miguel Aguayo', '2026-09-28', '[{"id_producto": 931434, "cantidad_unidades": 11}, {"id_producto": 743103, "cantidad_unidades": 7}, {"id_producto": 162962, "cantidad_unidades": 18}, {"id_producto": 722727, "cantidad_unidades": 19}, {"id_producto": 184778, "cantidad_unidades": 18}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7470-b11d-29cc8b76aa67'; CALL sp__CrearOrden('Aureliana Jaramillo', '2026-03-29', '[{"id_producto": 241384, "cantidad_unidades": 8}, {"id_producto": 739969, "cantidad_unidades": 15}, {"id_producto": 828965, "cantidad_unidades": 15}, {"id_producto": 733497, "cantidad_unidades": 2}, {"id_producto": 722727, "cantidad_unidades": 17}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7be3-96fe-10bb391bb3ea'; CALL sp__CrearOrden('Roberto Quintero de la cruz', '2026-02-07', '[{"id_producto": 531563, "cantidad_unidades": 3}, {"id_producto": 569432, "cantidad_unidades": 13}, {"id_producto": 808211, "cantidad_unidades": 14}, {"id_producto": 179398, "cantidad_unidades": 5}, {"id_producto": 886036, "cantidad_unidades": 3}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7748-b8f8-13026e16617a'; CALL sp__CrearOrden('Elvira Gracia', '2026-06-29', '[{"id_producto": 535407, "cantidad_unidades": 18}, {"id_producto": 227623, "cantidad_unidades": 19}, {"id_producto": 924564, "cantidad_unidades": 11}, {"id_producto": 739969, "cantidad_unidades": 19}, {"id_producto": 162962, "cantidad_unidades": 5}]', @id_orden);
-SET @id_orden='01a22b10-2b60-7ab1-af13-338754aae265'; CALL sp__CrearOrden('Elvio Morales', '2026-07-06', '[{"id_producto": 100754, "cantidad_unidades": 4}, {"id_producto": 931434, "cantidad_unidades": 15}, {"id_producto": 569432, "cantidad_unidades": 10}, {"id_producto": 571913, "cantidad_unidades": 10}, {"id_producto": 149345, "cantidad_unidades": 3}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7850-8c04-4554f0a40661'; CALL sp__CrearOrden('Pueblo Mercado', '2026-11-26', '[{"id_producto": 100754, "cantidad_unidades": 3}, {"id_producto": 340702, "cantidad_unidades": 16}, {"id_producto": 726072, "cantidad_unidades": 16}, {"id_producto": 922695, "cantidad_unidades": 10}, {"id_producto": 533991, "cantidad_unidades": 2}]', @id_orden);
+SET @id_orden='01a23e0d-c420-77c3-bb6b-4ad8fcd03408'; CALL sp__CrearOrden('Garbina Abeyta', '2026-08-24', '[{"id_producto": 739969, "cantidad_unidades": 3}, {"id_producto": 922695, "cantidad_unidades": 15}, {"id_producto": 162962, "cantidad_unidades": 17}, {"id_producto": 531563, "cantidad_unidades": 6}, {"id_producto": 828965, "cantidad_unidades": 10}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7d0c-9a60-a98ab97a85cc'; CALL sp__CrearOrden('Allyce Gracia', '2026-08-04', '[{"id_producto": 184100, "cantidad_unidades": 17}, {"id_producto": 533991, "cantidad_unidades": 7}, {"id_producto": 922695, "cantidad_unidades": 14}, {"id_producto": 616123, "cantidad_unidades": 17}, {"id_producto": 610090, "cantidad_unidades": 15}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7955-bbbf-38b43f3fb5cd'; CALL sp__CrearOrden('Ruben Rascón', '2026-04-24', '[{"id_producto": 149345, "cantidad_unidades": 3}, {"id_producto": 181850, "cantidad_unidades": 13}, {"id_producto": 100754, "cantidad_unidades": 10}, {"id_producto": 535407, "cantidad_unidades": 8}, {"id_producto": 603739, "cantidad_unidades": 18}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7420-abf9-86c00d4853fd'; CALL sp__CrearOrden('Dina Kanzaki', '2026-07-29', '[{"id_producto": 808211, "cantidad_unidades": 19}, {"id_producto": 922695, "cantidad_unidades": 19}, {"id_producto": 583731, "cantidad_unidades": 8}, {"id_producto": 697399, "cantidad_unidades": 6}, {"id_producto": 609074, "cantidad_unidades": 12}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7ba1-90aa-fa556dfc745f'; CALL sp__CrearOrden('Severo Botello', '2026-05-26', '[{"id_producto": 181850, "cantidad_unidades": 6}, {"id_producto": 743103, "cantidad_unidades": 19}, {"id_producto": 569432, "cantidad_unidades": 13}, {"id_producto": 733497, "cantidad_unidades": 16}, {"id_producto": 227623, "cantidad_unidades": 11}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7c4f-8858-e815454ac28f'; CALL sp__CrearOrden('Mannie Limón', '2026-02-20', '[{"id_producto": 722727, "cantidad_unidades": 11}, {"id_producto": 120276, "cantidad_unidades": 13}, {"id_producto": 603739, "cantidad_unidades": 9}, {"id_producto": 179398, "cantidad_unidades": 3}, {"id_producto": 967015, "cantidad_unidades": 17}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7a73-a35d-250b3875b1f4'; CALL sp__CrearOrden('Carmita Ureña', '2026-08-11', '[{"id_producto": 617885, "cantidad_unidades": 18}, {"id_producto": 916827, "cantidad_unidades": 13}, {"id_producto": 743103, "cantidad_unidades": 8}, {"id_producto": 886036, "cantidad_unidades": 18}, {"id_producto": 174536, "cantidad_unidades": 10}]', @id_orden);
+SET @id_orden='01a23e0d-c420-75e5-953f-fd16b9392553'; CALL sp__CrearOrden('Elvira Montaño', '2026-06-29', '[{"id_producto": 616123, "cantidad_unidades": 19}, {"id_producto": 174536, "cantidad_unidades": 3}, {"id_producto": 340702, "cantidad_unidades": 9}, {"id_producto": 617885, "cantidad_unidades": 3}, {"id_producto": 743103, "cantidad_unidades": 16}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7598-b67f-45ac9fcf74f7'; CALL sp__CrearOrden('Benigna Sánchez', '2026-10-13', '[{"id_producto": 328507, "cantidad_unidades": 13}, {"id_producto": 497296, "cantidad_unidades": 17}, {"id_producto": 531563, "cantidad_unidades": 16}, {"id_producto": 313886, "cantidad_unidades": 5}, {"id_producto": 120276, "cantidad_unidades": 4}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7366-a292-62d83fd55dca'; CALL sp__CrearOrden('Bibiana Echevarría', '2026-05-19', '[{"id_producto": 340702, "cantidad_unidades": 5}, {"id_producto": 241384, "cantidad_unidades": 10}, {"id_producto": 697399, "cantidad_unidades": 15}, {"id_producto": 181850, "cantidad_unidades": 14}, {"id_producto": 300610, "cantidad_unidades": 19}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7318-8e8a-5ae5be6723f7'; CALL sp__CrearOrden('Amalure Robles', '2026-05-22', '[{"id_producto": 739969, "cantidad_unidades": 16}, {"id_producto": 340702, "cantidad_unidades": 6}, {"id_producto": 497296, "cantidad_unidades": 10}, {"id_producto": 162962, "cantidad_unidades": 12}, {"id_producto": 743103, "cantidad_unidades": 17}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7a56-839c-a667e41f25d0'; CALL sp__CrearOrden('Dolce Muñoz', '2026-11-14', '[{"id_producto": 179398, "cantidad_unidades": 16}, {"id_producto": 561036, "cantidad_unidades": 13}, {"id_producto": 184100, "cantidad_unidades": 3}, {"id_producto": 535407, "cantidad_unidades": 7}, {"id_producto": 922695, "cantidad_unidades": 13}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7dbf-9048-1aa29ac61c6f'; CALL sp__CrearOrden('Julian Ocampo', '2026-09-13', '[{"id_producto": 603739, "cantidad_unidades": 15}, {"id_producto": 181850, "cantidad_unidades": 10}, {"id_producto": 924564, "cantidad_unidades": 19}, {"id_producto": 617885, "cantidad_unidades": 2}, {"id_producto": 241384, "cantidad_unidades": 18}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7c1d-9216-31c15af27f26'; CALL sp__CrearOrden('Rufo Esquivel', '2026-11-07', '[{"id_producto": 924564, "cantidad_unidades": 5}, {"id_producto": 174536, "cantidad_unidades": 12}, {"id_producto": 313886, "cantidad_unidades": 10}, {"id_producto": 777155, "cantidad_unidades": 6}, {"id_producto": 603739, "cantidad_unidades": 5}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7b9a-8d32-f5f2bc603b57'; CALL sp__CrearOrden('Engracia Paz', '2026-07-03', '[{"id_producto": 931434, "cantidad_unidades": 8}, {"id_producto": 967015, "cantidad_unidades": 11}, {"id_producto": 300610, "cantidad_unidades": 16}, {"id_producto": 722727, "cantidad_unidades": 17}, {"id_producto": 916827, "cantidad_unidades": 17}]', @id_orden);
+SET @id_orden='01a23e0d-c420-794c-a780-c4c5dd36a313'; CALL sp__CrearOrden('Quique Barraza', '2026-10-21', '[{"id_producto": 777155, "cantidad_unidades": 13}, {"id_producto": 569432, "cantidad_unidades": 16}, {"id_producto": 174536, "cantidad_unidades": 6}, {"id_producto": 100754, "cantidad_unidades": 17}, {"id_producto": 181850, "cantidad_unidades": 12}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7506-95db-e911699431ce'; CALL sp__CrearOrden('Juan Quinta', '2026-10-31', '[{"id_producto": 149345, "cantidad_unidades": 9}, {"id_producto": 184778, "cantidad_unidades": 2}, {"id_producto": 561036, "cantidad_unidades": 9}, {"id_producto": 610090, "cantidad_unidades": 3}, {"id_producto": 340702, "cantidad_unidades": 7}]', @id_orden);
+SET @id_orden='01a23e0d-c420-72dc-b970-c87e4163f7e8'; CALL sp__CrearOrden('Estevon Raya', '2026-01-21', '[{"id_producto": 181850, "cantidad_unidades": 9}, {"id_producto": 533991, "cantidad_unidades": 10}, {"id_producto": 179398, "cantidad_unidades": 16}, {"id_producto": 561036, "cantidad_unidades": 3}, {"id_producto": 174536, "cantidad_unidades": 2}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7857-832d-733c5cf66e47'; CALL sp__CrearOrden('Eneas Carrero', '2026-02-14', '[{"id_producto": 278407, "cantidad_unidades": 19}, {"id_producto": 722070, "cantidad_unidades": 8}, {"id_producto": 120276, "cantidad_unidades": 3}, {"id_producto": 313886, "cantidad_unidades": 9}, {"id_producto": 650727, "cantidad_unidades": 19}]', @id_orden);
+SET @id_orden='01a23e0d-c420-747a-851f-78b9613762c4'; CALL sp__CrearOrden('Victoro Ponce', '2026-01-08', '[{"id_producto": 569432, "cantidad_unidades": 10}, {"id_producto": 922695, "cantidad_unidades": 17}, {"id_producto": 149345, "cantidad_unidades": 12}, {"id_producto": 227623, "cantidad_unidades": 7}, {"id_producto": 722070, "cantidad_unidades": 10}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7449-8e7f-025b56b324c4'; CALL sp__CrearOrden('Belle Vélez', '2026-10-20', '[{"id_producto": 922695, "cantidad_unidades": 18}, {"id_producto": 609074, "cantidad_unidades": 3}, {"id_producto": 192178, "cantidad_unidades": 4}, {"id_producto": 185673, "cantidad_unidades": 16}, {"id_producto": 179398, "cantidad_unidades": 8}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7441-8ee6-1faa2f3997b0'; CALL sp__CrearOrden('Hermosa Tórrez', '2026-04-23', '[{"id_producto": 227623, "cantidad_unidades": 16}, {"id_producto": 181850, "cantidad_unidades": 2}, {"id_producto": 650727, "cantidad_unidades": 6}, {"id_producto": 340702, "cantidad_unidades": 16}, {"id_producto": 497296, "cantidad_unidades": 18}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7fe0-869d-04022a1dca76'; CALL sp__CrearOrden('Teo Valentín', '2026-09-07', '[{"id_producto": 931434, "cantidad_unidades": 13}, {"id_producto": 722727, "cantidad_unidades": 17}, {"id_producto": 561036, "cantidad_unidades": 5}, {"id_producto": 739969, "cantidad_unidades": 15}, {"id_producto": 120276, "cantidad_unidades": 2}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7c90-8dce-0d4950af9ed8'; CALL sp__CrearOrden('Xalvador Kanzaki', '2026-10-25', '[{"id_producto": 328507, "cantidad_unidades": 18}, {"id_producto": 616123, "cantidad_unidades": 13}, {"id_producto": 583731, "cantidad_unidades": 15}, {"id_producto": 571913, "cantidad_unidades": 10}, {"id_producto": 535407, "cantidad_unidades": 16}]', @id_orden);
+SET @id_orden='01a23e0d-c420-73b7-8729-9eb1bf67f7c8'; CALL sp__CrearOrden('Aldonza Rivas', '2026-05-21', '[{"id_producto": 616123, "cantidad_unidades": 5}, {"id_producto": 967015, "cantidad_unidades": 14}, {"id_producto": 497296, "cantidad_unidades": 18}, {"id_producto": 100754, "cantidad_unidades": 19}, {"id_producto": 583731, "cantidad_unidades": 7}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7bba-8d2c-516e4d2855c6'; CALL sp__CrearOrden('Damario Tamez', '2026-10-17', '[{"id_producto": 328507, "cantidad_unidades": 18}, {"id_producto": 120276, "cantidad_unidades": 17}, {"id_producto": 922695, "cantidad_unidades": 18}, {"id_producto": 931434, "cantidad_unidades": 7}, {"id_producto": 497296, "cantidad_unidades": 8}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7c85-b30d-8029c090a016'; CALL sp__CrearOrden('Roldan Toledo', '2026-10-22', '[{"id_producto": 149345, "cantidad_unidades": 14}, {"id_producto": 739969, "cantidad_unidades": 10}, {"id_producto": 328507, "cantidad_unidades": 8}, {"id_producto": 697399, "cantidad_unidades": 7}, {"id_producto": 179398, "cantidad_unidades": 5}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7d88-ba2a-d3a3eef08e22'; CALL sp__CrearOrden('Estephanie Ibarra', '2026-05-30', '[{"id_producto": 162962, "cantidad_unidades": 11}, {"id_producto": 300610, "cantidad_unidades": 2}, {"id_producto": 328507, "cantidad_unidades": 3}, {"id_producto": 662099, "cantidad_unidades": 8}, {"id_producto": 569432, "cantidad_unidades": 14}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7281-99b6-df0f1ccb2973'; CALL sp__CrearOrden('Mano Macías', '2026-01-17', '[{"id_producto": 616123, "cantidad_unidades": 2}, {"id_producto": 610090, "cantidad_unidades": 16}, {"id_producto": 227623, "cantidad_unidades": 13}, {"id_producto": 922695, "cantidad_unidades": 7}, {"id_producto": 497296, "cantidad_unidades": 13}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7669-af58-d5352ea5f5b3'; CALL sp__CrearOrden('Dreena Puga', '2026-03-30', '[{"id_producto": 886036, "cantidad_unidades": 6}, {"id_producto": 609074, "cantidad_unidades": 15}, {"id_producto": 733497, "cantidad_unidades": 17}, {"id_producto": 328507, "cantidad_unidades": 17}, {"id_producto": 617885, "cantidad_unidades": 5}]', @id_orden);
+SET @id_orden='01a23e0d-c420-791f-a790-3c08fd2d2e50'; CALL sp__CrearOrden('Teyo Hernández', '2026-11-09', '[{"id_producto": 497296, "cantidad_unidades": 3}, {"id_producto": 340702, "cantidad_unidades": 2}, {"id_producto": 227623, "cantidad_unidades": 18}, {"id_producto": 313886, "cantidad_unidades": 7}, {"id_producto": 531563, "cantidad_unidades": 15}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7c0b-b3c0-79f4c5acc229'; CALL sp__CrearOrden('Abund Tamayo', '2026-08-11', '[{"id_producto": 571913, "cantidad_unidades": 6}, {"id_producto": 650727, "cantidad_unidades": 5}, {"id_producto": 513560, "cantidad_unidades": 17}, {"id_producto": 916827, "cantidad_unidades": 10}, {"id_producto": 535407, "cantidad_unidades": 8}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7c05-9ae9-52960abef271'; CALL sp__CrearOrden('Clementina Lemus', '2026-09-16', '[{"id_producto": 922695, "cantidad_unidades": 4}, {"id_producto": 886036, "cantidad_unidades": 6}, {"id_producto": 571913, "cantidad_unidades": 7}, {"id_producto": 617885, "cantidad_unidades": 12}, {"id_producto": 967015, "cantidad_unidades": 11}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7f51-8cb9-e274adefdbd1'; CALL sp__CrearOrden('Silverio Navarrete', '2026-10-29', '[{"id_producto": 743103, "cantidad_unidades": 6}, {"id_producto": 722070, "cantidad_unidades": 6}, {"id_producto": 535407, "cantidad_unidades": 6}, {"id_producto": 192178, "cantidad_unidades": 2}, {"id_producto": 533991, "cantidad_unidades": 14}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7475-ba85-7fed66e0379c'; CALL sp__CrearOrden('Cesaro Leyva', '2026-05-02', '[{"id_producto": 313886, "cantidad_unidades": 8}, {"id_producto": 513560, "cantidad_unidades": 2}, {"id_producto": 610090, "cantidad_unidades": 9}, {"id_producto": 967015, "cantidad_unidades": 4}, {"id_producto": 733497, "cantidad_unidades": 13}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7dd7-8a97-6b603e177ccf'; CALL sp__CrearOrden('Eli Quiñones', '2026-10-14', '[{"id_producto": 340702, "cantidad_unidades": 6}, {"id_producto": 241384, "cantidad_unidades": 16}, {"id_producto": 922695, "cantidad_unidades": 18}, {"id_producto": 726072, "cantidad_unidades": 16}, {"id_producto": 610090, "cantidad_unidades": 17}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7c68-89b9-8904e6f46252'; CALL sp__CrearOrden('Ramirez Adame', '2026-06-02', '[{"id_producto": 184100, "cantidad_unidades": 16}, {"id_producto": 916827, "cantidad_unidades": 4}, {"id_producto": 185673, "cantidad_unidades": 6}, {"id_producto": 535407, "cantidad_unidades": 13}, {"id_producto": 278407, "cantidad_unidades": 7}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7ec1-8d48-6f05af543e77'; CALL sp__CrearOrden('Celesta Pérez', '2026-11-03', '[{"id_producto": 184778, "cantidad_unidades": 13}, {"id_producto": 497296, "cantidad_unidades": 4}, {"id_producto": 726072, "cantidad_unidades": 19}, {"id_producto": 739969, "cantidad_unidades": 19}, {"id_producto": 241384, "cantidad_unidades": 15}]', @id_orden);
+SET @id_orden='01a23e0d-c420-72af-8dea-6fb13537cff5'; CALL sp__CrearOrden('Tauro Paredes', '2026-06-29', '[{"id_producto": 616123, "cantidad_unidades": 2}, {"id_producto": 571913, "cantidad_unidades": 17}, {"id_producto": 777155, "cantidad_unidades": 18}, {"id_producto": 916827, "cantidad_unidades": 17}, {"id_producto": 278407, "cantidad_unidades": 14}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7255-b450-3067ca964185'; CALL sp__CrearOrden('Dalila Sisneros', '2026-10-16', '[{"id_producto": 609074, "cantidad_unidades": 15}, {"id_producto": 603739, "cantidad_unidades": 15}, {"id_producto": 184778, "cantidad_unidades": 19}, {"id_producto": 227623, "cantidad_unidades": 18}, {"id_producto": 931434, "cantidad_unidades": 16}]', @id_orden);
+SET @id_orden='01a23e0d-c420-719a-9608-e090e43900ff'; CALL sp__CrearOrden('Bryssa Jimínez', '2026-11-01', '[{"id_producto": 609074, "cantidad_unidades": 10}, {"id_producto": 227623, "cantidad_unidades": 13}, {"id_producto": 617885, "cantidad_unidades": 4}, {"id_producto": 571913, "cantidad_unidades": 16}, {"id_producto": 924564, "cantidad_unidades": 12}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7190-8231-b940cc18ae3a'; CALL sp__CrearOrden('Alegria Centeno', '2026-06-16', '[{"id_producto": 743103, "cantidad_unidades": 4}, {"id_producto": 184778, "cantidad_unidades": 11}, {"id_producto": 149345, "cantidad_unidades": 4}, {"id_producto": 808211, "cantidad_unidades": 19}, {"id_producto": 533991, "cantidad_unidades": 6}]', @id_orden);
+SET @id_orden='01a23e0d-c420-70cc-be7b-dbebc53e5162'; CALL sp__CrearOrden('Hernandez Montemayor', '2026-08-14', '[{"id_producto": 617885, "cantidad_unidades": 12}, {"id_producto": 497296, "cantidad_unidades": 11}, {"id_producto": 184778, "cantidad_unidades": 11}, {"id_producto": 278407, "cantidad_unidades": 11}, {"id_producto": 610090, "cantidad_unidades": 7}]', @id_orden);
+SET @id_orden='01a23e0d-c420-74a1-b457-03fdca4ef022'; CALL sp__CrearOrden('Coleta Escamilla', '2026-09-19', '[{"id_producto": 192178, "cantidad_unidades": 18}, {"id_producto": 916827, "cantidad_unidades": 10}, {"id_producto": 531563, "cantidad_unidades": 5}, {"id_producto": 886036, "cantidad_unidades": 3}, {"id_producto": 184100, "cantidad_unidades": 2}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7977-9414-1c8a3827b46a'; CALL sp__CrearOrden('Criston Holguín', '2026-05-09', '[{"id_producto": 916827, "cantidad_unidades": 3}, {"id_producto": 513560, "cantidad_unidades": 19}, {"id_producto": 828965, "cantidad_unidades": 14}, {"id_producto": 300610, "cantidad_unidades": 9}, {"id_producto": 241384, "cantidad_unidades": 11}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7252-b042-d199da606e72'; CALL sp__CrearOrden('Chrisanne Banda', '2026-02-05', '[{"id_producto": 697399, "cantidad_unidades": 19}, {"id_producto": 886036, "cantidad_unidades": 2}, {"id_producto": 227623, "cantidad_unidades": 3}, {"id_producto": 617885, "cantidad_unidades": 10}, {"id_producto": 610090, "cantidad_unidades": 7}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7126-b093-53943a79f215'; CALL sp__CrearOrden('Armanda Arce', '2026-06-26', '[{"id_producto": 185673, "cantidad_unidades": 16}, {"id_producto": 662099, "cantidad_unidades": 11}, {"id_producto": 162962, "cantidad_unidades": 6}, {"id_producto": 184778, "cantidad_unidades": 13}, {"id_producto": 828965, "cantidad_unidades": 2}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7512-b8ac-2806c445d02e'; CALL sp__CrearOrden('Pirro Rael', '2026-06-14', '[{"id_producto": 184100, "cantidad_unidades": 3}, {"id_producto": 739969, "cantidad_unidades": 7}, {"id_producto": 922695, "cantidad_unidades": 13}, {"id_producto": 722727, "cantidad_unidades": 7}, {"id_producto": 278407, "cantidad_unidades": 18}]', @id_orden);
+SET @id_orden='01a23e0d-c420-795f-986a-743e27339243'; CALL sp__CrearOrden('Teyo Archuleta', '2026-01-05', '[{"id_producto": 184778, "cantidad_unidades": 18}, {"id_producto": 241384, "cantidad_unidades": 12}, {"id_producto": 697399, "cantidad_unidades": 2}, {"id_producto": 278407, "cantidad_unidades": 17}, {"id_producto": 743103, "cantidad_unidades": 2}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7dc8-9f31-934ce6ffa578'; CALL sp__CrearOrden('Renaldo Pacheco', '2026-08-26', '[{"id_producto": 924564, "cantidad_unidades": 4}, {"id_producto": 184100, "cantidad_unidades": 18}, {"id_producto": 149345, "cantidad_unidades": 17}, {"id_producto": 313886, "cantidad_unidades": 17}, {"id_producto": 227623, "cantidad_unidades": 16}]', @id_orden);
+SET @id_orden='01a23e0d-c420-78a2-8a1f-cb86da36de61'; CALL sp__CrearOrden('Sebastiano Krauel natera', '2026-02-21', '[{"id_producto": 743103, "cantidad_unidades": 17}, {"id_producto": 571913, "cantidad_unidades": 17}, {"id_producto": 162962, "cantidad_unidades": 15}, {"id_producto": 569432, "cantidad_unidades": 16}, {"id_producto": 924564, "cantidad_unidades": 8}]', @id_orden);
+SET @id_orden='01a23e0d-c420-701b-b446-8fd03f174b12'; CALL sp__CrearOrden('Xalbador Dueñas', '2026-04-27', '[{"id_producto": 227623, "cantidad_unidades": 7}, {"id_producto": 162962, "cantidad_unidades": 9}, {"id_producto": 603739, "cantidad_unidades": 8}, {"id_producto": 300610, "cantidad_unidades": 13}, {"id_producto": 583731, "cantidad_unidades": 19}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7dc7-a42b-41ea12ae0592'; CALL sp__CrearOrden('Cesara Karan', '2026-11-30', '[{"id_producto": 922695, "cantidad_unidades": 15}, {"id_producto": 533991, "cantidad_unidades": 2}, {"id_producto": 561036, "cantidad_unidades": 19}, {"id_producto": 278407, "cantidad_unidades": 16}, {"id_producto": 967015, "cantidad_unidades": 16}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7206-81c1-9f56f44aea39'; CALL sp__CrearOrden('Pirro Rosario', '2026-03-26', '[{"id_producto": 100754, "cantidad_unidades": 17}, {"id_producto": 181850, "cantidad_unidades": 18}, {"id_producto": 241384, "cantidad_unidades": 12}, {"id_producto": 184778, "cantidad_unidades": 8}, {"id_producto": 533991, "cantidad_unidades": 6}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7ba9-9d4b-ea707cf64622'; CALL sp__CrearOrden('Mauricio Barragán', '2026-04-22', '[{"id_producto": 916827, "cantidad_unidades": 18}, {"id_producto": 535407, "cantidad_unidades": 3}, {"id_producto": 722727, "cantidad_unidades": 8}, {"id_producto": 610090, "cantidad_unidades": 7}, {"id_producto": 278407, "cantidad_unidades": 14}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7c11-840d-dc978de02986'; CALL sp__CrearOrden('Adella Nevárez', '2026-03-31', '[{"id_producto": 179398, "cantidad_unidades": 19}, {"id_producto": 726072, "cantidad_unidades": 15}, {"id_producto": 149345, "cantidad_unidades": 5}, {"id_producto": 916827, "cantidad_unidades": 6}, {"id_producto": 886036, "cantidad_unidades": 13}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7e2b-9e4e-2ab827bcd52c'; CALL sp__CrearOrden('Gustavo Vergara', '2026-03-10', '[{"id_producto": 603739, "cantidad_unidades": 17}, {"id_producto": 924564, "cantidad_unidades": 17}, {"id_producto": 650727, "cantidad_unidades": 2}, {"id_producto": 184100, "cantidad_unidades": 17}, {"id_producto": 828965, "cantidad_unidades": 4}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7ffe-8a10-f7a40ebcf2f2'; CALL sp__CrearOrden('Ginebra Lucero', '2026-11-23', '[{"id_producto": 120276, "cantidad_unidades": 18}, {"id_producto": 313886, "cantidad_unidades": 15}, {"id_producto": 662099, "cantidad_unidades": 19}, {"id_producto": 184100, "cantidad_unidades": 10}, {"id_producto": 174536, "cantidad_unidades": 10}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7afc-a499-78e1538f708e'; CALL sp__CrearOrden('Anunciacion Anguiano', '2026-06-30', '[{"id_producto": 120276, "cantidad_unidades": 19}, {"id_producto": 662099, "cantidad_unidades": 6}, {"id_producto": 583731, "cantidad_unidades": 17}, {"id_producto": 100754, "cantidad_unidades": 3}, {"id_producto": 313886, "cantidad_unidades": 3}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7276-8c4a-08bc74b07fe0'; CALL sp__CrearOrden('Jovian Salas', '2026-04-21', '[{"id_producto": 179398, "cantidad_unidades": 7}, {"id_producto": 922695, "cantidad_unidades": 11}, {"id_producto": 617885, "cantidad_unidades": 16}, {"id_producto": 328507, "cantidad_unidades": 4}, {"id_producto": 100754, "cantidad_unidades": 19}]', @id_orden);
+SET @id_orden='01a23e0d-c420-71ec-8c23-1d9f21de02d3'; CALL sp__CrearOrden('Romano Dávila', '2026-09-03', '[{"id_producto": 916827, "cantidad_unidades": 14}, {"id_producto": 571913, "cantidad_unidades": 16}, {"id_producto": 561036, "cantidad_unidades": 14}, {"id_producto": 808211, "cantidad_unidades": 14}, {"id_producto": 241384, "cantidad_unidades": 17}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7a3b-81bc-c7046dceab98'; CALL sp__CrearOrden('Mauro Alva', '2026-01-23', '[{"id_producto": 149345, "cantidad_unidades": 18}, {"id_producto": 616123, "cantidad_unidades": 2}, {"id_producto": 922695, "cantidad_unidades": 18}, {"id_producto": 174536, "cantidad_unidades": 18}, {"id_producto": 609074, "cantidad_unidades": 16}]', @id_orden);
+SET @id_orden='01a23e0d-c420-70ea-88fe-e49b989930cd'; CALL sp__CrearOrden('Camila Villegas', '2026-01-26', '[{"id_producto": 278407, "cantidad_unidades": 18}, {"id_producto": 571913, "cantidad_unidades": 9}, {"id_producto": 561036, "cantidad_unidades": 14}, {"id_producto": 184778, "cantidad_unidades": 19}, {"id_producto": 179398, "cantidad_unidades": 15}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7079-8e0f-278d4d96e857'; CALL sp__CrearOrden('Evarado Xana', '2026-11-01', '[{"id_producto": 617885, "cantidad_unidades": 6}, {"id_producto": 610090, "cantidad_unidades": 13}, {"id_producto": 192178, "cantidad_unidades": 6}, {"id_producto": 185673, "cantidad_unidades": 19}, {"id_producto": 184100, "cantidad_unidades": 5}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7296-becd-a7b1ee80bdc3'; CALL sp__CrearOrden('Placido Guajardo', '2026-10-20', '[{"id_producto": 531563, "cantidad_unidades": 5}, {"id_producto": 603739, "cantidad_unidades": 9}, {"id_producto": 726072, "cantidad_unidades": 2}, {"id_producto": 571913, "cantidad_unidades": 3}, {"id_producto": 617885, "cantidad_unidades": 14}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7262-bcf6-d7c25ed5ba4c'; CALL sp__CrearOrden('Filipa Mateo', '2026-06-28', '[{"id_producto": 561036, "cantidad_unidades": 13}, {"id_producto": 583731, "cantidad_unidades": 16}, {"id_producto": 931434, "cantidad_unidades": 6}, {"id_producto": 603739, "cantidad_unidades": 6}, {"id_producto": 743103, "cantidad_unidades": 12}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7e69-9d98-b23657c2781c'; CALL sp__CrearOrden('Victor Jiménez', '2026-04-29', '[{"id_producto": 583731, "cantidad_unidades": 6}, {"id_producto": 313886, "cantidad_unidades": 19}, {"id_producto": 120276, "cantidad_unidades": 19}, {"id_producto": 571913, "cantidad_unidades": 18}, {"id_producto": 967015, "cantidad_unidades": 12}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7408-9559-8992e4bb4cab'; CALL sp__CrearOrden('Galeno Rolón', '2026-02-14', '[{"id_producto": 185673, "cantidad_unidades": 5}, {"id_producto": 278407, "cantidad_unidades": 8}, {"id_producto": 828965, "cantidad_unidades": 3}, {"id_producto": 886036, "cantidad_unidades": 5}, {"id_producto": 120276, "cantidad_unidades": 13}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7f7f-9290-037fab7f60ba'; CALL sp__CrearOrden('Abel Gastélum', '2026-09-01', '[{"id_producto": 531563, "cantidad_unidades": 7}, {"id_producto": 227623, "cantidad_unidades": 13}, {"id_producto": 561036, "cantidad_unidades": 14}, {"id_producto": 697399, "cantidad_unidades": 14}, {"id_producto": 828965, "cantidad_unidades": 10}]', @id_orden);
+SET @id_orden='01a23e0d-c420-794b-9e95-942e4b272c99'; CALL sp__CrearOrden('Aurkena Heredia', '2026-05-21', '[{"id_producto": 610090, "cantidad_unidades": 14}, {"id_producto": 497296, "cantidad_unidades": 7}, {"id_producto": 616123, "cantidad_unidades": 13}, {"id_producto": 603739, "cantidad_unidades": 16}, {"id_producto": 733497, "cantidad_unidades": 11}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7780-9148-7a5840df5ca4'; CALL sp__CrearOrden('Miguel Marrero', '2026-04-21', '[{"id_producto": 278407, "cantidad_unidades": 2}, {"id_producto": 916827, "cantidad_unidades": 16}, {"id_producto": 328507, "cantidad_unidades": 14}, {"id_producto": 300610, "cantidad_unidades": 15}, {"id_producto": 617885, "cantidad_unidades": 19}]', @id_orden);
+SET @id_orden='01a23e0d-c420-77c8-8fb8-727860494be2'; CALL sp__CrearOrden('Reynardo Otero', '2026-11-29', '[{"id_producto": 662099, "cantidad_unidades": 5}, {"id_producto": 340702, "cantidad_unidades": 16}, {"id_producto": 513560, "cantidad_unidades": 18}, {"id_producto": 603739, "cantidad_unidades": 17}, {"id_producto": 922695, "cantidad_unidades": 8}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7f89-90a4-ac1cfe278e28'; CALL sp__CrearOrden('Everardo Zamudio', '2026-08-23', '[{"id_producto": 931434, "cantidad_unidades": 9}, {"id_producto": 561036, "cantidad_unidades": 14}, {"id_producto": 571913, "cantidad_unidades": 11}, {"id_producto": 617885, "cantidad_unidades": 17}, {"id_producto": 192178, "cantidad_unidades": 7}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7dc7-83be-402b5e78415d'; CALL sp__CrearOrden('Fonda Otero', '2026-03-27', '[{"id_producto": 184100, "cantidad_unidades": 18}, {"id_producto": 181850, "cantidad_unidades": 5}, {"id_producto": 733497, "cantidad_unidades": 4}, {"id_producto": 916827, "cantidad_unidades": 14}, {"id_producto": 609074, "cantidad_unidades": 17}]', @id_orden);
+SET @id_orden='01a23e0d-c420-785f-8d6f-efdd79500557'; CALL sp__CrearOrden('Cirilo Tórrez', '2026-04-10', '[{"id_producto": 561036, "cantidad_unidades": 4}, {"id_producto": 533991, "cantidad_unidades": 6}, {"id_producto": 609074, "cantidad_unidades": 11}, {"id_producto": 931434, "cantidad_unidades": 6}, {"id_producto": 583731, "cantidad_unidades": 13}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7bf7-bd38-9643d0e4cd4f'; CALL sp__CrearOrden('Franco Jaimes', '2026-09-08', '[{"id_producto": 241384, "cantidad_unidades": 10}, {"id_producto": 886036, "cantidad_unidades": 2}, {"id_producto": 777155, "cantidad_unidades": 12}, {"id_producto": 931434, "cantidad_unidades": 4}, {"id_producto": 617885, "cantidad_unidades": 4}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7e62-98ae-884e340d113a'; CALL sp__CrearOrden('Palben Paredes', '2026-01-08', '[{"id_producto": 313886, "cantidad_unidades": 18}, {"id_producto": 149345, "cantidad_unidades": 9}, {"id_producto": 828965, "cantidad_unidades": 4}, {"id_producto": 179398, "cantidad_unidades": 9}, {"id_producto": 916827, "cantidad_unidades": 8}]', @id_orden);
+SET @id_orden='01a23e0d-c420-79f0-b776-d8c303923b04'; CALL sp__CrearOrden('Heloise Vigil', '2026-04-09', '[{"id_producto": 828965, "cantidad_unidades": 4}, {"id_producto": 569432, "cantidad_unidades": 10}, {"id_producto": 184100, "cantidad_unidades": 10}, {"id_producto": 300610, "cantidad_unidades": 11}, {"id_producto": 650727, "cantidad_unidades": 16}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7909-a4af-49ef87c47f85'; CALL sp__CrearOrden('Marcos Flores', '2026-09-23', '[{"id_producto": 184778, "cantidad_unidades": 12}, {"id_producto": 610090, "cantidad_unidades": 16}, {"id_producto": 886036, "cantidad_unidades": 10}, {"id_producto": 340702, "cantidad_unidades": 18}, {"id_producto": 739969, "cantidad_unidades": 9}]', @id_orden);
+SET @id_orden='01a23e0d-c420-74f0-a8bb-fa10defb1440'; CALL sp__CrearOrden('Garbina Armijo', '2026-01-23', '[{"id_producto": 227623, "cantidad_unidades": 14}, {"id_producto": 179398, "cantidad_unidades": 18}, {"id_producto": 722070, "cantidad_unidades": 11}, {"id_producto": 149345, "cantidad_unidades": 5}, {"id_producto": 722727, "cantidad_unidades": 14}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7942-b7d4-79c57500d728'; CALL sp__CrearOrden('Tohias Benavides', '2026-02-08', '[{"id_producto": 535407, "cantidad_unidades": 4}, {"id_producto": 609074, "cantidad_unidades": 19}, {"id_producto": 777155, "cantidad_unidades": 14}, {"id_producto": 328507, "cantidad_unidades": 7}, {"id_producto": 179398, "cantidad_unidades": 11}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7aba-b5b5-9640ea755ffa'; CALL sp__CrearOrden('Brissa Alcaraz', '2026-05-14', '[{"id_producto": 697399, "cantidad_unidades": 19}, {"id_producto": 192178, "cantidad_unidades": 11}, {"id_producto": 828965, "cantidad_unidades": 18}, {"id_producto": 733497, "cantidad_unidades": 8}, {"id_producto": 162962, "cantidad_unidades": 10}]', @id_orden);
+SET @id_orden='01a23e0d-c420-74b4-9b0a-14eb322f9f1d'; CALL sp__CrearOrden('Chavelle Zarate', '2026-02-26', '[{"id_producto": 162962, "cantidad_unidades": 17}, {"id_producto": 149345, "cantidad_unidades": 14}, {"id_producto": 227623, "cantidad_unidades": 12}, {"id_producto": 610090, "cantidad_unidades": 2}, {"id_producto": 583731, "cantidad_unidades": 2}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7d39-86a4-67866b5d55a1'; CALL sp__CrearOrden('Xavier Kranz sans', '2026-05-09', '[{"id_producto": 184778, "cantidad_unidades": 4}, {"id_producto": 179398, "cantidad_unidades": 14}, {"id_producto": 808211, "cantidad_unidades": 2}, {"id_producto": 583731, "cantidad_unidades": 10}, {"id_producto": 241384, "cantidad_unidades": 8}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7697-b1d2-4d99963a4103'; CALL sp__CrearOrden('Orland Rivera', '2026-10-15', '[{"id_producto": 531563, "cantidad_unidades": 3}, {"id_producto": 149345, "cantidad_unidades": 4}, {"id_producto": 120276, "cantidad_unidades": 17}, {"id_producto": 650727, "cantidad_unidades": 8}, {"id_producto": 616123, "cantidad_unidades": 3}]', @id_orden);
+SET @id_orden='01a23e0d-c420-701d-83a5-a1d50c57e14f'; CALL sp__CrearOrden('Teodoro Gaona', '2026-10-29', '[{"id_producto": 924564, "cantidad_unidades": 8}, {"id_producto": 617885, "cantidad_unidades": 11}, {"id_producto": 571913, "cantidad_unidades": 11}, {"id_producto": 583731, "cantidad_unidades": 19}, {"id_producto": 184778, "cantidad_unidades": 5}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7111-a551-a4221206842e'; CALL sp__CrearOrden('Nicanor Fajardo', '2026-09-07', '[{"id_producto": 531563, "cantidad_unidades": 12}, {"id_producto": 616123, "cantidad_unidades": 5}, {"id_producto": 743103, "cantidad_unidades": 4}, {"id_producto": 722070, "cantidad_unidades": 8}, {"id_producto": 650727, "cantidad_unidades": 17}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7423-b698-19f01e467381'; CALL sp__CrearOrden('Marcos Suárez', '2026-12-02', '[{"id_producto": 733497, "cantidad_unidades": 9}, {"id_producto": 192178, "cantidad_unidades": 7}, {"id_producto": 531563, "cantidad_unidades": 10}, {"id_producto": 313886, "cantidad_unidades": 9}, {"id_producto": 722727, "cantidad_unidades": 13}]', @id_orden);
+SET @id_orden='01a23e0d-c420-79a7-8b62-a03a55861187'; CALL sp__CrearOrden('Alfreda Flórez', '2026-11-03', '[{"id_producto": 241384, "cantidad_unidades": 11}, {"id_producto": 603739, "cantidad_unidades": 6}, {"id_producto": 184100, "cantidad_unidades": 8}, {"id_producto": 922695, "cantidad_unidades": 14}, {"id_producto": 300610, "cantidad_unidades": 3}]', @id_orden);
+SET @id_orden='01a23e0d-c420-72f7-b5eb-85fecfcde44f'; CALL sp__CrearOrden('Dina Escamilla', '2026-05-26', '[{"id_producto": 617885, "cantidad_unidades": 17}, {"id_producto": 497296, "cantidad_unidades": 7}, {"id_producto": 313886, "cantidad_unidades": 6}, {"id_producto": 179398, "cantidad_unidades": 3}, {"id_producto": 328507, "cantidad_unidades": 16}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7ae3-813a-52f84798139c'; CALL sp__CrearOrden('Alfredo Véliz', '2026-08-12', '[{"id_producto": 278407, "cantidad_unidades": 7}, {"id_producto": 916827, "cantidad_unidades": 13}, {"id_producto": 162962, "cantidad_unidades": 16}, {"id_producto": 184778, "cantidad_unidades": 2}, {"id_producto": 967015, "cantidad_unidades": 10}]', @id_orden);
+SET @id_orden='01a23e0d-c420-76ce-943b-b79536890ed3'; CALL sp__CrearOrden('Toli Ayala', '2026-05-20', '[{"id_producto": 739969, "cantidad_unidades": 8}, {"id_producto": 916827, "cantidad_unidades": 5}, {"id_producto": 328507, "cantidad_unidades": 13}, {"id_producto": 184100, "cantidad_unidades": 15}, {"id_producto": 227623, "cantidad_unidades": 19}]', @id_orden);
+SET @id_orden='01a23e0d-c420-76ff-ac0d-54aae3da91a2'; CALL sp__CrearOrden('Rico Zayas', '2026-10-17', '[{"id_producto": 313886, "cantidad_unidades": 17}, {"id_producto": 227623, "cantidad_unidades": 6}, {"id_producto": 569432, "cantidad_unidades": 2}, {"id_producto": 828965, "cantidad_unidades": 15}, {"id_producto": 650727, "cantidad_unidades": 2}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7ade-8148-cf8a67f1b227'; CALL sp__CrearOrden('Adoracion Araña', '2026-10-07', '[{"id_producto": 617885, "cantidad_unidades": 4}, {"id_producto": 733497, "cantidad_unidades": 19}, {"id_producto": 497296, "cantidad_unidades": 11}, {"id_producto": 185673, "cantidad_unidades": 17}, {"id_producto": 149345, "cantidad_unidades": 15}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7edf-83e8-cb9ad195c5ab'; CALL sp__CrearOrden('Miguel Quezada', '2026-09-19', '[{"id_producto": 569432, "cantidad_unidades": 3}, {"id_producto": 181850, "cantidad_unidades": 11}, {"id_producto": 743103, "cantidad_unidades": 2}, {"id_producto": 184778, "cantidad_unidades": 8}, {"id_producto": 583731, "cantidad_unidades": 6}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7897-970b-a5fe06cdf747'; CALL sp__CrearOrden('Galtero Krauel natera', '2026-02-07', '[{"id_producto": 726072, "cantidad_unidades": 14}, {"id_producto": 583731, "cantidad_unidades": 14}, {"id_producto": 603739, "cantidad_unidades": 15}, {"id_producto": 609074, "cantidad_unidades": 16}, {"id_producto": 610090, "cantidad_unidades": 10}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7364-9d58-80c171bd179e'; CALL sp__CrearOrden('Salbatore Verdugo', '2026-08-07', '[{"id_producto": 181850, "cantidad_unidades": 15}, {"id_producto": 916827, "cantidad_unidades": 4}, {"id_producto": 120276, "cantidad_unidades": 3}, {"id_producto": 650727, "cantidad_unidades": 15}, {"id_producto": 886036, "cantidad_unidades": 12}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7c4d-afca-bb5e93058c5f'; CALL sp__CrearOrden('Alameda Esparza', '2026-02-21', '[{"id_producto": 241384, "cantidad_unidades": 2}, {"id_producto": 777155, "cantidad_unidades": 9}, {"id_producto": 924564, "cantidad_unidades": 7}, {"id_producto": 650727, "cantidad_unidades": 8}, {"id_producto": 571913, "cantidad_unidades": 6}]', @id_orden);
+SET @id_orden='01a23e0d-c420-78ac-aa5b-f32966dc98b0'; CALL sp__CrearOrden('Victorino Lomeli', '2026-01-05', '[{"id_producto": 192178, "cantidad_unidades": 18}, {"id_producto": 610090, "cantidad_unidades": 10}, {"id_producto": 340702, "cantidad_unidades": 19}, {"id_producto": 569432, "cantidad_unidades": 3}, {"id_producto": 662099, "cantidad_unidades": 10}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7417-909d-5ab8fd2fd303'; CALL sp__CrearOrden('Carlita Estrada', '2026-08-17', '[{"id_producto": 184778, "cantidad_unidades": 19}, {"id_producto": 571913, "cantidad_unidades": 6}, {"id_producto": 922695, "cantidad_unidades": 5}, {"id_producto": 583731, "cantidad_unidades": 5}, {"id_producto": 241384, "cantidad_unidades": 11}]', @id_orden);
+SET @id_orden='01a23e0d-c420-74ca-8636-58adf2083b69'; CALL sp__CrearOrden('Eleanora Suárez', '2026-01-02', '[{"id_producto": 610090, "cantidad_unidades": 13}, {"id_producto": 535407, "cantidad_unidades": 9}, {"id_producto": 916827, "cantidad_unidades": 15}, {"id_producto": 184100, "cantidad_unidades": 2}, {"id_producto": 603739, "cantidad_unidades": 8}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7256-a848-e8142131cc21'; CALL sp__CrearOrden('Reyes Rosas', '2026-09-16', '[{"id_producto": 533991, "cantidad_unidades": 17}, {"id_producto": 616123, "cantidad_unidades": 6}, {"id_producto": 583731, "cantidad_unidades": 19}, {"id_producto": 726072, "cantidad_unidades": 4}, {"id_producto": 179398, "cantidad_unidades": 18}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7021-afda-c758cf1bcf7f'; CALL sp__CrearOrden('Felippe Castellanos', '2026-05-27', '[{"id_producto": 300610, "cantidad_unidades": 7}, {"id_producto": 313886, "cantidad_unidades": 7}, {"id_producto": 241384, "cantidad_unidades": 7}, {"id_producto": 662099, "cantidad_unidades": 5}, {"id_producto": 924564, "cantidad_unidades": 16}]', @id_orden);
+SET @id_orden='01a23e0d-c420-77be-b3ec-b5d0d207a5ff'; CALL sp__CrearOrden('Victorio Yáñez', '2026-09-08', '[{"id_producto": 227623, "cantidad_unidades": 16}, {"id_producto": 497296, "cantidad_unidades": 7}, {"id_producto": 149345, "cantidad_unidades": 8}, {"id_producto": 617885, "cantidad_unidades": 6}, {"id_producto": 533991, "cantidad_unidades": 17}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7b86-8e0c-1295ad887742'; CALL sp__CrearOrden('Platon Jaramillo', '2026-01-07', '[{"id_producto": 722070, "cantidad_unidades": 2}, {"id_producto": 328507, "cantidad_unidades": 8}, {"id_producto": 241384, "cantidad_unidades": 7}, {"id_producto": 722727, "cantidad_unidades": 9}, {"id_producto": 278407, "cantidad_unidades": 12}]', @id_orden);
+SET @id_orden='01a23e0d-c420-718d-a610-0b86cacd1903'; CALL sp__CrearOrden('Iliana Guajardo', '2026-06-25', '[{"id_producto": 808211, "cantidad_unidades": 12}, {"id_producto": 886036, "cantidad_unidades": 17}, {"id_producto": 828965, "cantidad_unidades": 10}, {"id_producto": 922695, "cantidad_unidades": 4}, {"id_producto": 184778, "cantidad_unidades": 7}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7c32-8015-e5da9c67fde5'; CALL sp__CrearOrden('Alfonsa Nava', '2026-06-07', '[{"id_producto": 184100, "cantidad_unidades": 11}, {"id_producto": 497296, "cantidad_unidades": 3}, {"id_producto": 603739, "cantidad_unidades": 9}, {"id_producto": 181850, "cantidad_unidades": 2}, {"id_producto": 777155, "cantidad_unidades": 19}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7497-b0dd-714876d87d41'; CALL sp__CrearOrden('Agnes Villaseñor', '2026-10-19', '[{"id_producto": 571913, "cantidad_unidades": 6}, {"id_producto": 739969, "cantidad_unidades": 10}, {"id_producto": 569432, "cantidad_unidades": 3}, {"id_producto": 662099, "cantidad_unidades": 4}, {"id_producto": 924564, "cantidad_unidades": 3}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7c3d-8567-3852ad8fc412'; CALL sp__CrearOrden('Damita Pagan', '2026-11-28', '[{"id_producto": 184778, "cantidad_unidades": 4}, {"id_producto": 886036, "cantidad_unidades": 7}, {"id_producto": 828965, "cantidad_unidades": 4}, {"id_producto": 149345, "cantidad_unidades": 14}, {"id_producto": 328507, "cantidad_unidades": 9}]', @id_orden);
+SET @id_orden='01a23e0d-c420-738a-8432-a30f1a793f76'; CALL sp__CrearOrden('Nemesio Yanes', '2026-04-05', '[{"id_producto": 967015, "cantidad_unidades": 17}, {"id_producto": 886036, "cantidad_unidades": 14}, {"id_producto": 184778, "cantidad_unidades": 15}, {"id_producto": 733497, "cantidad_unidades": 15}, {"id_producto": 569432, "cantidad_unidades": 19}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7282-82f1-ae11a142722c'; CALL sp__CrearOrden('Patrido Rentería', '2026-11-26', '[{"id_producto": 726072, "cantidad_unidades": 16}, {"id_producto": 192178, "cantidad_unidades": 16}, {"id_producto": 924564, "cantidad_unidades": 17}, {"id_producto": 179398, "cantidad_unidades": 17}, {"id_producto": 617885, "cantidad_unidades": 4}]', @id_orden);
+SET @id_orden='01a23e0d-c420-732b-9d77-b73fec000e2a'; CALL sp__CrearOrden('Beinvenido Elizondo', '2026-11-24', '[{"id_producto": 179398, "cantidad_unidades": 14}, {"id_producto": 100754, "cantidad_unidades": 17}, {"id_producto": 184778, "cantidad_unidades": 18}, {"id_producto": 120276, "cantidad_unidades": 13}, {"id_producto": 777155, "cantidad_unidades": 14}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7489-9779-8d3e4b1f52c8'; CALL sp__CrearOrden('Turi Leal', '2026-01-12', '[{"id_producto": 922695, "cantidad_unidades": 19}, {"id_producto": 583731, "cantidad_unidades": 12}, {"id_producto": 697399, "cantidad_unidades": 15}, {"id_producto": 328507, "cantidad_unidades": 7}, {"id_producto": 722727, "cantidad_unidades": 17}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7c7a-a479-8def002ffd1a'; CALL sp__CrearOrden('Timoteo Valenzuela', '2026-05-03', '[{"id_producto": 650727, "cantidad_unidades": 13}, {"id_producto": 192178, "cantidad_unidades": 11}, {"id_producto": 722070, "cantidad_unidades": 12}, {"id_producto": 662099, "cantidad_unidades": 19}, {"id_producto": 179398, "cantidad_unidades": 19}]', @id_orden);
+SET @id_orden='01a23e0d-c420-716b-8dc1-18a003973ae7'; CALL sp__CrearOrden('Cipriana Gamez', '2026-10-13', '[{"id_producto": 617885, "cantidad_unidades": 17}, {"id_producto": 733497, "cantidad_unidades": 12}, {"id_producto": 241384, "cantidad_unidades": 6}, {"id_producto": 886036, "cantidad_unidades": 4}, {"id_producto": 181850, "cantidad_unidades": 18}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7cdc-88be-23ebf49104c5'; CALL sp__CrearOrden('Aldona Madrid', '2026-11-26', '[{"id_producto": 184778, "cantidad_unidades": 4}, {"id_producto": 967015, "cantidad_unidades": 13}, {"id_producto": 192178, "cantidad_unidades": 7}, {"id_producto": 149345, "cantidad_unidades": 18}, {"id_producto": 185673, "cantidad_unidades": 19}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7365-a674-94a3dd19a497'; CALL sp__CrearOrden('Felisa Castro', '2026-08-15', '[{"id_producto": 181850, "cantidad_unidades": 19}, {"id_producto": 184778, "cantidad_unidades": 11}, {"id_producto": 561036, "cantidad_unidades": 3}, {"id_producto": 149345, "cantidad_unidades": 19}, {"id_producto": 609074, "cantidad_unidades": 4}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7206-bfb9-691518270bf4'; CALL sp__CrearOrden('Ginebra Espinosa', '2026-09-21', '[{"id_producto": 278407, "cantidad_unidades": 3}, {"id_producto": 777155, "cantidad_unidades": 19}, {"id_producto": 149345, "cantidad_unidades": 8}, {"id_producto": 967015, "cantidad_unidades": 2}, {"id_producto": 733497, "cantidad_unidades": 8}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7a60-8a32-edd0d9e3727f'; CALL sp__CrearOrden('Raimundo Griego', '2026-10-16', '[{"id_producto": 181850, "cantidad_unidades": 19}, {"id_producto": 278407, "cantidad_unidades": 18}, {"id_producto": 120276, "cantidad_unidades": 18}, {"id_producto": 739969, "cantidad_unidades": 14}, {"id_producto": 513560, "cantidad_unidades": 19}]', @id_orden);
+SET @id_orden='01a23e0d-c420-732b-ad1a-1b0389e38042'; CALL sp__CrearOrden('Esme Godoy', '2026-01-07', '[{"id_producto": 722070, "cantidad_unidades": 9}, {"id_producto": 922695, "cantidad_unidades": 16}, {"id_producto": 533991, "cantidad_unidades": 11}, {"id_producto": 650727, "cantidad_unidades": 6}, {"id_producto": 278407, "cantidad_unidades": 7}]', @id_orden);
+SET @id_orden='01a23e0d-c420-77d7-b34b-408f98e99801'; CALL sp__CrearOrden('Lazaro Saldivar', '2026-05-28', '[{"id_producto": 278407, "cantidad_unidades": 2}, {"id_producto": 777155, "cantidad_unidades": 6}, {"id_producto": 733497, "cantidad_unidades": 10}, {"id_producto": 571913, "cantidad_unidades": 9}, {"id_producto": 497296, "cantidad_unidades": 13}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7edf-be5b-7a8d5347fd18'; CALL sp__CrearOrden('Alyss Yami', '2026-10-13', '[{"id_producto": 617885, "cantidad_unidades": 8}, {"id_producto": 886036, "cantidad_unidades": 11}, {"id_producto": 610090, "cantidad_unidades": 7}, {"id_producto": 603739, "cantidad_unidades": 13}, {"id_producto": 609074, "cantidad_unidades": 10}]', @id_orden);
+SET @id_orden='01a23e0d-c420-71e0-8f48-564b0c350fd5'; CALL sp__CrearOrden('Frasco Puga', '2026-04-21', '[{"id_producto": 616123, "cantidad_unidades": 11}, {"id_producto": 162962, "cantidad_unidades": 2}, {"id_producto": 650727, "cantidad_unidades": 19}, {"id_producto": 697399, "cantidad_unidades": 5}, {"id_producto": 561036, "cantidad_unidades": 6}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7d93-b761-a616f835d66c'; CALL sp__CrearOrden('Ramone Haro', '2026-01-24', '[{"id_producto": 184778, "cantidad_unidades": 14}, {"id_producto": 185673, "cantidad_unidades": 13}, {"id_producto": 697399, "cantidad_unidades": 7}, {"id_producto": 313886, "cantidad_unidades": 3}, {"id_producto": 616123, "cantidad_unidades": 2}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7f6d-8d29-c7655787b0d8'; CALL sp__CrearOrden('Danita Olmos', '2026-06-30', '[{"id_producto": 569432, "cantidad_unidades": 8}, {"id_producto": 617885, "cantidad_unidades": 5}, {"id_producto": 924564, "cantidad_unidades": 9}, {"id_producto": 697399, "cantidad_unidades": 2}, {"id_producto": 726072, "cantidad_unidades": 5}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7726-aa00-e9773f936aaa'; CALL sp__CrearOrden('Celestina Laureano', '2026-08-25', '[{"id_producto": 828965, "cantidad_unidades": 7}, {"id_producto": 181850, "cantidad_unidades": 9}, {"id_producto": 616123, "cantidad_unidades": 14}, {"id_producto": 924564, "cantidad_unidades": 19}, {"id_producto": 610090, "cantidad_unidades": 15}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7ecd-b990-9e5f0ff31bba'; CALL sp__CrearOrden('Ismael Bétancourt', '2026-04-22', '[{"id_producto": 808211, "cantidad_unidades": 5}, {"id_producto": 922695, "cantidad_unidades": 4}, {"id_producto": 184778, "cantidad_unidades": 9}, {"id_producto": 328507, "cantidad_unidades": 16}, {"id_producto": 162962, "cantidad_unidades": 4}]', @id_orden);
+SET @id_orden='01a23e0d-c420-780a-a1b0-6a0ae09d1e75'; CALL sp__CrearOrden('Raimundo Bustos', '2026-08-21', '[{"id_producto": 149345, "cantidad_unidades": 2}, {"id_producto": 808211, "cantidad_unidades": 13}, {"id_producto": 184778, "cantidad_unidades": 4}, {"id_producto": 184100, "cantidad_unidades": 3}, {"id_producto": 278407, "cantidad_unidades": 17}]', @id_orden);
+SET @id_orden='01a23e0d-c420-765f-8be3-ccab1b6798d0'; CALL sp__CrearOrden('Bryssa Lovato', '2026-10-08', '[{"id_producto": 697399, "cantidad_unidades": 14}, {"id_producto": 808211, "cantidad_unidades": 13}, {"id_producto": 241384, "cantidad_unidades": 17}, {"id_producto": 100754, "cantidad_unidades": 10}, {"id_producto": 313886, "cantidad_unidades": 3}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7130-a6d9-303eaf03d119'; CALL sp__CrearOrden('Alvarita Escobedo', '2026-03-28', '[{"id_producto": 100754, "cantidad_unidades": 16}, {"id_producto": 886036, "cantidad_unidades": 14}, {"id_producto": 617885, "cantidad_unidades": 5}, {"id_producto": 610090, "cantidad_unidades": 3}, {"id_producto": 278407, "cantidad_unidades": 15}]', @id_orden);
+SET @id_orden='01a23e0d-c420-75f1-9b68-3eb2249d2331'; CALL sp__CrearOrden('Gualterio Santiago', '2026-05-29', '[{"id_producto": 603739, "cantidad_unidades": 3}, {"id_producto": 179398, "cantidad_unidades": 17}, {"id_producto": 162962, "cantidad_unidades": 18}, {"id_producto": 561036, "cantidad_unidades": 9}, {"id_producto": 278407, "cantidad_unidades": 14}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7a41-bcd9-77068d2533dc'; CALL sp__CrearOrden('Constanza Covarrubias', '2026-03-22', '[{"id_producto": 922695, "cantidad_unidades": 13}, {"id_producto": 617885, "cantidad_unidades": 19}, {"id_producto": 697399, "cantidad_unidades": 14}, {"id_producto": 513560, "cantidad_unidades": 18}, {"id_producto": 185673, "cantidad_unidades": 10}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7a67-8905-f44950d57cbb'; CALL sp__CrearOrden('Calida Estévez', '2026-06-30', '[{"id_producto": 916827, "cantidad_unidades": 16}, {"id_producto": 931434, "cantidad_unidades": 5}, {"id_producto": 185673, "cantidad_unidades": 2}, {"id_producto": 340702, "cantidad_unidades": 8}, {"id_producto": 531563, "cantidad_unidades": 11}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7e41-892e-606bd1b1d5da'; CALL sp__CrearOrden('Felisa Vega', '2026-07-16', '[{"id_producto": 828965, "cantidad_unidades": 11}, {"id_producto": 278407, "cantidad_unidades": 18}, {"id_producto": 227623, "cantidad_unidades": 3}, {"id_producto": 531563, "cantidad_unidades": 14}, {"id_producto": 120276, "cantidad_unidades": 13}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7c8f-9b75-d7ca45572ed7'; CALL sp__CrearOrden('Mani Parra', '2026-05-08', '[{"id_producto": 561036, "cantidad_unidades": 10}, {"id_producto": 497296, "cantidad_unidades": 2}, {"id_producto": 886036, "cantidad_unidades": 7}, {"id_producto": 808211, "cantidad_unidades": 10}, {"id_producto": 777155, "cantidad_unidades": 14}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7c8a-bb5c-1b4951361f49'; CALL sp__CrearOrden('Carlos Franco', '2026-02-04', '[{"id_producto": 162962, "cantidad_unidades": 6}, {"id_producto": 828965, "cantidad_unidades": 4}, {"id_producto": 922695, "cantidad_unidades": 9}, {"id_producto": 497296, "cantidad_unidades": 4}, {"id_producto": 531563, "cantidad_unidades": 9}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7562-902f-39ed778eaf6f'; CALL sp__CrearOrden('Concepcion Alejandro', '2026-05-10', '[{"id_producto": 924564, "cantidad_unidades": 14}, {"id_producto": 650727, "cantidad_unidades": 12}, {"id_producto": 533991, "cantidad_unidades": 8}, {"id_producto": 184778, "cantidad_unidades": 8}, {"id_producto": 149345, "cantidad_unidades": 14}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7cbc-a429-d81f08964db9'; CALL sp__CrearOrden('Miguel Aguayo', '2026-09-28', '[{"id_producto": 931434, "cantidad_unidades": 11}, {"id_producto": 743103, "cantidad_unidades": 7}, {"id_producto": 162962, "cantidad_unidades": 18}, {"id_producto": 722727, "cantidad_unidades": 19}, {"id_producto": 184778, "cantidad_unidades": 18}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7f6a-9a95-cde8dc783b78'; CALL sp__CrearOrden('Aureliana Jaramillo', '2026-03-29', '[{"id_producto": 241384, "cantidad_unidades": 8}, {"id_producto": 739969, "cantidad_unidades": 15}, {"id_producto": 828965, "cantidad_unidades": 15}, {"id_producto": 733497, "cantidad_unidades": 2}, {"id_producto": 722727, "cantidad_unidades": 17}]', @id_orden);
+SET @id_orden='01a23e0d-c420-72c8-9b08-e2dd037e167c'; CALL sp__CrearOrden('Roberto Quintero de la cruz', '2026-02-07', '[{"id_producto": 531563, "cantidad_unidades": 3}, {"id_producto": 569432, "cantidad_unidades": 13}, {"id_producto": 808211, "cantidad_unidades": 14}, {"id_producto": 179398, "cantidad_unidades": 5}, {"id_producto": 886036, "cantidad_unidades": 3}]', @id_orden);
+SET @id_orden='01a23e0d-c420-7692-b6a2-0acb2ba37932'; CALL sp__CrearOrden('Elvira Gracia', '2026-06-29', '[{"id_producto": 535407, "cantidad_unidades": 18}, {"id_producto": 227623, "cantidad_unidades": 19}, {"id_producto": 924564, "cantidad_unidades": 11}, {"id_producto": 739969, "cantidad_unidades": 19}, {"id_producto": 162962, "cantidad_unidades": 5}]', @id_orden);
+SET @id_orden='01a23e0d-c420-73c8-b8f7-853e9c25c88b'; CALL sp__CrearOrden('Elvio Morales', '2026-07-06', '[{"id_producto": 100754, "cantidad_unidades": 4}, {"id_producto": 931434, "cantidad_unidades": 15}, {"id_producto": 569432, "cantidad_unidades": 10}, {"id_producto": 571913, "cantidad_unidades": 10}, {"id_producto": 149345, "cantidad_unidades": 3}]', @id_orden);
 
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7ceb-b86d-ab0b29a903f2' AND id_producto = 726072;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7ceb-b86d-ab0b29a903f2' AND id_producto = 726072;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7799-8395-8737d78ece40' AND id_producto = 828965;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-770c-8909-ff16ffed0773' AND id_producto = 533991;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-770c-8909-ff16ffed0773' AND id_producto = 922695;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-777c-90d9-606f5add77a3' AND id_producto = 603739;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7753-8ac4-4f3fb0452283' AND id_producto = 808211;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7753-8ac4-4f3fb0452283' AND id_producto = 697399;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7f05-9109-1acdf47f03ac' AND id_producto = 227623;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7f05-9109-1acdf47f03ac' AND id_producto = 227623;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7ccc-91a0-829a93c57747' AND id_producto = 722727;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7ccc-91a0-829a93c57747' AND id_producto = 603739;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7ccc-91a0-829a93c57747' AND id_producto = 179398;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-706c-8e3d-5a12d843e11b' AND id_producto = 886036;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-706c-8e3d-5a12d843e11b' AND id_producto = 886036;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-706c-8e3d-5a12d843e11b' AND id_producto = 174536;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7fb7-9a82-e5e5465ed975' AND id_producto = 181850;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7cba-9d4f-bc8f770bae8b' AND id_producto = 162962;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7cba-9d4f-bc8f770bae8b' AND id_producto = 162962;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7cba-9d4f-bc8f770bae8b' AND id_producto = 743103;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7598-9e16-835e1ba236d6' AND id_producto = 922695;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7226-ac93-0f4f8653f698' AND id_producto = 617885;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7226-ac93-0f4f8653f698' AND id_producto = 241384;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-70f0-8b4b-befdba3be561' AND id_producto = 174536;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-70f0-8b4b-befdba3be561' AND id_producto = 181850;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-70f0-8b4b-befdba3be561' AND id_producto = 181850;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-77e2-b3ec-112758724478' AND id_producto = 561036;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7ea6-bb75-70d498564da6' AND id_producto = 181850;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-73a3-9405-5e6f21470b08' AND id_producto = 120276;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7824-95b5-da3a877be44f' AND id_producto = 569432;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7824-95b5-da3a877be44f' AND id_producto = 722070;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-767d-806c-4a04a391c962' AND id_producto = 650727;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-767d-806c-4a04a391c962' AND id_producto = 340702;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7783-9276-db86e074f7f9' AND id_producto = 931434;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7e6f-99d3-de95fb6547dd' AND id_producto = 535407;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7ba2-9d21-ec5541f4993d' AND id_producto = 616123;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7ba2-9d21-ec5541f4993d' AND id_producto = 497296;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7a82-a167-eac94998a8b7' AND id_producto = 931434;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7609-a3a7-da847f3e37bf' AND id_producto = 739969;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-779f-ade4-503ea3c46caf' AND id_producto = 662099;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7404-8e88-dd34e6666742' AND id_producto = 617885;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7509-abb1-f9cf32e9a51d' AND id_producto = 313886;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7dc2-b8d5-eb015d81b157' AND id_producto = 571913;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7dc2-b8d5-eb015d81b157' AND id_producto = 916827;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7e48-a6f4-3f7b4c64866d' AND id_producto = 886036;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7800-8866-8ebf6fa7c5d5' AND id_producto = 743103;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7800-8866-8ebf6fa7c5d5' AND id_producto = 192178;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7374-ad8a-c2cdabeb4f85' AND id_producto = 513560;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-77a4-929a-3654d629327c' AND id_producto = 184100;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-77a4-929a-3654d629327c' AND id_producto = 185673;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-77a4-929a-3654d629327c' AND id_producto = 535407;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-78c4-becb-26da9d52c799' AND id_producto = 278407;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7b35-8fcb-00650307bbfb' AND id_producto = 924564;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7975-bf63-339c79c1d5e6' AND id_producto = 743103;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7975-bf63-339c79c1d5e6' AND id_producto = 808211;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-70b0-b373-24265a8251b6' AND id_producto = 531563;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7c0e-8e30-34fd041227ff' AND id_producto = 828965;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7c0e-8e30-34fd041227ff' AND id_producto = 300610;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7c0e-8e30-34fd041227ff' AND id_producto = 241384;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7d55-af08-785ed675527a' AND id_producto = 227623;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-77c0-aef6-353fd7cd7b55' AND id_producto = 662099;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-77c0-aef6-353fd7cd7b55' AND id_producto = 662099;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-77c0-aef6-353fd7cd7b55' AND id_producto = 184778;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-77b6-8145-733e8494b7c5' AND id_producto = 739969;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-77b6-8145-733e8494b7c5' AND id_producto = 922695;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-780c-b4a0-1cfdfa6adab2' AND id_producto = 743103;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-731f-9b43-70e0bfeb13bc' AND id_producto = 743103;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-731f-9b43-70e0bfeb13bc' AND id_producto = 162962;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-731f-9b43-70e0bfeb13bc' AND id_producto = 569432;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-731f-9b43-70e0bfeb13bc' AND id_producto = 569432;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7d61-a944-7e5f6771a1c4' AND id_producto = 227623;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7d61-a944-7e5f6771a1c4' AND id_producto = 603739;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7d61-a944-7e5f6771a1c4' AND id_producto = 603739;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7ef5-9fe5-01a1959d1164' AND id_producto = 561036;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7ef5-9fe5-01a1959d1164' AND id_producto = 561036;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7ef5-9fe5-01a1959d1164' AND id_producto = 278407;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7bd6-b41b-1f673d27534a' AND id_producto = 241384;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7bd6-b41b-1f673d27534a' AND id_producto = 184778;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7406-8a8c-cc6bea12e94a' AND id_producto = 916827;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7406-8a8c-cc6bea12e94a' AND id_producto = 722727;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7406-8a8c-cc6bea12e94a' AND id_producto = 722727;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7d31-98be-72d439146a1b' AND id_producto = 149345;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7d31-98be-72d439146a1b' AND id_producto = 149345;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7754-9569-e3f91d532129' AND id_producto = 924564;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7754-9569-e3f91d532129' AND id_producto = 924564;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7754-9569-e3f91d532129' AND id_producto = 650727;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7754-9569-e3f91d532129' AND id_producto = 650727;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-78fa-ad41-b0f10781e2b4' AND id_producto = 184100;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-78fa-ad41-b0f10781e2b4' AND id_producto = 174536;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-78fa-ad41-b0f10781e2b4' AND id_producto = 174536;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7898-a71c-0c9655c5c59d' AND id_producto = 916827;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7898-a71c-0c9655c5c59d' AND id_producto = 808211;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7a27-8f4d-cc5ce82d600b' AND id_producto = 922695;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7641-9399-eca69b9fa89c' AND id_producto = 278407;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7641-9399-eca69b9fa89c' AND id_producto = 571913;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-740f-86c3-9a580a8e99a2' AND id_producto = 184100;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7498-940b-ea8a87a52f80' AND id_producto = 617885;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-74f3-af0f-7b64cb291e12' AND id_producto = 561036;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-74f3-af0f-7b64cb291e12' AND id_producto = 743103;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7846-a89f-cc21306e292e' AND id_producto = 120276;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7fcd-8605-dfaeb6b37989' AND id_producto = 531563;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7fcd-8605-dfaeb6b37989' AND id_producto = 227623;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7fcd-8605-dfaeb6b37989' AND id_producto = 828965;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7efa-a010-1547c5d0c7a1' AND id_producto = 300610;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7964-bf1f-63107f0a240b' AND id_producto = 603739;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-70da-98e8-d5ef9d40c3a7' AND id_producto = 583731;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7dbf-9c46-fa5ba0d3e3a0' AND id_producto = 241384;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7dbf-9c46-fa5ba0d3e3a0' AND id_producto = 241384;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7dbf-9c46-fa5ba0d3e3a0' AND id_producto = 931434;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7f70-9433-a32018abe7fa' AND id_producto = 149345;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7f70-9433-a32018abe7fa' AND id_producto = 828965;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7f70-9433-a32018abe7fa' AND id_producto = 828965;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7f70-9433-a32018abe7fa' AND id_producto = 179398;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7f70-9433-a32018abe7fa' AND id_producto = 916827;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7f20-999c-4b8cf2190eff' AND id_producto = 828965;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7f20-999c-4b8cf2190eff' AND id_producto = 569432;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-72ef-9362-b0d6c8fe0d85' AND id_producto = 886036;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-72ef-9362-b0d6c8fe0d85' AND id_producto = 739969;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7f61-b347-20c588da91fd' AND id_producto = 179398;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7f61-b347-20c588da91fd' AND id_producto = 179398;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7f61-b347-20c588da91fd' AND id_producto = 722070;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-74f2-9319-3218e3820880' AND id_producto = 609074;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7cac-b594-988749c2a586' AND id_producto = 192178;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7cac-b594-988749c2a586' AND id_producto = 828965;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7cf6-bbbb-e70396074afd' AND id_producto = 162962;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7cf6-bbbb-e70396074afd' AND id_producto = 610090;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7cf6-bbbb-e70396074afd' AND id_producto = 610090;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-765b-b604-418232389e69' AND id_producto = 120276;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-765b-b604-418232389e69' AND id_producto = 650727;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-773d-866b-22bfad52c1f4' AND id_producto = 617885;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7193-8c15-815b7b165a17' AND id_producto = 743103;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7193-8c15-815b7b165a17' AND id_producto = 650727;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-70b3-b219-478e3e37362c' AND id_producto = 603739;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-70b3-b219-478e3e37362c' AND id_producto = 300610;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-79ed-9ecc-92b46e2f0c95' AND id_producto = 497296;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-79ed-9ecc-92b46e2f0c95' AND id_producto = 313886;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-79ed-9ecc-92b46e2f0c95' AND id_producto = 328507;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-74e6-b58e-8325a268e694' AND id_producto = 278407;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-74e6-b58e-8325a268e694' AND id_producto = 278407;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-74e6-b58e-8325a268e694' AND id_producto = 916827;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7aa9-b3d1-76130d858187' AND id_producto = 739969;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-79e3-b34b-89c406b1e8e7' AND id_producto = 828965;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7ba6-a8fc-44e8ef590cfd' AND id_producto = 569432;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7ba6-a8fc-44e8ef590cfd' AND id_producto = 583731;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7df2-8715-d51bb509d905' AND id_producto = 609074;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7431-b144-93fd68b165b4' AND id_producto = 916827;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7431-b144-93fd68b165b4' AND id_producto = 120276;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7431-b144-93fd68b165b4' AND id_producto = 886036;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7707-a58e-a8313e34d388' AND id_producto = 241384;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7707-a58e-a8313e34d388' AND id_producto = 777155;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7707-a58e-a8313e34d388' AND id_producto = 650727;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-74a8-b3dd-e480194139f0' AND id_producto = 610090;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-74a8-b3dd-e480194139f0' AND id_producto = 569432;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-74a8-b3dd-e480194139f0' AND id_producto = 569432;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7cf4-8d58-678df53c8492' AND id_producto = 184778;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7cf4-8d58-678df53c8492' AND id_producto = 184778;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-751a-950a-24db3f7e03e4' AND id_producto = 610090;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-751a-950a-24db3f7e03e4' AND id_producto = 535407;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-751a-950a-24db3f7e03e4' AND id_producto = 916827;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-751a-950a-24db3f7e03e4' AND id_producto = 184100;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-751a-950a-24db3f7e03e4' AND id_producto = 184100;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7616-8974-5ac9a3a5c488' AND id_producto = 300610;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7616-8974-5ac9a3a5c488' AND id_producto = 300610;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7616-8974-5ac9a3a5c488' AND id_producto = 313886;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7616-8974-5ac9a3a5c488' AND id_producto = 924564;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7d3f-a67e-0d113aef3834' AND id_producto = 149345;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7d3f-a67e-0d113aef3834' AND id_producto = 617885;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7d3f-a67e-0d113aef3834' AND id_producto = 617885;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7d3f-a67e-0d113aef3834' AND id_producto = 533991;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-720b-ad7c-70c12660dfec' AND id_producto = 184778;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-737d-aa70-5c0314e725d9' AND id_producto = 181850;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7075-9d1e-ed129d05f8d2' AND id_producto = 571913;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7075-9d1e-ed129d05f8d2' AND id_producto = 924564;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7bce-b03e-7e781ec74e4c' AND id_producto = 886036;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7bce-b03e-7e781ec74e4c' AND id_producto = 886036;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-713e-bf5d-45a59b91fe44' AND id_producto = 184778;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-713e-bf5d-45a59b91fe44' AND id_producto = 569432;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7553-989b-6c2bc7ae812a' AND id_producto = 184778;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7553-989b-6c2bc7ae812a' AND id_producto = 184778;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7e19-99a2-718aa93ae6b2' AND id_producto = 617885;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7e19-99a2-718aa93ae6b2' AND id_producto = 617885;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7e19-99a2-718aa93ae6b2' AND id_producto = 733497;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-79a8-8878-c0a9506f135d' AND id_producto = 184778;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-79a8-8878-c0a9506f135d' AND id_producto = 967015;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-77e2-8b7d-f018bec9e959' AND id_producto = 777155;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-787d-af12-9e2fd4d93187' AND id_producto = 181850;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-787d-af12-9e2fd4d93187' AND id_producto = 181850;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-787d-af12-9e2fd4d93187' AND id_producto = 120276;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7084-b93e-f48b24c6861f' AND id_producto = 278407;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7084-b93e-f48b24c6861f' AND id_producto = 733497;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7beb-91d3-01f04d5b7070' AND id_producto = 184778;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7beb-91d3-01f04d5b7070' AND id_producto = 697399;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7beb-91d3-01f04d5b7070' AND id_producto = 616123;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7beb-91d3-01f04d5b7070' AND id_producto = 616123;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-709a-86f6-848f9fe34c39' AND id_producto = 569432;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-778c-b716-d302bbc7c170' AND id_producto = 924564;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-778c-b716-d302bbc7c170' AND id_producto = 924564;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7768-a855-eeca2e3a2081' AND id_producto = 328507;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-710b-8a87-b8402f84ced0' AND id_producto = 184778;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7246-a824-9ff3b2366b65' AND id_producto = 162962;
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7246-a824-9ff3b2366b65' AND id_producto = 162962;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7e10-ac1b-eba37ce69704' AND id_producto = 227623;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7b3f-b1ef-0795e17f058f' AND id_producto = 650727;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7b3f-b1ef-0795e17f058f' AND id_producto = 533991;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7b3f-b1ef-0795e17f058f' AND id_producto = 184778;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7650-85c3-eec429bdfc75' AND id_producto = 931434;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7650-85c3-eec429bdfc75' AND id_producto = 743103;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7650-85c3-eec429bdfc75' AND id_producto = 184778;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7470-b11d-29cc8b76aa67' AND id_producto = 733497;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7be3-96fe-10bb391bb3ea' AND id_producto = 886036;
-UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a22b10-2b60-7748-b8f8-13026e16617a' AND id_producto = 739969;
-UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7ab1-af13-338754aae265';
-UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7ab1-af13-338754aae265' AND id_producto = 162962;
-UPDATE Ordenes SET estado = 'COMPLETADA' WHERE id_orden = '01a22b10-2b60-7ab1-af13-338754aae265';
-UPDATE Ordenes SET fecha_completada = CURDATE() WHERE id_orden = '01a22b10-2b60-7ab1-af13-338754aae265';
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7850-8c04-4554f0a40661' AND id_producto = 340702;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-77c3-bb6b-4ad8fcd03408' AND id_producto = 531563;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7955-bbbf-38b43f3fb5cd' AND id_producto = 149345;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7955-bbbf-38b43f3fb5cd' AND id_producto = 100754;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7955-bbbf-38b43f3fb5cd' AND id_producto = 535407;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7955-bbbf-38b43f3fb5cd' AND id_producto = 535407;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7955-bbbf-38b43f3fb5cd' AND id_producto = 603739;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7ba1-90aa-fa556dfc745f' AND id_producto = 181850;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7c4f-8858-e815454ac28f' AND id_producto = 722727;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7c4f-8858-e815454ac28f' AND id_producto = 179398;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7a73-a35d-250b3875b1f4' AND id_producto = 743103;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7598-b67f-45ac9fcf74f7' AND id_producto = 313886;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7366-a292-62d83fd55dca' AND id_producto = 181850;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7318-8e8a-5ae5be6723f7' AND id_producto = 497296;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7318-8e8a-5ae5be6723f7' AND id_producto = 743103;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7318-8e8a-5ae5be6723f7' AND id_producto = 743103;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7a56-839c-a667e41f25d0' AND id_producto = 184100;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7dbf-9048-1aa29ac61c6f' AND id_producto = 181850;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7dbf-9048-1aa29ac61c6f' AND id_producto = 181850;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7dbf-9048-1aa29ac61c6f' AND id_producto = 924564;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7dbf-9048-1aa29ac61c6f' AND id_producto = 924564;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7c1d-9216-31c15af27f26' AND id_producto = 777155;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7c1d-9216-31c15af27f26' AND id_producto = 777155;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-794c-a780-c4c5dd36a313' AND id_producto = 569432;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7506-95db-e911699431ce' AND id_producto = 561036;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-72dc-b970-c87e4163f7e8' AND id_producto = 181850;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7857-832d-733c5cf66e47' AND id_producto = 120276;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7857-832d-733c5cf66e47' AND id_producto = 313886;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7857-832d-733c5cf66e47' AND id_producto = 650727;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-747a-851f-78b9613762c4' AND id_producto = 922695;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7449-8e7f-025b56b324c4' AND id_producto = 179398;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7441-8ee6-1faa2f3997b0' AND id_producto = 650727;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7441-8ee6-1faa2f3997b0' AND id_producto = 340702;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7441-8ee6-1faa2f3997b0' AND id_producto = 340702;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7441-8ee6-1faa2f3997b0' AND id_producto = 497296;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-73b7-8729-9eb1bf67f7c8' AND id_producto = 616123;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-73b7-8729-9eb1bf67f7c8' AND id_producto = 616123;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-73b7-8729-9eb1bf67f7c8' AND id_producto = 583731;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7bba-8d2c-516e4d2855c6' AND id_producto = 328507;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7bba-8d2c-516e4d2855c6' AND id_producto = 931434;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7c85-b30d-8029c090a016' AND id_producto = 328507;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7c85-b30d-8029c090a016' AND id_producto = 179398;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7281-99b6-df0f1ccb2973' AND id_producto = 497296;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7669-af58-d5352ea5f5b3' AND id_producto = 609074;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7669-af58-d5352ea5f5b3' AND id_producto = 617885;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7669-af58-d5352ea5f5b3' AND id_producto = 617885;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-791f-a790-3c08fd2d2e50' AND id_producto = 497296;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7f51-8cb9-e274adefdbd1' AND id_producto = 722070;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7f51-8cb9-e274adefdbd1' AND id_producto = 722070;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7f51-8cb9-e274adefdbd1' AND id_producto = 535407;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7475-ba85-7fed66e0379c' AND id_producto = 610090;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7475-ba85-7fed66e0379c' AND id_producto = 610090;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7475-ba85-7fed66e0379c' AND id_producto = 967015;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7dd7-8a97-6b603e177ccf' AND id_producto = 610090;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7c68-89b9-8904e6f46252' AND id_producto = 184100;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7c68-89b9-8904e6f46252' AND id_producto = 916827;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7ec1-8d48-6f05af543e77' AND id_producto = 184778;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7ec1-8d48-6f05af543e77' AND id_producto = 184778;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7ec1-8d48-6f05af543e77' AND id_producto = 739969;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-72af-8dea-6fb13537cff5' AND id_producto = 916827;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-72af-8dea-6fb13537cff5' AND id_producto = 278407;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7255-b450-3067ca964185' AND id_producto = 184778;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7190-8231-b940cc18ae3a' AND id_producto = 743103;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7190-8231-b940cc18ae3a' AND id_producto = 743103;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7190-8231-b940cc18ae3a' AND id_producto = 184778;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-70cc-be7b-dbebc53e5162' AND id_producto = 617885;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-70cc-be7b-dbebc53e5162' AND id_producto = 497296;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-74a1-b457-03fdca4ef022' AND id_producto = 916827;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-74a1-b457-03fdca4ef022' AND id_producto = 184100;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-74a1-b457-03fdca4ef022' AND id_producto = 184100;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7252-b042-d199da606e72' AND id_producto = 886036;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7252-b042-d199da606e72' AND id_producto = 617885;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7126-b093-53943a79f215' AND id_producto = 162962;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7126-b093-53943a79f215' AND id_producto = 162962;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7126-b093-53943a79f215' AND id_producto = 184778;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7126-b093-53943a79f215' AND id_producto = 828965;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7512-b8ac-2806c445d02e' AND id_producto = 184100;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7512-b8ac-2806c445d02e' AND id_producto = 922695;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7512-b8ac-2806c445d02e' AND id_producto = 278407;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-795f-986a-743e27339243' AND id_producto = 184778;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-795f-986a-743e27339243' AND id_producto = 697399;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7dc8-9f31-934ce6ffa578' AND id_producto = 924564;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7dc8-9f31-934ce6ffa578' AND id_producto = 184100;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-78a2-8a1f-cb86da36de61' AND id_producto = 743103;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-78a2-8a1f-cb86da36de61' AND id_producto = 743103;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-78a2-8a1f-cb86da36de61' AND id_producto = 571913;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-78a2-8a1f-cb86da36de61' AND id_producto = 569432;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-701b-b446-8fd03f174b12' AND id_producto = 583731;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7dc7-a42b-41ea12ae0592' AND id_producto = 561036;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7206-81c1-9f56f44aea39' AND id_producto = 181850;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7206-81c1-9f56f44aea39' AND id_producto = 241384;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7206-81c1-9f56f44aea39' AND id_producto = 533991;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7206-81c1-9f56f44aea39' AND id_producto = 533991;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7e2b-9e4e-2ab827bcd52c' AND id_producto = 650727;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7e2b-9e4e-2ab827bcd52c' AND id_producto = 828965;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7ffe-8a10-f7a40ebcf2f2' AND id_producto = 184100;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7afc-a499-78e1538f708e' AND id_producto = 313886;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7afc-a499-78e1538f708e' AND id_producto = 313886;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7276-8c4a-08bc74b07fe0' AND id_producto = 179398;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7276-8c4a-08bc74b07fe0' AND id_producto = 617885;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-71ec-8c23-1d9f21de02d3' AND id_producto = 561036;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7a3b-81bc-c7046dceab98' AND id_producto = 609074;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-70ea-88fe-e49b989930cd' AND id_producto = 184778;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-70ea-88fe-e49b989930cd' AND id_producto = 184778;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-70ea-88fe-e49b989930cd' AND id_producto = 179398;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7079-8e0f-278d4d96e857' AND id_producto = 617885;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7079-8e0f-278d4d96e857' AND id_producto = 617885;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7079-8e0f-278d4d96e857' AND id_producto = 192178;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7296-becd-a7b1ee80bdc3' AND id_producto = 531563;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7296-becd-a7b1ee80bdc3' AND id_producto = 571913;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7296-becd-a7b1ee80bdc3' AND id_producto = 571913;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7262-bcf6-d7c25ed5ba4c' AND id_producto = 931434;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7e69-9d98-b23657c2781c' AND id_producto = 967015;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7408-9559-8992e4bb4cab' AND id_producto = 120276;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7f7f-9290-037fab7f60ba' AND id_producto = 227623;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7f7f-9290-037fab7f60ba' AND id_producto = 697399;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7780-9148-7a5840df5ca4' AND id_producto = 300610;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7780-9148-7a5840df5ca4' AND id_producto = 300610;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7f89-90a4-ac1cfe278e28' AND id_producto = 561036;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7f89-90a4-ac1cfe278e28' AND id_producto = 561036;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7f89-90a4-ac1cfe278e28' AND id_producto = 571913;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-785f-8d6f-efdd79500557' AND id_producto = 533991;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-785f-8d6f-efdd79500557' AND id_producto = 609074;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7bf7-bd38-9643d0e4cd4f' AND id_producto = 886036;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-79f0-b776-d8c303923b04' AND id_producto = 650727;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7909-a4af-49ef87c47f85' AND id_producto = 340702;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7909-a4af-49ef87c47f85' AND id_producto = 739969;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-74f0-a8bb-fa10defb1440' AND id_producto = 227623;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-74f0-a8bb-fa10defb1440' AND id_producto = 722727;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7942-b7d4-79c57500d728' AND id_producto = 179398;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7aba-b5b5-9640ea755ffa' AND id_producto = 697399;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7aba-b5b5-9640ea755ffa' AND id_producto = 697399;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7aba-b5b5-9640ea755ffa' AND id_producto = 828965;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7aba-b5b5-9640ea755ffa' AND id_producto = 162962;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7d39-86a4-67866b5d55a1' AND id_producto = 184778;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7d39-86a4-67866b5d55a1' AND id_producto = 184778;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7d39-86a4-67866b5d55a1' AND id_producto = 179398;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7d39-86a4-67866b5d55a1' AND id_producto = 808211;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7d39-86a4-67866b5d55a1' AND id_producto = 583731;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7d39-86a4-67866b5d55a1' AND id_producto = 583731;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7697-b1d2-4d99963a4103' AND id_producto = 531563;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7697-b1d2-4d99963a4103' AND id_producto = 531563;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7697-b1d2-4d99963a4103' AND id_producto = 149345;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7697-b1d2-4d99963a4103' AND id_producto = 149345;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-701d-83a5-a1d50c57e14f' AND id_producto = 924564;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-701d-83a5-a1d50c57e14f' AND id_producto = 583731;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7423-b698-19f01e467381' AND id_producto = 722727;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-79a7-8b62-a03a55861187' AND id_producto = 241384;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-79a7-8b62-a03a55861187' AND id_producto = 603739;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-79a7-8b62-a03a55861187' AND id_producto = 603739;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-79a7-8b62-a03a55861187' AND id_producto = 300610;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7ae3-813a-52f84798139c' AND id_producto = 162962;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7ae3-813a-52f84798139c' AND id_producto = 162962;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7ae3-813a-52f84798139c' AND id_producto = 967015;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-76ce-943b-b79536890ed3' AND id_producto = 916827;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-76ff-ac0d-54aae3da91a2' AND id_producto = 313886;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-76ff-ac0d-54aae3da91a2' AND id_producto = 569432;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-76ff-ac0d-54aae3da91a2' AND id_producto = 828965;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7ade-8148-cf8a67f1b227' AND id_producto = 497296;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7ade-8148-cf8a67f1b227' AND id_producto = 149345;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7edf-83e8-cb9ad195c5ab' AND id_producto = 569432;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7edf-83e8-cb9ad195c5ab' AND id_producto = 743103;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7edf-83e8-cb9ad195c5ab' AND id_producto = 184778;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7edf-83e8-cb9ad195c5ab' AND id_producto = 583731;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7897-970b-a5fe06cdf747' AND id_producto = 609074;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7364-9d58-80c171bd179e' AND id_producto = 120276;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7c4d-afca-bb5e93058c5f' AND id_producto = 924564;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7c4d-afca-bb5e93058c5f' AND id_producto = 571913;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-78ac-aa5b-f32966dc98b0' AND id_producto = 662099;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7417-909d-5ab8fd2fd303' AND id_producto = 184778;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7417-909d-5ab8fd2fd303' AND id_producto = 922695;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-74ca-8636-58adf2083b69' AND id_producto = 535407;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-74ca-8636-58adf2083b69' AND id_producto = 184100;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7256-a848-e8142131cc21' AND id_producto = 616123;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7256-a848-e8142131cc21' AND id_producto = 583731;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7021-afda-c758cf1bcf7f' AND id_producto = 300610;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7021-afda-c758cf1bcf7f' AND id_producto = 300610;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7021-afda-c758cf1bcf7f' AND id_producto = 662099;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7021-afda-c758cf1bcf7f' AND id_producto = 662099;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-77be-b3ec-b5d0d207a5ff' AND id_producto = 227623;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-77be-b3ec-b5d0d207a5ff' AND id_producto = 533991;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-77be-b3ec-b5d0d207a5ff' AND id_producto = 533991;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-718d-a610-0b86cacd1903' AND id_producto = 184778;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7c32-8015-e5da9c67fde5' AND id_producto = 497296;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7c32-8015-e5da9c67fde5' AND id_producto = 497296;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7c32-8015-e5da9c67fde5' AND id_producto = 181850;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7c3d-8567-3852ad8fc412' AND id_producto = 328507;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-738a-8432-a30f1a793f76' AND id_producto = 967015;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7282-82f1-ae11a142722c' AND id_producto = 726072;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7282-82f1-ae11a142722c' AND id_producto = 924564;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7282-82f1-ae11a142722c' AND id_producto = 924564;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7489-9779-8d3e4b1f52c8' AND id_producto = 583731;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7c7a-a479-8def002ffd1a' AND id_producto = 722070;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7c7a-a479-8def002ffd1a' AND id_producto = 179398;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-716b-8dc1-18a003973ae7' AND id_producto = 617885;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-716b-8dc1-18a003973ae7' AND id_producto = 617885;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-716b-8dc1-18a003973ae7' AND id_producto = 733497;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7cdc-88be-23ebf49104c5' AND id_producto = 184778;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7cdc-88be-23ebf49104c5' AND id_producto = 967015;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7365-a674-94a3dd19a497' AND id_producto = 181850;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7206-bfb9-691518270bf4' AND id_producto = 278407;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7206-bfb9-691518270bf4' AND id_producto = 777155;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-732b-ad1a-1b0389e38042' AND id_producto = 722070;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-732b-ad1a-1b0389e38042' AND id_producto = 922695;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-732b-ad1a-1b0389e38042' AND id_producto = 533991;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-732b-ad1a-1b0389e38042' AND id_producto = 650727;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-732b-ad1a-1b0389e38042' AND id_producto = 278407;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-77d7-b34b-408f98e99801' AND id_producto = 777155;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-77d7-b34b-408f98e99801' AND id_producto = 571913;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7edf-be5b-7a8d5347fd18' AND id_producto = 886036;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-7f6d-8d29-c7655787b0d8' AND id_producto = 924564;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-7f6d-8d29-c7655787b0d8' AND id_producto = 924564;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7726-aa00-e9773f936aaa' AND id_producto = 828965;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7726-aa00-e9773f936aaa' AND id_producto = 610090;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-780a-a1b0-6a0ae09d1e75' AND id_producto = 808211;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-780a-a1b0-6a0ae09d1e75' AND id_producto = 184100;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-765f-8be3-ccab1b6798d0' AND id_producto = 697399;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-765f-8be3-ccab1b6798d0' AND id_producto = 100754;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7130-a6d9-303eaf03d119' AND id_producto = 886036;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7130-a6d9-303eaf03d119' AND id_producto = 617885;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7a41-bcd9-77068d2533dc' AND id_producto = 617885;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7a67-8905-f44950d57cbb' AND id_producto = 185673;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7a67-8905-f44950d57cbb' AND id_producto = 531563;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7e41-892e-606bd1b1d5da' AND id_producto = 120276;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7c8f-9b75-d7ca45572ed7' AND id_producto = 497296;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7c8f-9b75-d7ca45572ed7' AND id_producto = 808211;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7c8a-bb5c-1b4951361f49' AND id_producto = 162962;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7cbc-a429-d81f08964db9' AND id_producto = 931434;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7f6a-9a95-cde8dc783b78' AND id_producto = 739969;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7f6a-9a95-cde8dc783b78' AND id_producto = 828965;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7f6a-9a95-cde8dc783b78' AND id_producto = 733497;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7f6a-9a95-cde8dc783b78' AND id_producto = 722727;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-72c8-9b08-e2dd037e167c' AND id_producto = 569432;
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-72c8-9b08-e2dd037e167c' AND id_producto = 569432;
+UPDATE OrdenesProductos SET estado = 'PROCESANDO' WHERE id_orden = '01a23e0d-c420-7692-b6a2-0acb2ba37932' AND id_producto = 535407;
+UPDATE OrdenesProductos SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-73c8-b8f7-853e9c25c88b';
+UPDATE OrdenesProductos SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-73c8-b8f7-853e9c25c88b' AND id_producto = 162962;
+UPDATE Ordenes SET estado = 'COMPLETADA' WHERE id_orden = '01a23e0d-c420-73c8-b8f7-853e9c25c88b';
+UPDATE Ordenes SET fecha_completada = CURDATE() WHERE id_orden = '01a23e0d-c420-73c8-b8f7-853e9c25c88b';
 
 

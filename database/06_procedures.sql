@@ -1,5 +1,5 @@
 --------------------
--- ETAPA 07: Procedimiento almacenados de la Base de Datos.
+-- ETAPA 06: Procedimiento almacenados de la Base de Datos.
 --  Los procedimientos tienen el propósito de insertar datos de forma integra
 --  Adicional, se le proporciona los privilegios de ejecución a roles y usuarios específicos
 --------------------

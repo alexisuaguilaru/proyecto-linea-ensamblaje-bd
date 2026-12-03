@@ -1,4 +1,0 @@
---------------------
--- ETAPA 06: Definición de funciones de la Base de Datos.
---  
---------------------

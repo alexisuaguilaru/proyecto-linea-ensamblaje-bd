@@ -80,7 +80,7 @@ def insert_orders_comments_header(
     ) -> None:
     comments_header = (
         "--------------------\n"
-        "-- ETAPA 09: Población de tablas de `Ordenes` y `OrdenesProductos`.\n"
+        "-- ETAPA 08: Población de tablas de `Ordenes` y `OrdenesProductos`.\n"
         "--  Poblado de las tablas empleando el procedimiento almacenado `sp__CrearOrden`\n"
         "--  Los datos fueron escogidos de forma aleatoria usando `mimesis` y los datos previamente generados\n"
         "--  Se modifica el estado de algunas de las entradas en `OrdenesProductos` para ilustrar el funcionamiento de la base de datos\n"
