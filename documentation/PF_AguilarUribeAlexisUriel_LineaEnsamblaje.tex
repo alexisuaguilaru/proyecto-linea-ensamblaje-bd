@@ -40,6 +40,7 @@
 \usepackage[noabbrev, capitalise]{cleveref}
 \crefname{section}{Sección}{Secciones}
 \crefname{figure}{Figura}{Figuras}
+\crefname{appendix}{Anexo}{Anexos}
 
 \usepackage{xcolor}
 \usepackage{pgfgantt}
@@ -69,6 +70,13 @@
     \include{sections/04_db}
     \include{sections/05_tech_specs}
     \include{sections/06_frontend}
+
+    \appendix
+    \renewcommand{\appendixname}{Anexo} 
+    \include{sections/07_roles_users}
+    \include{sections/08_views}
+    \include{sections/09_stored_procedures}
+    \include{sections/10_triggers}
 
     \newpage
     \printbibliography

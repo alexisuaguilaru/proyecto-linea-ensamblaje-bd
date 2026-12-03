@@ -85,7 +85,7 @@ VIEW view__productos_ensamblar_pendientes AS
     FROM 
         OrdenesProductos
         LEFT JOIN Productos USING(id_producto)
-    WHERE OrdenesProductos.estado = 'PENDIENTE' OR OrdenesProductos.estado = 'PROCESANDO'
+    WHERE OrdenesProductos.estado IN ('PENDIENTE', 'PROCESANDO')
     GROUP BY OrdenesProductos.id_producto
     HAVING 0 < `cantidad_pendiente`;
 GRANT SELECT ON view__productos_ensamblar_pendientes TO role_almacen;

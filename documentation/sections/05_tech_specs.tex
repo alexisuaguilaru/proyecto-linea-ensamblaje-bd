@@ -79,7 +79,11 @@
         información es importante para dos o más departamentos a la vez, por ello, se les 
         proporciona los privilegios necesarios para seleccionarlas y ejecutarlos, alineándose 
         con la futura integración de una interfaz (paneles y dashboards) para visualizar los 
-        datos de una forma más conveniente.
+        datos de una forma más conveniente. \\
+
+        Consulte el \cref{anx:users_roles} para un listado extensivo de los roles y usuarios 
+        definidos para el proyecto, donde se menciona tanto el identificador como los privilegios 
+        asignados. 
 
     \subsection{Vistas}
         Las vistas definidas en la base de datos cumplen con el objetivo de visualizar 
@@ -93,10 +97,10 @@
         completadas y pendientes, productos a producir y su disponibilidad, la condición y 
         demanda de las estaciones de trabajo, y las materias primas disponibles. Parte 
         de esta información es empleada también en los procedimientos almacenados para 
-        integrar las reglas de negocio en su definición sin tener que reescribir consultas.
-    
-    % \subsection{Funciones}
-        % -
+        integrar las reglas de negocio en su definición sin tener que reescribir consultas. \\
+
+        Consulte el \cref{anx:views} para un listado de las vistas definidas y el 
+        propósito que tienen. 
 
     \subsection{Procedimientos Almacenados}
         Los procedimientos definidos tiene el propósito de insertar, actualizar y eliminar datos 
@@ -119,7 +123,11 @@
         salvo el de \texttt{CrearOrden}, el cual fue auxiliada de la IA \parencite{google_gemini_3_8_flash} para manejar de entrada un 
         texto con formato de JSON y su conversión a una tabla temporal, se definió así para que 
         en una misma invocación del procedimiento se cree la orden completa como si fuera una operación 
-        lógica además de que los archivos JSON es el estándar para intercambiar datos entre servicios. 
+        lógica además de que los archivos JSON es el estándar para intercambiar datos entre servicios. \\ 
+
+        Consulte el \cref{anx:stored_procedures} para un listado de los procedimientos creados 
+        para el proyecto junto con los parámetros que recibe de entrada y una breve descripción de 
+        su función.
 
     \subsection{Transacciones}
         Las operaciones de inserción, actualización y eliminación que se ejecutan en los procedimientos 
@@ -156,7 +164,10 @@
         de las unidades solicitadas de un cierto producto en una orden cuando 
         se elimina el registro o la solicitud de ese producto, de forma 
         que se puede restablecer el inventario perdido por completar un 
-        producto de una orden.
+        producto de una orden. \\
+
+        Consulte el \cref{anx:triggers} para un listado de los triggers 
+        definidos junto con su evento de ejecución y descripción de funcionamiento.
 
     \subsection{Requisitos Técnicos, Pasos de Instalación y Uso}
         En ambos métodos de instalación suponen que se cuenta con un clon 

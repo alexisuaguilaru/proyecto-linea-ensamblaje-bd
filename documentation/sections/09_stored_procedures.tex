@@ -1,0 +1,15 @@
+\section{Procedimientos Almacenados}\label[appendix]{anx:stored_procedures}
+
+\begin{longtable}{l p{3cm} | p{2cm} | p{2cm} | p{1.5cm} | p{1.5cm} | p{4cm}}
+\toprule
+& \textbf{Identificador} & \textbf{Definer} & \textbf{IN} & \textbf{OUT} & \textbf{INOUT} & \textbf{Descripción} \\
+\midrule
+& sp\_\_CrearOrden & role\_sp\_\_-crear\_orde-nes & \_comprador, \_fecha\_peti-cion, \_productos &  & \_id\_or-den & Añade una nueva orden con los productos solicitados como lista en formato JSON. \\ \hline
+& sp\_\_BuscarOr-den & role\_sp\_\_-buscar\_or-den & \_id\_orden & \_bus-queda &  & Busca una orden por su ID para mostrar su precio total y los productos que la conforman. \\ \hline
+& st\_\_Eliminar-Orden & role\_st\_\_-eliminar\_-orden & \_id\_orden & \_elimi-nacion &  & Elimina una orden dada su ID. \\ \hline
+& sp\_\_Actualizar-ProductosEn-Orden & role\_sp\_\_-actualizar-\_productos-\_orden & \_id\_orden, \_id\_produc-to, \_nuevo\_estado & \_actuali-zacion &  & Actualiza el estado de procesamiento de un producto en una orden dada. \\ \hline
+& sp\_\_Producir-Producto & role\_sp\_\_-producir\_-producto & \_id\_produc-to, \_canti-dad\_pro-ducir & \_produc-cion &  & Añade más cantidad de un producto validando sus requreimientos de materias primas y estaciones de trabajo. \\ \hline
+& sp\_\_Ordenar-MateriasPrimas & role\_sp\_\_-ordenar\_-materias-\_primas & \_id\_mate-ria\_prima, \_cantidad\_-ordenar & \_actuali-zacion &  & Añade más cantidad de una materia prima dada su ID. \\ \hline
+& sp\_\_Actualizar-CondicionEsta-cionTrabajo & role\_sp\_\_-actualizar-\_condicion-\_estacion-\_trabajo & \_id\_esta-cion\_traba-jo, \_nueva\_condicion & \_actuali-zacion &  & Actualiza la condición de funcionamiento de un estación de trabajo de forma consistente. \\
+\bottomrule
+\end{longtable}

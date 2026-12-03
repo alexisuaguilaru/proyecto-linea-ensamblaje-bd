@@ -1,0 +1,11 @@
+\section{Triggers}\label[appendix]{anx:triggers}
+
+\begin{longtable}{l p{3.5cm} | p{3cm} | p{8cm}}
+\toprule
+& \textbf{Identificador} & \textbf{Evento} & \textbf{Descripción} \\
+\midrule
+& trg\_\_actualizar\_-estado\_orden & AFTER UPDATE OrdenesProductos & Actualiza el estado de una orden conforme se actualizan los estados de los productos que la conforman. \\ \hline
+& trg\_\_eliminar\_-orden\_con\_de-volucion\_produc-tos\_completados & AFTER DELETE OrdenesProductos & Realiza la devolución de las unidades de los productos marcados como completados en una orden cuando son eliminados \\ \hline
+& trg\_\_actualizar\_-historial\_mante-nimiento & AFTER UPDATE EstacionesTrabajo & Añade un nuevo registro al historial de mantenimientos cuando es completado el de una estación de trabajo. \\
+\bottomrule
+\end{longtable}

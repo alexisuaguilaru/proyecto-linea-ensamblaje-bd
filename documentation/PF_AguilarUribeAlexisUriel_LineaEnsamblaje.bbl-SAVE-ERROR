@@ -1,0 +1,351 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/apasortcite//global/global/global}
+    \entry{mariadb}{software}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=1dc102a68b76700cdc02f1d7a578b433}{%
+           family={{MariaDB Foundation}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{fullhash}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{fullhashraw}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{bibnamehash}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{authorbibnamehash}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{authornamehash}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{authorfullhash}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{authorfullhashraw}{1dc102a68b76700cdc02f1d7a578b433}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{MariaDB Community Server}
+      \field{version}{11.8.8}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://mariadb.org/
+      \endverb
+      \verb{url}
+      \verb https://mariadb.org/
+      \endverb
+    \endentry
+    \entry{mimesis}{software}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=e0f7e84c83cb7544fa3cd5df35964f2c}{%
+           family={Uchakaev},
+           familyi={U\bibinitperiod},
+           given={Isaak},
+           giveni={I\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{e0f7e84c83cb7544fa3cd5df35964f2c}
+      \strng{fullhash}{e0f7e84c83cb7544fa3cd5df35964f2c}
+      \strng{fullhashraw}{e0f7e84c83cb7544fa3cd5df35964f2c}
+      \strng{bibnamehash}{e0f7e84c83cb7544fa3cd5df35964f2c}
+      \strng{authorbibnamehash}{e0f7e84c83cb7544fa3cd5df35964f2c}
+      \strng{authornamehash}{e0f7e84c83cb7544fa3cd5df35964f2c}
+      \strng{authorfullhash}{e0f7e84c83cb7544fa3cd5df35964f2c}
+      \strng{authorfullhashraw}{e0f7e84c83cb7544fa3cd5df35964f2c}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{9}
+      \field{title}{{Mimesis: The Fake Data Generator}}
+      \field{version}{22.2.0}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://github.com/lk-geimfari/mimesis
+      \endverb
+      \verb{url}
+      \verb https://github.com/lk-geimfari/mimesis
+      \endverb
+    \endentry
+    \entry{google_gemini_3_8_flash}{software}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=0f98f9c132af315a916cf1272843fc7b}{%
+           family={{Google DeepMind}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Google}%
+      }
+      \strng{namehash}{0f98f9c132af315a916cf1272843fc7b}
+      \strng{fullhash}{0f98f9c132af315a916cf1272843fc7b}
+      \strng{fullhashraw}{0f98f9c132af315a916cf1272843fc7b}
+      \strng{bibnamehash}{0f98f9c132af315a916cf1272843fc7b}
+      \strng{authorbibnamehash}{0f98f9c132af315a916cf1272843fc7b}
+      \strng{authornamehash}{0f98f9c132af315a916cf1272843fc7b}
+      \strng{authorfullhash}{0f98f9c132af315a916cf1272843fc7b}
+      \strng{authorfullhashraw}{0f98f9c132af315a916cf1272843fc7b}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Gemini 3.8 Flash}
+      \field{version}{3.8 Flash}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://deepmind.google
+      \endverb
+      \verb{url}
+      \verb https://deepmind.google
+      \endverb
+    \endentry
+    \entry{docker}{software}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=e6f3d214228cc5933c1a82019f7dc0e0}{%
+           family={{Docker, Inc.}},
+           familyi={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{fullhash}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{fullhashraw}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{bibnamehash}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{authorbibnamehash}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{authornamehash}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{authorfullhash}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{authorfullhashraw}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Docker Engine}
+      \field{version}{29.9.3}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.docker.com/
+      \endverb
+      \verb{url}
+      \verb https://www.docker.com/
+      \endverb
+    \endentry
+    \entry{streamlit}{software}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=0713b5b673632d356a22e9aecbfffd57}{%
+           family={{Streamlit Inc.}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{fullhash}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{fullhashraw}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{bibnamehash}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{authorbibnamehash}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{authornamehash}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{authorfullhash}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{authorfullhashraw}{0713b5b673632d356a22e9aecbfffd57}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Streamlit: A faster way to build and share data apps}
+      \field{version}{1.67.0}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://streamlit.io
+      \endverb
+      \verb{url}
+      \verb https://streamlit.io
+      \endverb
+    \endentry
+  \enddatalist
+  \datalist[entry]{none/global//global/global/global}
+    \entry{mariadb}{software}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=1dc102a68b76700cdc02f1d7a578b433}{%
+           family={{MariaDB Foundation}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{fullhash}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{fullhashraw}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{bibnamehash}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{authorbibnamehash}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{authornamehash}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{authorfullhash}{1dc102a68b76700cdc02f1d7a578b433}
+      \strng{authorfullhashraw}{1dc102a68b76700cdc02f1d7a578b433}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{MariaDB Community Server}
+      \field{version}{11.8.8}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://mariadb.org/
+      \endverb
+      \verb{url}
+      \verb https://mariadb.org/
+      \endverb
+    \endentry
+    \entry{mimesis}{software}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=e0f7e84c83cb7544fa3cd5df35964f2c}{%
+           family={Uchakaev},
+           familyi={U\bibinitperiod},
+           given={Isaak},
+           giveni={I\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{e0f7e84c83cb7544fa3cd5df35964f2c}
+      \strng{fullhash}{e0f7e84c83cb7544fa3cd5df35964f2c}
+      \strng{fullhashraw}{e0f7e84c83cb7544fa3cd5df35964f2c}
+      \strng{bibnamehash}{e0f7e84c83cb7544fa3cd5df35964f2c}
+      \strng{authorbibnamehash}{e0f7e84c83cb7544fa3cd5df35964f2c}
+      \strng{authornamehash}{e0f7e84c83cb7544fa3cd5df35964f2c}
+      \strng{authorfullhash}{e0f7e84c83cb7544fa3cd5df35964f2c}
+      \strng{authorfullhashraw}{e0f7e84c83cb7544fa3cd5df35964f2c}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{9}
+      \field{title}{{Mimesis: The Fake Data Generator}}
+      \field{version}{22.2.0}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://github.com/lk-geimfari/mimesis
+      \endverb
+      \verb{url}
+      \verb https://github.com/lk-geimfari/mimesis
+      \endverb
+    \endentry
+    \entry{google_gemini_3_8_flash}{software}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=0f98f9c132af315a916cf1272843fc7b}{%
+           family={{Google DeepMind}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Google}%
+      }
+      \strng{namehash}{0f98f9c132af315a916cf1272843fc7b}
+      \strng{fullhash}{0f98f9c132af315a916cf1272843fc7b}
+      \strng{fullhashraw}{0f98f9c132af315a916cf1272843fc7b}
+      \strng{bibnamehash}{0f98f9c132af315a916cf1272843fc7b}
+      \strng{authorbibnamehash}{0f98f9c132af315a916cf1272843fc7b}
+      \strng{authornamehash}{0f98f9c132af315a916cf1272843fc7b}
+      \strng{authorfullhash}{0f98f9c132af315a916cf1272843fc7b}
+      \strng{authorfullhashraw}{0f98f9c132af315a916cf1272843fc7b}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Gemini 3.8 Flash}
+      \field{version}{3.8 Flash}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://deepmind.google
+      \endverb
+      \verb{url}
+      \verb https://deepmind.google
+      \endverb
+    \endentry
+    \entry{docker}{software}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=e6f3d214228cc5933c1a82019f7dc0e0}{%
+           family={{Docker, Inc.}},
+           familyi={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{fullhash}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{fullhashraw}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{bibnamehash}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{authorbibnamehash}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{authornamehash}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{authorfullhash}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \strng{authorfullhashraw}{e6f3d214228cc5933c1a82019f7dc0e0}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Docker Engine}
+      \field{version}{29.9.3}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.docker.com/
+      \endverb
+      \verb{url}
+      \verb https://www.docker.com/
+      \endverb
+    \endentry
+    \entry{streamlit}{software}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=0713b5b673632d356a22e9aecbfffd57}{%
+           family={{Streamlit Inc.}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{fullhash}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{fullhashraw}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{bibnamehash}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{authorbibnamehash}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{authornamehash}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{authorfullhash}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{authorfullhashraw}{0713b5b673632d356a22e9aecbfffd57}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \true{uniqueprimaryauthor}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Streamlit: A faster way to build and share data apps}
+      \field{version}{1.67.0}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://streamlit.io
+      \endverb
+      \verb{url}
+      \verb https://streamlit.io
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

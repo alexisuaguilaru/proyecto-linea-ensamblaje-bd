@@ -62,6 +62,7 @@ CREATE OR REPLACE ROLE role_mantenimiento;
     GRANT 'role_mantenimiento' TO 'gerente_mantenimiento'@'localhost';
     GRANT SELECT ON EstacionesTrabajo TO 'gerente_produccion'@'localhost';
     GRANT SELECT ON EtapasProduccion TO 'gerente_produccion'@'localhost';
+    GRANT SELECT ON HistorialMantenimientoEstacionesTrabajo TO 'gerente_produccion'@'localhost';
     SET DEFAULT ROLE 'role_mantenimiento' FOR 'gerente_mantenimiento'@'localhost';
 
     CREATE USER 'empleado_mantenimiento'@'localhost' IDENTIFIED BY 'mantenimiento';
@@ -69,7 +70,7 @@ CREATE OR REPLACE ROLE role_mantenimiento;
     SET DEFAULT ROLE 'role_mantenimiento' FOR 'empleado_mantenimiento'@'localhost';
 
 
--- Roles asociados a procedimientos y funciones almacenados
+-- Roles asociados a procedimientos almacenados y funciones
 CREATE OR REPLACE ROLE role_sp__crear_ordenes;
     GRANT INSERT ON Ordenes TO role_sp__crear_ordenes;
     GRANT INSERT ON OrdenesProductos TO role_sp__crear_ordenes;
@@ -86,11 +87,6 @@ CREATE OR REPLACE ROLE role_st__eliminar_orden;
     GRANT SELECT(id_orden) ON OrdenesProductos TO role_st__eliminar_orden;
     GRANT DELETE ON Ordenes TO role_st__eliminar_orden;
     GRANT DELETE ON OrdenesProductos TO role_st__eliminar_orden;
-
-CREATE OR REPLACE ROLE role_st__actualizar_orden;
-    GRANT SELECT(id_orden, estado) ON Ordenes TO role_st__actualizar_orden;
-    GRANT SELECT(id_orden, estado) ON OrdenesProductos TO role_st__actualizar_orden;
-    GRANT UPDATE(estado) ON Ordenes TO role_st__actualizar_orden;
 
 CREATE OR REPLACE ROLE role_sp__actualizar_productos_orden;
     GRANT SELECT(id_orden, id_producto, estado, cantidad_unidades) ON OrdenesProductos TO role_sp__actualizar_productos_orden;
