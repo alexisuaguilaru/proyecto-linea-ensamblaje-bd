@@ -1,6 +1,6 @@
 --------------------
 -- ETAPA 06: Procedimiento almacenados de la Base de Datos.
---  Los procedimientos tienen el propósito de insertar datos de forma integra
+--  Los procedimientos tienen el propósito de insertar, actualizar y eliminar datos de forma integra
 --  Adicional, se le proporciona los privilegios de ejecución a roles y usuarios específicos
 --------------------
 
@@ -242,7 +242,7 @@ GRANT EXECUTE ON PROCEDURE sp__ActualizarProductosEnOrden TO role_produccion;
 
 -- Procedimiento para producir (añadir) más cantidad de un cierto producto
 -- Devuelve el estado de la actualización realizada donde: 
--- -- 0: Se realizó la actualización correctamente. No materias primas faltantes 
+-- -- 0: Se realizó la actualización correctamente. No materias primas faltantes y todas las estaciones en funcionamiento
 -- -- -1: Por al menos una de las materias primas para producir la cantidad solicitada es insuficiente o una de las máquinas involucradas está en falla o mantenimiento
 DELIMITER //
 CREATE OR REPLACE

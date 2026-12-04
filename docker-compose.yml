@@ -31,6 +31,7 @@ services:
     volumes:
       - mariadb_data:/var/lib/mysql
       - ./database:/docker-entrypoint-initdb.d:ro
+      # - ./documentation/PF_AguilarUribeAlexisUriel_LineaEnsamblaje.sql:/docker-entrypoint-initdb.d/data.sql:ro
 
     environment:
       MARIADB_DATABASE: "LineaEnsamblaje"

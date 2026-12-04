@@ -1,7 +1,7 @@
 --------------------
 -- ETAPA 04: Usuarios y roles de la Base de Datos.
 --  Usuarios específicos para el acceso y consulta de la BD según su gerencia o área de trabajo
---  Roles para los DEFINERs en vistas, procedimientos y funciones
+--  Roles para los DEFINERs en vistas y procedimientos
 --------------------
 
 -- Usuario especial con privilegios root
@@ -70,7 +70,7 @@ CREATE OR REPLACE ROLE role_mantenimiento;
     SET DEFAULT ROLE 'role_mantenimiento' FOR 'empleado_mantenimiento'@'%';
 
 
--- Roles asociados a procedimientos almacenados y funciones
+-- Roles asociados a procedimientos almacenados
 CREATE OR REPLACE ROLE role_sp__crear_ordenes;
     GRANT INSERT ON Ordenes TO role_sp__crear_ordenes;
     GRANT INSERT ON OrdenesProductos TO role_sp__crear_ordenes;

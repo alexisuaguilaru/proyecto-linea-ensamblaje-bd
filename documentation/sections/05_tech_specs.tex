@@ -3,8 +3,8 @@
     datos se basó principalmente en lo que se va a presentar en un 
     frontend, dicho así, las operaciones necesarias para interactuar 
     a través de una interfaz sin necesidad de escribir una instrucción 
-    o consulta SQL. Haciendo énfasis en que las vistas y procedimientos 
-    almacenados se iban modificando y mejorando conforme al desarrollo 
+    o consulta SQL como usuario final. Haciendo énfasis en que las vistas y procedimientos 
+    almacenados se iban modificando y mejorando conforme el desarrollo 
     del frontend para alinearse con la información que es conveniente 
     para los diferentes roles (empleados).
 
@@ -43,16 +43,16 @@
         generativa \parencite{google_gemini_3_8_flash}. Empleando esta metodología de datos sintéticos fue posible 
         poblar directamente todas las tablas salvo las de \texttt{Ordenes} y \texttt{OrdenesProductos}, 
         que requieren cruzar y validar datos de diferentes tablas, por ello, se 
-        optó por definir un procedimiento almacenado (\texttt{CrearOrden}) para 
-        insertar los datos de una orden de forma que se realice estas validaciones  
-        de integridad como consultas en MariaDB, adicional se modificaron el 
-        estado de algunos productos de en ciertas ordenes para simular un funcionamiento 
+        optó por definir un procedimiento almacenado (\texttt{sp\_\_CrearOrden}) para 
+        insertar los datos de una orden de forma que se realicen estas validaciones  
+        de integridad como consultas en MariaDB, adicionalmente se modificaron el 
+        estado de algunos productos en ciertas ordenes para simular un funcionamiento 
         del proyecto y se marcó una orden como completada. \\ 
         
         De forma general, el código en Python para generar los datos sintéticos 
         empieza con las tablas fuertes empleando algunos valores generados por 
         GenAI, seguido por las tablas transitivas considerando las llaves primarias 
-        generadas y termina con la creación de las llamadas a la función \texttt{CrearOrden} 
+        generadas y termina con la creación de las llamadas al procedimiento \texttt{sp\_\_CrearOrden} 
         usando los valores de los productos previamente generados y otros sintéticos.
 
     \subsection{Roles y Usuarios}
@@ -124,12 +124,12 @@
         el estado final de las operaciones SQL ejecutadas, donde $0$ representa que no se presentó 
         ningún problema (ejecución exitosa) y $-1$ que no se pudo ejecutar debido a un error de 
         validación, en algunos casos se muestra una consulta con el origen del error. Existe 
-        una excepción a este patrón, el procedimiento \texttt{CrearOrden} devuelve el ID de la 
-        orden cuando se crea de forma exitosa o no modifica el proporcionado como parámetros, 
+        una excepción a este patrón, el procedimiento \texttt{sp\_\_CrearOrden} devuelve el ID de la 
+        orden cuando se crea de forma exitosa o no modifica el proporcionado como parámetro, 
         en caso contrario es un valor nulo (NULL).\\
 
-        Los diferentes procedimientos se pueden implementar con base a los visto durante clases, 
-        salvo el de \texttt{CrearOrden}, el cual fue auxiliada de la IA \parencite{google_gemini_3_8_flash} para manejar de entrada un 
+        Los diferentes procedimientos se pueden implementar con base en lo visto durante clases, 
+        salvo el de \texttt{sp\_\_CrearOrden}, el cual fue auxiliada de la IA \parencite{google_gemini_3_8_flash} para manejar de entrada un 
         texto con formato de JSON y su conversión a una tabla temporal, se definió así para que 
         en una misma invocación del procedimiento se cree la orden completa como si fuera una operación 
         lógica además de que los archivos JSON es el estándar para intercambiar datos entre servicios. \\ 

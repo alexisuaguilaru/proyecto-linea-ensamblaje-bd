@@ -9,7 +9,7 @@
     con el \href{https://mariadb.com/docs/connectors/mariadb-connector-python/mariadb-connector-python-guide}{connector de MariaDB} 
     en Python para ejecutar las consultas y procedimientos.
 
-    \subsection{Login}
+    \subsection{Login (Inicio de Sesión)}
         La capa de inicio de sesión solamente admite a los usuarios definidos 
         previamente en el archivo SQL, lo cual podría ser una limitante al ser 
         necesario crear los usuarios desde MariaDB junto con la respectiva asignación 
@@ -17,7 +17,7 @@
         crear una conexión a la base de datos con las credenciales proporcionadas 
         (nombre de usuario y contraseña), si existe el usuario se realiza un 
         redireccionamiento a los dashboards, en caso contrario se le solicita 
-        ingresar unas credenciales validas.
+        ingresar unas credenciales válidas.
 
         \begin{figure}[h]
             \centering
@@ -41,7 +41,7 @@
         lo que sería un tablero Kanban dinámico respecto a los productos que se van 
         procesando y completando de cada orden, lo cual permite presentar cómo 
         están progresando las ordenes. Para poder mostrar las ordenes se requiere 
-        tener privilegios de selección sobre la vista \texttt{ordenes}.
+        tener privilegios de selección sobre la vista \texttt{view\_\_ordenes}.
 
         \begin{figure}[h]
             \centering
@@ -53,13 +53,13 @@
         ventana para ingresar los datos del comprar y seleccionar el número de unidades 
         de los productos que conforman a la orden que se creará, en esta misma ventana 
         se muestra el total de la orden. Para confirmar la creación de la orden, se requiere 
-        de los privilegios de ejecución del procedimiento \texttt{CrearOrden}.\\
+        de los privilegios de ejecución del procedimiento \texttt{sp\_\_CrearOrden}.\\
 
         Al hacer click sobre alguna de las ordenes listadas, se despliega sus detalles 
         de forma resumida, principalmente, el total de la orden y los productos que 
-        la conforman con sus respectivos estados siguiendo un código de color, adicional 
+        la conforman con sus respectivos estados siguiendo un código de color, adicionalmente 
         se muestra un botón para eliminar la orden. Mostrar esta ventana requiere tener 
-        privilegios sobre los procedimientos \texttt{BuscarOrden} y \texttt{EliminarOrden}.
+        privilegios sobre los procedimientos \texttt{sp\_\_BuscarOrden} y \texttt{sp\_\_EliminarOrden}.
 
         \begin{figure}[h]
             \centering
@@ -70,7 +70,7 @@
     \subsection{Requisitos Técnicos, Pasos de Instalación y Uso}
         En ambos métodos de instalación suponen que se cuenta con un clon mínimo 
         del proyecto, es decir, los archivos SQL, Python y Docker-Compose 
-        requeridos según el método seleccionado: 
+        requeridos según el método seleccionado.
 
         \subsubsection{Instalación Directa en el Sistema}
             \textbf{Requisitos}
