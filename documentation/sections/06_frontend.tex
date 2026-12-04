@@ -68,51 +68,74 @@
         \end{figure}
 
     \subsection{Requisitos Técnicos, Pasos de Instalación y Uso}
-        En ambos de instalación suponen que se cuenta con un clon mínimo 
+        En ambos métodos de instalación suponen que se cuenta con un clon mínimo 
         del proyecto, es decir, los archivos SQL, Python y Docker-Compose 
         requeridos según el método seleccionado: 
 
         \subsubsection{Instalación Directa en el Sistema}
             \textbf{Requisitos}
             \begin{itemize}
-                \item Python +3.13.10 instalado en el sistema operativo o equipo host
+                \item \href{https://www.python.org/downloads/release/python-31310/}{Python versión 3.13.10} o más reciente instalado en el sistema operativo o equipo host. Seguir los pasos del instalador descargado según la versión del sistema operativo.
             \end{itemize}
 
             \textbf{Instalación}
             \begin{enumerate}
-                \item Iniciar la base de datos siguiendo los pasos de instalación de ``Aspectos Técnicos e Implementación de la Base de Datos''.
-                \item Instalar \href{https://docs.astral.sh/uv/}{uv}:
+                \item Inicie la base de datos del proyecto siguiendo los pasos de instalación de la \cref{subsec:installation_db}.
+                \item Abra una terminal o línea de comandos en el host.
+                \item Verifique el funcionamiento de Python ejecutando:
+                \begin{lstlisting}[language=bash]
+python -V
+                    \end{lstlisting}
+                \item Instale el gestor de paquetes y proyectos \href{https://docs.astral.sh/uv/}{uv} en Python ejecutando:
                     \begin{lstlisting}[language=bash]
 pip install uv
                     \end{lstlisting}
-                \item Iniciar frontend (este comando realiza la descarga de las librearías para ejecutarlo):
+                \item Inicie el frontend del proyecto ejecutando:
                     \begin{lstlisting}[language=bash]
 cd frontend
 uv run streamlit run app.py
                     \end{lstlisting}
+                \item Verifique que la instalación e iniciación del frontend fue ejecutada correctamente (Sin errores en la línea de comandos).
             \end{enumerate}
 
             \textbf{Uso}\\
-            Para interactuar con el frontend, acceda a \href{http://localhost:8502}{http://localhost:8502} 
-            e inicie sesión con uno de los usuarios definidos en ``ETAPA 04'' del archivo SQL. 
+            Para interactuar con el frontend, acceda primero a \href{http://localhost:8502}{http://localhost:8502} 
+            e inicie sesión con uno de los usuarios definidos en ``ETAPA 04'' del archivo SQL o de los 
+            listados en el \cref{anx:users_roles}. Si se ejecuta todo correctamente, se le mostrará 
+            el tablero con las ordenes según su estado de procesamiento.
 
         \subsubsection{Mediante Docker}
             \textbf{Requisitos}
             \begin{itemize}
-                \item Docker +29.9.3 \parencite{docker}
+                \item \href{https://docs.docker.com/desktop/setup/install/windows-install/}{Docker versión 29.9.3} o más reciente \parencite{docker} instalado en el sistema operativo o equipo host. Seguir los pasos de instalación proporcionados en \href{https://docs.docker.com/desktop/#explore-the-docs}{Install Docker Desktop} según el sistema operativo.
             \end{itemize}
 
             \textbf{Instalación}
             \begin{enumerate}
-                \item Iniciar el servicio de Docker en el host.
-                \item Levantar los contenedores (servicios) del proyecto:
+                \item Inicie el servicio de Docker en el host.
+                \item Abra una terminal o línea de comandos en el host.
+                \item Verifique el funcionamiento del servicio de Docker ejecutando: 
+                \begin{lstlisting}[language=bash]
+docker version
+                \end{lstlisting}
+                \item Cree un archivo de variables de ambiente y nómbrelo \texttt{.env}.
+                \item Defina (escriba) las siguientes variables en \texttt{.env} (Puede asignarle cualquier otro valor):
+                \begin{lstlisting}[language=bash]
+MARIADB_ROOT_PASSWORD=password_ceo
+MARIADB_USER=admin_clo
+MARIADB_PASSWORD=password_clo
+                \end{lstlisting}
+                \item Levante los contenedores (servicios) del proyecto ejecutando:
                 \begin{lstlisting}[language=bash]
 docker compose up -d
                 \end{lstlisting}
-                \item Esperar a que se terminen de levantar y sea marcados como ``Started'' o ``Healthy''.
+                \item Espere a que se terminen de levantar los contenedores y sean marcados como ``Started'' o ``Healthy''.
             \end{enumerate}
 
             \textbf{Uso}\\
-            El uso es similar al definido en la instalación directa, acceda a 
+            El uso es idéntico al definido en la instalación directa, acceda a 
             \href{http://localhost:8502}{http://localhost:8502} e inicie sesión 
-            con uno de los usuarios definidos en el archivo SQL.
+            con uno de los usuarios definidos en el archivo SQL o de los 
+            listados en el \cref{anx:users_roles}. Después de iniciar sesión, 
+            se le mostrará el dashboard de ordenes.
+            
