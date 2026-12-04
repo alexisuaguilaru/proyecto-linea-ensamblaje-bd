@@ -196,6 +196,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "mariadb" },
+    { name = "pandas" },
     { name = "pydantic-settings" },
     { name = "setuptools" },
     { name = "streamlit" },
@@ -204,6 +205,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "mariadb", specifier = ">=1.1.15" },
+    { name = "pandas", specifier = ">=3.1.1" },
     { name = "pydantic-settings", specifier = ">=2.16.3" },
     { name = "setuptools", specifier = ">=84.2.1" },
     { name = "streamlit", specifier = ">=1.67.0" },

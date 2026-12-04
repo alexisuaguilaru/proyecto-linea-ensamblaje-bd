@@ -114,14 +114,14 @@ docker compose up -d --build
 La base de datos usa roles por área y roles para los `DEFINER` de vistas y procedimientos.
 | Rol | Usuarios | Acceso principal |
 |---|---|---|
-| `role_ventas` | `gerente_ventas`, `empleado_ventas` | `Ordenes`, `OrdenesProductos`; ejecución de `sp__CrearOrden`, `sp__BuscarOrden`, `st__EliminarOrden`, `sp__ActualizarProductosEnOrden` |
+| `role_ventas` | `gerente_ventas`, `empleado_ventas` | `Ordenes`, `OrdenesProductos`; ejecución de `sp__CrearOrden`, `sp__BuscarOrden`, `sp__EliminarOrden`, `sp__ActualizarProductosEnOrden` |
 | `role_almacen` | `gerente_almacen`, `empleado_almacen` | `MateriasPrimas`, `Productos`, `Proveedores`, `Requerimientos`; ejecución de `sp__OrdenarMateriasPrimas` |
 | `role_produccion` | `gerente_produccion`, `empleado_produccion` | `Productos`, `OrdenesProductos`, `EtapasProduccion`, `EstacionesTrabajo`; ejecución de `sp__ActualizarProductosEnOrden`, `sp__ProducirProducto`, `sp__OrdenarMateriasPrimas` |
-| `role_mantenimiento` | `gerente_mantenimiento`, `empleado_mantenimiento` | Vistas de estaciones y productos; ejecución de `sp__ActualizarCondicionEstacionTrabajo` |
+| `role_mantenimiento` | `gerente_mantenimiento`, `empleado_mantenimiento` | `EstacionesTrabajo`, `EtapasProduccion`, `HistorialMantenimientoEstacionesTrabajo`; vistas de estaciones y productos; ejecución de `sp__ActualizarCondicionEstacionTrabajo` |
 | `admin_clo` | — | Privilegios totales sobre `LineaEnsamblaje` |
 
 Roles para los `DEFINER`:
-- **`role_sp__*` / `role_st__*`**: privilegios mínimos requeridos por cada procedimiento almacenado como `DEFINER`.
+- **`role_sp__*`**: privilegios mínimos requeridos por cada procedimiento almacenado como `DEFINER`.
 - **`role_view__*`**: privilegios de lectura requeridos por cada vista como `DEFINER`.
 
 ### Vistas
@@ -150,7 +150,7 @@ Roles para los `DEFINER`:
 |---|---|
 | `sp__CrearOrden(_comprador, _fecha_peticion, _productos JSON, INOUT _id_orden UUID)` | Crea una orden a partir de una lista JSON de productos, calcula subtotales y total, e inserta la orden y sus líneas de forma transaccional |
 | `sp__BuscarOrden(_id_orden UUID, OUT _busqueda TINYINT)` | Devuelve el total de la orden y sus productos; `0` si existe, `-1` si no |
-| `st__EliminarOrden(_id_orden UUID, OUT _eliminacion TINYINT)` | Elimina una orden y sus líneas; `0` si se eliminó, `-1` si no existe |
+| `sp__EliminarOrden(_id_orden UUID, OUT _eliminacion TINYINT)` | Elimina una orden y sus líneas; `0` si se eliminó, `-1` si no existe |
 | `sp__ActualizarProductosEnOrden(_id_orden, _id_producto, _nuevo_estado, OUT _actualizacion)` | Cambia el estado de un producto dentro de una orden, valida stock, descuenta o devuelve unidades y reporta faltantes |
 | `sp__ProducirProducto(_id_producto, _cantidad_producir, OUT _produccion TINYINT)` | Verifica materias primas y estaciones de trabajo; si es viable, descuenta materias primas y aumenta el stock del producto |
 | `sp__OrdenarMateriasPrimas(_id_materia_prima, _cantidad_ordenar, OUT _actualizacion TINYINT)` | Aumenta la cantidad disponible de una materia prima |

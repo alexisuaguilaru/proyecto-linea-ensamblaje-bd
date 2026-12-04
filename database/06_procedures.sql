@@ -118,8 +118,8 @@ GRANT EXECUTE ON PROCEDURE sp__BuscarOrden TO role_ventas;
 -- -- -1: No existe orden con tal ID
 DELIMITER //
 CREATE OR REPLACE
-    DEFINER = role_st__eliminar_orden
-PROCEDURE st__EliminarOrden(
+    DEFINER = role_sp__eliminar_orden
+PROCEDURE sp__EliminarOrden(
     IN _id_orden UUID,
     OUT _eliminacion TINYINT 
 )
@@ -144,9 +144,9 @@ BEGIN
     END IF;
 END //
 DELIMITER ;
-GRANT EXECUTE ON PROCEDURE st__EliminarOrden TO role_st__eliminar_orden;
-GRANT EXECUTE ON PROCEDURE st__EliminarOrden TO 'root'@'localhost';
-GRANT EXECUTE ON PROCEDURE st__EliminarOrden TO role_ventas;
+GRANT EXECUTE ON PROCEDURE sp__EliminarOrden TO role_sp__eliminar_orden;
+GRANT EXECUTE ON PROCEDURE sp__EliminarOrden TO 'root'@'localhost';
+GRANT EXECUTE ON PROCEDURE sp__EliminarOrden TO role_ventas;
 
 
 -- Procedimiento para actualizar el estado de los productos en una orden

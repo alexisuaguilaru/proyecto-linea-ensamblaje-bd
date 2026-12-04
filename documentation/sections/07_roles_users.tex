@@ -5,7 +5,7 @@ Roles creados para los diferentes departamentos:
 \toprule
 \textbf{Identificador} & \textbf{Privilegios} \\
 \midrule
-role\_ventas & SELECT view\_\_resumen\_ordenes, view\_\_cantidad\_producto, view\_\_ordenes, view\_\_demanda\_productos, view\_\_productos\_sin\_ensamblaje\_posible. EXECUTE PROCEDURE sp\_\_CrearOrden, sp\_\_BuscarOrden, st\_\_EliminarOrden, sp\_\_ActualizarProductosEnOrden \\  \hline
+role\_ventas & SELECT view\_\_resumen\_ordenes, view\_\_cantidad\_producto, view\_\_ordenes, view\_\_demanda\_productos, view\_\_productos\_sin\_ensamblaje\_posible. EXECUTE PROCEDURE sp\_\_CrearOrden, sp\_\_BuscarOrden, sp\_\_EliminarOrden, sp\_\_ActualizarProductosEnOrden \\  \hline
 role\_almacen & SELECT view\_\_materias\_disponibles, view\_\_cantidad\_producto, view\_\_productos\_ensamblar\_pendientes, view\_\_tiempo\_ensamblaje. EXECUTE PROCEDURE sp\_\_OrdenarMateriasPrimas \\ \hline
 role\_produccion & SELECT view\_\_materias\_disponibles, view\_\_cantidad\_producto, view\_\_ordenes, view\_\_condicion\_estacion\_trabajo, view\_\_productos\_ensamblar\_pendientes, view\_\_demanda\_productos, view\_\_tiempo\_ensamblaje, view\_\_productos\_sin\_ensamblaje\_posible, view\_\_carga\_trabajo\_estacion. EXECUTE PROCEDURE sp\_\_ActualizarProductosEnOrden, sp\_\_ProducirProducto, sp\_\_OrdenarMateriasPrimas \\ \hline
 role\_mantenimiento & SELECT view\_\_condicion\_estacion\_trabajo, view\_\_productos\_sin\_ensamblaje\_posible, view\_\_carga\_trabajo\_estacion. EXECUTE PROCEDURE sp\_\_ActualizarCondicionEstacionTrabajo \\ 
@@ -36,7 +36,7 @@ Roles para la definición y ejecución de procedimientos almacenados:
 \midrule
 \small{role\_sp\_\_crear\_ordenes} & SELECT Productos(id\_producto, precio\_unidad). INSERT Ordenes, OrdenesProductos. CREATE TEMPORARY TABLES LineaEnsamblaje.*. EXECUTE PROCEDURE sp\_\_CrearOrden \\ \hline
 \small{role\_sp\_\_buscar\_orden} & SELECT Ordenes(id\_orden, total), OrdenesProductos(id\_orden, id\_producto, cantidad\_unidades, subtotal, estado), Productos(id\_producto, nombre). EXECUTE PROCEDURE sp\_\_BuscarOrden \\ \hline
-\small{role\_st\_\_eliminar\_orden} & SELECT Ordenes(id\_orden), OrdenesProductos(id\_orden). DELETE Ordenes, OrdenesProductos. EXECUTE PROCEDURE st\_\_EliminarOrden \\ \hline
+\small{role\_sp\_\_eliminar\_orden} & SELECT Ordenes(id\_orden), OrdenesProductos(id\_orden). DELETE Ordenes, OrdenesProductos. EXECUTE PROCEDURE sp\_\_EliminarOrden \\ \hline
 \small{role\_sp\_\_actualizar\_-productos\_orden} & SELECT OrdenesProductos(id\_orden, id\_producto, estado, cantidad\_unidades), Productos(id\_producto, cantidad). UPDATE OrdenesProductos(estado, fecha\_completada), Productos(cantidad). EXECUTE PROCEDURE sp\_\_ActualizarProductosEnOrden \\ \hline
 \small{role\_sp\_\_producir\_producto} & SELECT Requerimientos(id\_materia\_prima, id\_producto, cantidad), MateriasPrimas(id\_materia\_prima, nombre, cantidad), Productos(id\_producto, cantidad). UPDATE MateriasPrimas(cantidad), Productos(cantidad), view\_\_productos\_sin\_ensamblaje\_posible. CREATE TEMPORARY TABLES LineaEnsamblaje.*. EXECUTE PROCEDURE sp\_\_ProducirProducto \\ \hline
 \small{role\_sp\_\_ordenar\_mate-rias\_primas} & SELECT MateriasPrimas(id\_materia\_prima, cantidad). UPDATE MateriasPrimas(cantidad). EXECUTE PROCEDURE sp\_\_OrdenarMateriasPrimas \\ \hline

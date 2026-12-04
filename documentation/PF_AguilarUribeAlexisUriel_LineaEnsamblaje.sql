@@ -2001,9 +2001,9 @@ CREATE OR REPLACE ROLE role_mantenimiento;
 
     CREATE USER 'gerente_mantenimiento'@'%' IDENTIFIED BY 'mantenimiento';
     GRANT 'role_mantenimiento' TO 'gerente_mantenimiento'@'%';
-    GRANT SELECT ON EstacionesTrabajo TO 'gerente_produccion'@'%';
-    GRANT SELECT ON EtapasProduccion TO 'gerente_produccion'@'%';
-    GRANT SELECT ON HistorialMantenimientoEstacionesTrabajo TO 'gerente_produccion'@'%';
+    GRANT SELECT ON EstacionesTrabajo TO 'gerente_mantenimiento'@'%';
+    GRANT SELECT ON EtapasProduccion TO 'gerente_mantenimiento'@'%';
+    GRANT SELECT ON HistorialMantenimientoEstacionesTrabajo TO 'gerente_mantenimiento'@'%';
     SET DEFAULT ROLE 'role_mantenimiento' FOR 'gerente_mantenimiento'@'%';
 
     CREATE USER 'empleado_mantenimiento'@'%' IDENTIFIED BY 'mantenimiento';
@@ -2023,11 +2023,11 @@ CREATE OR REPLACE ROLE role_sp__buscar_orden;
     GRANT SELECT(id_orden, id_producto, cantidad_unidades, subtotal, estado) ON OrdenesProductos TO role_sp__buscar_orden;
     GRANT SELECT(id_producto, nombre) ON Productos TO role_sp__buscar_orden;
 
-CREATE OR REPLACE ROLE role_st__eliminar_orden;
-    GRANT SELECT(id_orden) ON Ordenes TO role_st__eliminar_orden;
-    GRANT SELECT(id_orden) ON OrdenesProductos TO role_st__eliminar_orden;
-    GRANT DELETE ON Ordenes TO role_st__eliminar_orden;
-    GRANT DELETE ON OrdenesProductos TO role_st__eliminar_orden;
+CREATE OR REPLACE ROLE role_sp__eliminar_orden;
+    GRANT SELECT(id_orden) ON Ordenes TO role_sp__eliminar_orden;
+    GRANT SELECT(id_orden) ON OrdenesProductos TO role_sp__eliminar_orden;
+    GRANT DELETE ON Ordenes TO role_sp__eliminar_orden;
+    GRANT DELETE ON OrdenesProductos TO role_sp__eliminar_orden;
 
 CREATE OR REPLACE ROLE role_sp__actualizar_productos_orden;
     GRANT SELECT(id_orden, id_producto, estado, cantidad_unidades) ON OrdenesProductos TO role_sp__actualizar_productos_orden;
@@ -2371,8 +2371,8 @@ GRANT EXECUTE ON PROCEDURE sp__BuscarOrden TO role_ventas;
 -- -- -1: No existe orden con tal ID
 DELIMITER //
 CREATE OR REPLACE
-    DEFINER = role_st__eliminar_orden
-PROCEDURE st__EliminarOrden(
+    DEFINER = role_sp__eliminar_orden
+PROCEDURE sp__EliminarOrden(
     IN _id_orden UUID,
     OUT _eliminacion TINYINT 
 )
@@ -2397,9 +2397,9 @@ BEGIN
     END IF;
 END //
 DELIMITER ;
-GRANT EXECUTE ON PROCEDURE st__EliminarOrden TO role_st__eliminar_orden;
-GRANT EXECUTE ON PROCEDURE st__EliminarOrden TO 'root'@'localhost';
-GRANT EXECUTE ON PROCEDURE st__EliminarOrden TO role_ventas;
+GRANT EXECUTE ON PROCEDURE sp__EliminarOrden TO role_sp__eliminar_orden;
+GRANT EXECUTE ON PROCEDURE sp__EliminarOrden TO 'root'@'localhost';
+GRANT EXECUTE ON PROCEDURE sp__EliminarOrden TO role_ventas;
 
 
 -- Procedimiento para actualizar el estado de los productos en una orden
